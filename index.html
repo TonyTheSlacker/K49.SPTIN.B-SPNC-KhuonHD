@@ -6,6 +6,13 @@
   <title>Hỗ trợ Tin học 6</title>
   <link rel="stylesheet" href="assets/css/style.css?v=20261105b">
   <link rel="icon" type="image/png" href="assets/images/Logo Tu Tin.png">
+  <style>
+    @media (max-width: 640px) {
+      .hero-mascot-svg {
+        display: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -23,7 +30,7 @@
         </span>
       </button>
       <nav class="main-nav" id="mainNav" aria-label="Điều hướng chính">
-        <a href="dictionary.html" class="nav-link">Nội dung trọng tâm</a>
+        <a href="dictionary.html" class="nav-link">Tra cứu thuật ngữ</a>
         <a href="crossword.html" class="nav-link">Trò chơi ô chữ</a>
         <!-- <a href="algorithm.html" class="nav-link">Mô phỏng thuật toán</a> -->
         <span class="star-counter-badge" id="header-star-count">Đã học 0/17 bài</span>
@@ -35,16 +42,107 @@
     <div class="hero-container">
       <div>
         <h1 class="hero-title">Học Tin học 6 thật vui và dễ hiểu!</h1>
-        <!-- <p class="hero-desc">
-          Khám phá trọn vẹn <strong style="color: #0052cd;">6 chủ đề</strong> qua <strong style="color: #0052cd;">17 bài học</strong> tương tác: giải ô chữ, ghép nối kiến thức và mô phỏng trực quan giúp học sinh tiếp thu bài học dễ dàng.
-        </p> -->
-        
-        <div class="hero-actions">
-          <a href="#curriculum-root" class="btn btn-primary btn-lg">Chọn bài học</a>
-          <a href="dictionary.html" class="btn btn-outline btn-lg">Nội dung trọng tâm</a>
-          <a href="crossword.html" class="btn btn-outline btn-lg">Trò chơi ô chữ</a>
-          <!-- <a href="algorithm.html" class="btn btn-outline btn-lg">Mô phỏng thuật toán</a> -->
-        </div>
+        <!-- Nền trong suốt trang bìa-->
+          <svg class="hero-mascot-svg"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 844 576"
+              width="295"
+              height="202">
+
+            <!-- Ngôi sao bên trái -->
+            <path d="M125 177 L140 210 L174 215 L149 239 L155 273 L125 257 L95 273 L101 239 L75 215 L110 210 Z"
+                  fill="#FFB020" stroke="#F08A00" stroke-width="6"
+                  stroke-linejoin="round"/>
+
+            <!-- Ngôi sao bên phải -->
+            <path d="M769 155 L781 183 L807 187 L788 207 L792 227 L769 216 L747 227 L751 207 L732 187 L758 183 Z"
+                  fill="#FFB020" stroke="#F08A00" stroke-width="6"
+                  stroke-linejoin="round"/>
+
+            <!-- Ngôi sao xanh -->
+            <path d="M801 371 L811 394 L834 398 L817 415 L821 438 L801 427 L780 438 L784 415 L769 398 L791 394 Z"
+                  fill="#7ED321" stroke="#4FA800" stroke-width="5"
+                  stroke-linejoin="round"/>
+
+            <!-- Dấu cộng trang trí -->
+            <g stroke="#4DB8F0" stroke-width="9" stroke-linecap="round">
+              <path d="M77 348 V385 M59 366 H96"/>
+              <path d="M715 273 V301 M702 287 H730"/>
+            </g>
+
+            <!-- Màn hình máy tính -->
+            <rect x="211" y="114" width="477" height="326"
+                  rx="52" fill="#FFFFFF"
+                  stroke="#2B2F5A" stroke-width="13"/>
+
+            <!-- Mặt màn hình -->
+            <rect x="245" y="148" width="404" height="258"
+                  rx="30" fill="#BDE8FA"/>
+
+            <!-- Mắt trái -->
+            <ellipse cx="361" cy="253" rx="19" ry="26" fill="#2B2F5A"/>
+            <circle cx="367" cy="242" r="7" fill="#FFFFFF"/>
+
+            <!-- Mắt phải -->
+            <ellipse cx="532" cy="253" rx="19" ry="26" fill="#2B2F5A"/>
+            <circle cx="539" cy="242" r="7" fill="#FFFFFF"/>
+
+            <!-- Má hồng -->
+            <ellipse cx="307" cy="307" rx="28" ry="17"
+                    fill="#FF8FA3" opacity="0.75"/>
+            <ellipse cx="587" cy="307" rx="28" ry="17"
+                    fill="#FF8FA3" opacity="0.75"/>
+
+            <!-- Miệng cười -->
+            <path d="M403 302 Q447 325 491 302 Q447 359 403 302 Z"
+                  fill="#FF6B81"
+                  stroke="#2B2F5A"
+                  stroke-width="7"
+                  stroke-linejoin="round"/>
+
+            <!-- Chân đế màn hình -->
+            <path d="M383 440 V475 H516 V440"
+                  fill="#E8EEF5"
+                  stroke="#2B2F5A"
+                  stroke-width="12"
+                  stroke-linejoin="round"/>
+
+            <rect x="295" y="475" width="307" height="42"
+                  rx="21" fill="#E8EEF5"
+                  stroke="#2B2F5A" stroke-width="11"/>
+
+            <!-- Dây chuột -->
+            <path d="M664 484 Q699 463 727 434"
+                  fill="none"
+                  stroke="#2B2F5A"
+                  stroke-width="7"
+                  stroke-dasharray="1 17"
+                  stroke-linecap="round"/>
+
+            <!-- Chuột máy tính -->
+            <rect x="614" y="487" width="90" height="69"
+                  rx="34" fill="#FFE3A3"
+                  stroke="#2B2F5A" stroke-width="9"/>
+
+            <path d="M659 489 V521 M616 521 H702"
+                  fill="none"
+                  stroke="#2B2F5A"
+                  stroke-width="7"
+                  stroke-linecap="round"/>
+
+            <!-- Con trỏ chuột -->
+            <path d="M124 423 L124 489 L143 472 L157 505 L173 497 L159 465 L182 466 Z"
+                  fill="#FFFFFF"
+                  stroke="#2B2F5A"
+                  stroke-width="8"
+                  stroke-linejoin="round"/>
+
+            <!-- Chấm trang trí -->
+            <circle cx="200" cy="489" r="11" fill="#FF8FA3"/>
+            <circle cx="704" cy="511" r="9" fill="#4DB8F0"/>
+
+          </svg>
+
       </div>
 
       <aside class="progress-summary-card" aria-label="Tiến độ học tập">
@@ -56,7 +154,7 @@
           <div class="progress-fill" id="progress-bar-fill"></div>
         </div>
         <p style="font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-body);">
-          Mỗi khi học xong 1 bài, em nhớ bấm nút <br><strong style="color: #1200da;">"Hoàn thành bài học"</strong> ở bước cuối <br> để tích lũy ngôi sao nhé!
+          Mỗi khi học xong 1 bài, em nhớ bấm nút <strong style="color: #1200da;">"Hoàn thành bài học"</strong> ở bước cuối để tích lũy ngôi sao nhé!
         </p>
       </aside>
     </div>

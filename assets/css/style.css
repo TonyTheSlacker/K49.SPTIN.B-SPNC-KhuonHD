@@ -169,7 +169,7 @@ a {
 }
 
 .brand-name {
-  font-size: 1.4rem;
+  font-size: 1.6rem;
   font-weight: 900;
   color: var(--text-main);
   line-height: 1.2;
@@ -188,7 +188,7 @@ a {
   gap: 0.4rem;
   padding: 0.55rem 1.05rem;
   border-radius: var(--radius-sm);
-  font-size: 0.98rem;
+  font-size: 1.1rem;
   font-weight: 800;
   color: var(--text-main);
   background: #F8FAFC;
@@ -227,7 +227,7 @@ a {
   box-shadow: 0 3px 0 var(--warning-shadow);
   color: #B45309;
   font-weight: 900;
-  font-size: 0.95rem;
+  font-size: 1.1rem;
   padding: 0.5rem 0.95rem;
   border-radius: var(--radius-pill);
 }
@@ -251,7 +251,7 @@ a {
   transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
 }
 
-.btn-primary {
+/* .btn-primary {
   background: var(--primary);
   color: #FFFFFF;
   border: 2px solid var(--primary-shadow);
@@ -267,7 +267,7 @@ a {
 .btn-primary:active {
   transform: translateY(3px);
   box-shadow: 0 2px 0 var(--primary-shadow);
-}
+} */
 
 .btn-success {
   background: var(--success);
@@ -287,7 +287,7 @@ a {
   box-shadow: 0 2px 0 var(--success-shadow);
 }
 
-.btn-outline {
+/* .btn-outline {
   background: #FFFFFF;
   color: var(--text-main);
   border: 2px solid #CBD5E1;
@@ -305,7 +305,7 @@ a {
 .btn-outline:active {
   transform: translateY(3px);
   box-shadow: 0 2px 0 #94A3B8;
-}
+} */
 
 .btn-lg {
   font-size: 1.18rem;
@@ -408,7 +408,7 @@ a {
   gap: 0.5rem;
 }
 
-.strand-badge {
+/* .strand-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -416,7 +416,7 @@ a {
   font-weight: 800;
   padding: 0.3rem 0.75rem;
   border-radius: var(--radius-pill);
-}
+} */
 
 /* Bộ lọc chủ đề to rõ trên Trang chủ */
 .curriculum-container {
@@ -508,7 +508,7 @@ a {
 }
 
 .topic-title {
-  font-size: 1.35rem;
+  font-size: 22px;
   font-weight: 900;
   color: var(--text-main);
   line-height: 1.3;
@@ -516,7 +516,7 @@ a {
 }
 
 .topic-count-badge {
-  font-size: 0.82rem;
+  font-size: 20px;
   font-weight: 800;
   color: #0369A1;
   background: var(--primary-light);
@@ -753,6 +753,141 @@ main {
   top: calc(var(--header-h, 76px) + 1rem);
   max-height: calc(100vh - var(--header-h, 76px) - 2rem);
   overflow-y: auto;
+}
+
+html.has-sticky-rail,
+body.has-sticky-rail {
+  overflow-x: clip;
+}
+
+.has-rail > .kid-stepper-bar.kid-stepper-bar--full {
+  position: sticky;
+  top: calc(var(--header-h, 76px) + 1rem);
+  max-height: none;
+  overflow-y: visible;
+  z-index: 40;
+  transition: top 0.25s ease;
+}
+
+body.has-sticky-rail:has(.site-header.header--hidden) .has-rail > .kid-stepper-bar.kid-stepper-bar--full {
+  top: 1rem;
+}
+
+.rail-step-count {
+  color: var(--primary-shadow);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Nút mở danh sách "Các tiến trình" và nút "Danh sách bài học" dạng khung ô nổi 3D */
+.rail-steps-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.6rem 0.85rem;
+  background: #FFFFFF;
+  border: 3px solid #CBD5E1;
+  box-shadow: 0 4px 0 #CBD5E1;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.rail-steps-toggle:hover {
+  background: var(--bg-soft-blue);
+  border-color: var(--primary);
+  color: #0369A1;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--primary-shadow);
+}
+
+.rail-steps-toggle:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--primary-shadow);
+}
+
+.rail-steps-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #F8FAFC;
+  border: 2px solid var(--border-color);
+  box-shadow: 0 2px 0 var(--border-color);
+  color: var(--text-main);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.kid-stepper-bar--full.is-steps-open .rail-steps-toggle {
+  background: var(--primary-light);
+  border-color: var(--primary);
+  color: #0369A1;
+  box-shadow: 0 4px 0 var(--primary-shadow);
+}
+
+.kid-stepper-bar--full.is-steps-open .rail-steps-arrow {
+  transform: rotate(180deg);
+  background: #FFFFFF;
+  border-color: var(--primary);
+  color: #0369A1;
+  box-shadow: 0 2px 0 var(--primary-shadow);
+}
+
+.kid-stepper-bar--full:not(.is-steps-open) .kid-step-pills {
+  display: none !important;
+}
+
+.kid-stepper-bar--full.is-steps-open .kid-step-pills {
+  animation: topicOpenFade 0.2s ease-out;
+}
+
+.kid-stepper-bar--full .rail-actions {
+  padding-top: 0;
+  border-top: none;
+}
+
+.kid-stepper-bar--full.is-steps-open .rail-actions {
+  padding-top: 0.75rem;
+  border-top: 2px dashed #E2E8F0;
+}
+
+.kid-stepper-bar--full .rail-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  background: #FFFFFF;
+  border: 3px solid #CBD5E1;
+  box-shadow: 0 4px 0 #CBD5E1;
+  border-radius: var(--radius-sm);
+  font-size: 0.94rem;
+  font-weight: 900;
+  color: var(--text-main);
+  text-decoration: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.kid-stepper-bar--full .rail-back:hover {
+  background: var(--bg-soft-blue);
+  border-color: var(--primary);
+  color: #0369A1;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--primary-shadow);
+}
+
+.kid-stepper-bar--full .rail-back:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--primary-shadow);
 }
 
 .kid-stepper-bar {
@@ -1024,7 +1159,7 @@ blockquote {
   border: 3px solid #BAE6FD;
   box-shadow: 0 7px 0 #BAE6FD;
   border-radius: var(--radius-lg);
-  padding: 1.6rem 1.9rem;
+  padding: 0.7rem 0.8rem;
   margin-bottom: 1.75rem;
 }
 
@@ -1384,6 +1519,14 @@ th {
     position: static;
     max-height: none;
   }
+  .has-rail > .kid-stepper-bar.kid-stepper-bar--full {
+    position: sticky;
+    top: calc(var(--header-h, 76px) + 0.5rem);
+    z-index: 40;
+  }
+  body.has-sticky-rail:has(.site-header.header--hidden) .has-rail > .kid-stepper-bar.kid-stepper-bar--full {
+    top: 0.5rem;
+  }
   .rail-actions {
     flex-direction: row;
     align-items: center;
@@ -1636,12 +1779,13 @@ th {
     text-align: center;
     display: none !important; /* Ẩn các nút*/
   }
-  .hero-actions .btn-primary {
-    grid-column: 1 / -1; /* Nút Chọn bài học chiếm trọn 1 hàng */
+
+  /* .hero-actions .btn-primary {
+    grid-column: 1 / -1;
     padding: 0.48rem 0.75rem;
     font-size: 1.2rem;
     box-shadow: 0 3px 0 var(--primary-shadow);
-  }
+  } */
 
   /* 6. Thẻ Tiến độ học tập: Gọn gàng, chữ vừa khít */
   .progress-summary-card {
@@ -1734,7 +1878,7 @@ th {
     border-bottom: 2px dashed #E2E8F0;
   }
   .topic-title {
-    font-size: 0.95rem;
+    font-size: 15px;
     font-weight: 800;
     line-height: 1.35;
   }
@@ -1766,23 +1910,23 @@ th {
     box-shadow: 0 3px 0 #CBD5E1;
   }
   .lesson-number {
-    font-size: 0.76rem;
+    font-size: 14px;
     padding: 0.15rem 0.45rem;
     border-radius: 5px;
     box-shadow: 0 2px 0 var(--primary-shadow);
   }
   .lesson-title {
-    font-size: 0.96rem;
+    font-size: 14px;
     margin-bottom: 0.25rem;
     line-height: 1.35;
   }
   .lesson-summary {
-    font-size: 0.8rem;
+    font-size: 13px;
     line-height: 1.4;
     margin-bottom: 0.55rem;
   }
   .lesson-footer {
-    font-size: 0.78rem;
+    font-size: 13px;
     padding: 0.3rem 0.55rem;
     border-radius: 6px;
   }
@@ -1828,6 +1972,18 @@ th {
   .rail-back {
     font-size: 0.75rem;
     padding: 0.3rem 0.55rem;
+  }
+  .rail-steps-toggle,
+  .kid-stepper-bar--full .rail-back {
+    font-size: 0.84rem;
+    padding: 0.45rem 0.65rem;
+    border-width: 2px;
+    box-shadow: 0 3px 0 #CBD5E1;
+    border-radius: 10px;
+  }
+  .rail-steps-arrow {
+    width: 24px;
+    height: 24px;
   }
 
   /* 11. Khung nhúng bài giảng và hoạt động tương tác */
@@ -1922,5 +2078,156 @@ th {
   .lesson-frame iframe,
   iframe {
     min-height: 300px;
+  }
+}
+
+/* ==========================================================================
+   ĐIỆN THOẠI CHO CÁC BÀI HỌC (TRỪ BÀI 10, 11, 12, 13):
+   - Khung tiến trình: 2 dòng chữ bên trái, 2 nút nằm cạnh bên phải
+   - Cỡ chữ khung chung bề ngoài: Tiêu đề 12px, Nội dung 10px (giữ nguyên game)
+   ========================================================================== */
+@media (max-width: 640px) {
+  body.has-sticky-rail .kid-stepper-bar.kid-stepper-bar--full {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto;
+    align-items: center;
+    gap: 0.3rem 0.5rem;    
+    margin-bottom: 0.75rem;
+    border-radius: 24px;
+    border-width: 2px;    
+  }
+
+  body.has-sticky-rail .kid-stepper-bar--full .rail-head {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    padding: 0;
+    border-bottom: none;
+    min-width: 0;
+  }
+
+  body.has-sticky-rail .kid-stepper-bar--full .rail-steps-toggle {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    padding: 0.28rem 0.5rem;
+    gap: 0.35rem;
+    border-radius: 9px;
+    border-width: 2px;
+    box-shadow: 0 2px 0 #CBD5E1;
+    white-space: nowrap;
+  }
+
+  body.has-sticky-rail .kid-stepper-bar--full .rail-steps-arrow {
+    width: 18px;
+    height: 18px;
+    border-width: 1.5px;
+    box-shadow: 0 1px 0 var(--border-color);
+  }
+
+  body.has-sticky-rail .kid-stepper-bar--full .rail-steps-arrow svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  body.has-sticky-rail .kid-stepper-bar--full .rail-actions {
+    grid-column: 2;
+    grid-row: 2;
+    padding: 0;
+    border-top: none;
+    width: 100%;
+  }
+
+  body.has-sticky-rail .kid-stepper-bar--full.is-steps-open .rail-actions {
+    padding: 0;
+    border-top: none;
+  }
+
+  body.has-sticky-rail .kid-stepper-bar--full .rail-back {
+    padding: 0.28rem 0.5rem;
+    border-radius: 9px;
+    border-width: 2px;
+    box-shadow: 0 2px 0 #CBD5E1;
+    white-space: nowrap;
+  }
+
+  body.has-sticky-rail .kid-stepper-bar--full .kid-step-pills {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    padding-top: 0.45rem;
+    margin-top: 0.2rem;
+    border-top: 2px dashed #E2E8F0;
+  }
+
+  body.has-sticky-rail .kid-stepper-bar--full .kid-step-pills::before {
+    left: calc(0.4rem + 8px);
+    top: 20px;
+    bottom: 14px;
+    width: 2px;
+  }
+
+  body.has-sticky-rail .kid-stepper-bar--full .kid-step-pill {
+    padding: 0.28rem 0.4rem;
+    gap: 0.4rem;
+  }
+
+  body.has-sticky-rail .kid-stepper-bar--full .kid-step-num {
+    width: 18px;
+    height: 18px;
+    border-width: 2px;
+  }
+
+  /* Tiêu đề khung ngoài bài học: 12px */
+  body.has-sticky-rail .rail-title,
+  body.has-sticky-rail .lesson-header__title,
+  body.has-sticky-rail .lesson-hero h1,
+  body.has-sticky-rail .article-header h1,
+  body.has-sticky-rail .lesson-page__intro h1,
+  body.has-sticky-rail .objectives-box__title,
+  body.has-sticky-rail .lesson-section__title,
+  body.has-sticky-rail .lesson-section h2,
+  body.has-sticky-rail .lesson-section h3,
+  body.has-sticky-rail .activity-card h2,
+  body.has-sticky-rail .activity-card h3,
+  body.has-sticky-rail .sgk-activity-box__label,
+  body.has-sticky-rail .sgk-core-box__label {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  /* Nội dung khung ngoài bài học: 10px */
+  body.has-sticky-rail .rail-kicker,
+  body.has-sticky-rail .rail-steps-toggle,
+  body.has-sticky-rail .kid-stepper-bar--full .rail-back,
+  body.has-sticky-rail .kid-step-pill,
+  body.has-sticky-rail .kid-step-num,
+  body.has-sticky-rail .topic-code,
+  body.has-sticky-rail .lesson-section__badge,
+  body.has-sticky-rail .activity-badge,
+  body.has-sticky-rail .objectives-box,
+  body.has-sticky-rail .objectives-box p,
+  body.has-sticky-rail .objectives-box li,
+  body.has-sticky-rail .lesson-header p,
+  body.has-sticky-rail .lesson-hero p,
+  body.has-sticky-rail .lesson-section,
+  body.has-sticky-rail .lesson-section p,
+  body.has-sticky-rail .lesson-section li,
+  body.has-sticky-rail .lesson-section td,
+  body.has-sticky-rail .lesson-section th,
+  body.has-sticky-rail .activity-card,
+  body.has-sticky-rail .activity-card p,
+  body.has-sticky-rail .activity-card li,
+  body.has-sticky-rail .sgk-activity-box,
+  body.has-sticky-rail .sgk-core-box,
+  body.has-sticky-rail .kid-step-controls .btn,
+  body.has-sticky-rail .lesson-footer-nav a,
+  body.has-sticky-rail .lesson-pagination a {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  body.has-sticky-rail .lesson-section__lead {
+    font-size: 10px !important;
+    line-height: 1.5;
   }
 }

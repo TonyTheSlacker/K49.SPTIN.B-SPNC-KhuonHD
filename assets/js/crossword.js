@@ -1,19 +1,22 @@
-const { lessons, topics, glossary } = window.TinHoc6;
+const { lessons, glossary } = window.TinHoc6;
 
-const MAX_WORDS = 8;
-const MIN_LETTERS = 3;
-const MAX_LETTERS = 14;
 const STORAGE_PREFIX = 'crosswordScore';
 
+const lessonDropdown = document.getElementById('lessonDropdown');
+const lessonPickerTrigger = document.getElementById('lessonPickerTrigger');
+const lessonPickerLabel = document.getElementById('lessonPickerLabel');
 const topicPicker = document.getElementById('topicPicker');
 const board = document.getElementById('crosswordBoard');
 const boardTitle = document.getElementById('boardTitle');
 const checkButton = document.getElementById('checkButton');
 const resetButton = document.getElementById('resetButton');
-const shuffleButton = document.getElementById('shuffleButton');
 const statusMessage = document.getElementById('statusMessage');
 const savedScore = document.getElementById('savedScore');
 const confettiLayer = document.getElementById('confettiLayer');
+const howToPlayBtn = document.getElementById('howToPlayBtn');
+const howToPlayModal = document.getElementById('howToPlayModal');
+const howToPlayClose = document.getElementById('howToPlayClose');
+const howToPlayOk = document.getElementById('howToPlayOk');
 
 const storage = {
   get(key) {
@@ -49,60 +52,80 @@ function getLesson(number) {
   return lessons.find((lesson) => lesson.number === number);
 }
 
-function getTopicWords(topic) {
+function getLessonWords(lesson) {
   return glossary
-    .filter((item) => topic.lessons.includes(item.lesson))
-    .filter((item) => !item.term.includes(','))
+    .filter((item) => item.lesson === lesson.number)
     .map((item) => ({ ...item, answer: toAnswer(item.term) }))
-    .filter((item) => {
-      const letters = item.answer.replace(/ /g, '').length;
-      return letters >= MIN_LETTERS && letters <= MAX_LETTERS;
-    });
+    .filter((item) => item.answer.replace(/ /g, '').length > 0);
 }
 
-function pickWords(topic) {
-  const pool = getTopicWords(topic);
+function pickWords(lesson) {
+  const pool = getLessonWords(lesson);
 
   for (let i = pool.length - 1; i > 0; i -= 1) {
     const j = Math.floor(Math.random() * (i + 1));
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
 
-  return pool.slice(0, MAX_WORDS).sort((a, b) => a.lesson - b.lesson);
+  return pool;
 }
 
-let currentTopic = topics[0];
+let currentLesson = lessons[0];
 let currentWords = [];
 let rows = [];
 
-function renderTopicPicker() {
-  const fragment = document.createDocumentFragment();
-
-  topics.forEach((topic) => {
-    const button = document.createElement('button');
-    button.className = 'topic-pill';
-    button.type = 'button';
-    button.dataset.topic = String(topic.number);
-    button.setAttribute('aria-pressed', String(topic.number === currentTopic.number));
-    button.setAttribute('aria-controls', 'crosswordBoard');
-
-    const label = document.createElement('strong');
-    label.textContent = `Chủ đề ${topic.number}`;
-
-    const title = document.createElement('span');
-    title.textContent = topic.title;
-
-    button.append(label, title);
-    button.addEventListener('click', () => startTopic(topic));
-    fragment.append(button);
-  });
-
-  topicPicker.replaceChildren(fragment);
+function setDropdownOpen(isOpen) {
+  if (!lessonDropdown || !lessonPickerTrigger || !topicPicker) return;
+  lessonDropdown.classList.toggle('is-open', isOpen);
+  lessonPickerTrigger.setAttribute('aria-expanded', String(isOpen));
+  topicPicker.hidden = !isOpen;
 }
 
-function updateTopicPicker() {
-  topicPicker.querySelectorAll('.topic-pill').forEach((button) => {
-    button.setAttribute('aria-pressed', String(button.dataset.topic === String(currentTopic.number)));
+function setHowToOpen(isOpen) {
+  if (!howToPlayModal || !howToPlayBtn) return;
+  if (isOpen) setDropdownOpen(false);
+  howToPlayModal.hidden = !isOpen;
+  howToPlayBtn.setAttribute('aria-expanded', String(isOpen));
+  if (isOpen) {
+    howToPlayClose?.focus();
+  } else {
+    howToPlayBtn.focus();
+  }
+}
+
+function renderLessonPicker() {
+  const grid = document.createElement('div');
+  grid.className = 'lesson-dropdown__grid';
+
+  lessons.forEach((lesson) => {
+    const button = document.createElement('button');
+    button.className = 'lesson-dropdown__option';
+    button.type = 'button';
+    button.setAttribute('role', 'option');
+    button.dataset.lesson = String(lesson.number);
+    button.title = `Bài ${lesson.number}. ${lesson.title}`;
+    button.textContent = `Bài ${lesson.number}`;
+
+    button.addEventListener('click', () => {
+      setDropdownOpen(false);
+      startLesson(lesson);
+    });
+    grid.append(button);
+  });
+
+  topicPicker.replaceChildren(grid);
+  updateLessonPicker();
+}
+
+function updateLessonPicker() {
+  if (lessonPickerLabel) {
+    lessonPickerLabel.textContent = `Bài ${currentLesson.number}`;
+  }
+
+  topicPicker.querySelectorAll('.lesson-dropdown__option').forEach((button) => {
+    const isSelected = button.dataset.lesson === String(currentLesson.number);
+    button.classList.toggle('is-selected', isSelected);
+    button.setAttribute('aria-selected', String(isSelected));
   });
 }
 
@@ -121,11 +144,7 @@ function createRow(word, index) {
   text.id = `clue-${index + 1}`;
   text.textContent = word.definition;
 
-  const source = document.createElement('span');
-  source.className = 'word-row__source';
-  source.textContent = `Bài ${word.lesson}. ${getLesson(word.lesson).title}`;
-
-  clue.append(number, text, source);
+  clue.append(number, text);
 
   const cells = document.createElement('div');
   cells.className = 'word-row__cells';
@@ -176,7 +195,7 @@ function renderBoard() {
   rows.forEach((row) => fragment.append(row.element));
   board.replaceChildren(fragment);
 
-  boardTitle.textContent = `Chủ đề ${currentTopic.number}. ${currentTopic.title}`;
+  boardTitle.textContent = `Bài ${currentLesson.number}. ${currentLesson.title}`;
   statusMessage.textContent = '';
   statusMessage.className = 'status';
   confettiLayer.replaceChildren();
@@ -290,18 +309,18 @@ function createConfetti() {
   window.setTimeout(() => confettiLayer.replaceChildren(), 1400);
 }
 
-function getScoreKey(topic) {
-  return `${STORAGE_PREFIX}:topic-${topic.number}`;
+function getScoreKey(lesson) {
+  return `${STORAGE_PREFIX}:lesson-${lesson.number}`;
 }
 
 function loadScore() {
-  const score = Number(storage.get(getScoreKey(currentTopic)));
+  const score = Number(storage.get(getScoreKey(currentLesson)));
   savedScore.textContent = Number.isFinite(score) && score > 0 ? String(score) : '0';
 }
 
 function saveScore(score) {
-  const best = Math.max(score, Number(storage.get(getScoreKey(currentTopic))) || 0);
-  storage.set(getScoreKey(currentTopic), String(best));
+  const best = Math.max(score, Number(storage.get(getScoreKey(currentLesson))) || 0);
+  storage.set(getScoreKey(currentLesson), String(best));
   savedScore.textContent = String(best);
 }
 
@@ -347,19 +366,61 @@ function resetGame() {
   focusInput(0, 0);
 }
 
-function startTopic(topic) {
-  currentTopic = topic;
-  currentWords = pickWords(topic);
-  updateTopicPicker();
+function startLesson(lesson) {
+  currentLesson = lesson;
+  currentWords = pickWords(lesson);
+  updateLessonPicker();
   renderBoard();
   loadScore();
 }
 
-if (topicPicker && board && boardTitle && checkButton && resetButton && shuffleButton && statusMessage && savedScore && confettiLayer) {
+if (topicPicker && board && boardTitle && checkButton && resetButton && statusMessage && savedScore && confettiLayer) {
   checkButton.addEventListener('click', checkAnswers);
   resetButton.addEventListener('click', resetGame);
-  shuffleButton.addEventListener('click', () => startTopic(currentTopic));
 
-  renderTopicPicker();
-  startTopic(currentTopic);
+  lessonPickerTrigger?.addEventListener('click', (event) => {
+    event.stopPropagation();
+    const isOpen = lessonDropdown?.classList.contains('is-open');
+    setDropdownOpen(!isOpen);
+  });
+
+  howToPlayBtn?.addEventListener('click', () => {
+    setHowToOpen(true);
+  });
+
+  howToPlayClose?.addEventListener('click', () => {
+    setHowToOpen(false);
+  });
+
+  howToPlayOk?.addEventListener('click', () => {
+    setHowToOpen(false);
+  });
+
+  howToPlayModal?.addEventListener('click', (event) => {
+    if (event.target === howToPlayModal) {
+      setHowToOpen(false);
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (lessonDropdown && !lessonDropdown.contains(event.target)) {
+      setDropdownOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      if (howToPlayModal && !howToPlayModal.hidden) {
+        setHowToOpen(false);
+        return;
+      }
+      if (lessonDropdown?.classList.contains('is-open')) {
+        setDropdownOpen(false);
+        lessonPickerTrigger?.focus();
+      }
+    }
+  });
+
+  renderLessonPicker();
+  startLesson(currentLesson);
 }

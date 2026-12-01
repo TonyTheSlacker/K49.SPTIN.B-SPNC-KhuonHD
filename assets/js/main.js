@@ -206,7 +206,7 @@ function upgradeKidFriendlyLayout() {
         </span>
       </button>
       <nav class="main-nav" id="mainNav" aria-label="Điều hướng chính">
-        <a href="dictionary.html" class="nav-link ${path === 'dictionary.html' ? 'active' : ''}">Nội dung trọng tâm</a>
+        <a href="dictionary.html" class="nav-link ${path === 'dictionary.html' ? 'active' : ''}">Tra cứu thuật ngữ</a>
         <a href="crossword.html" class="nav-link ${path === 'crossword.html' ? 'active' : ''}">Trò chơi ô chữ</a>
         <span class="star-counter-badge" id="header-star-count">Đã học ${completed.length}/17 bài</span>
       </nav>
@@ -298,9 +298,16 @@ function upgradeKidFriendlyLayout() {
   let activeStepIndex = 0;
   let showAllMode = false;
 
+  // Giữ nguyên nút "Xem toàn bộ bài" và thanh cuộn khung hành trình ở Bài 10, 11, 12, 13
+  const keepLegacyRail = [10, 11, 12, 13].includes(currentLesson.id);
+  if (!keepLegacyRail) {
+    document.documentElement.classList.add('has-sticky-rail');
+    document.body.classList.add('has-sticky-rail');
+  }
+
   // Cột hành trình bài học: đặt dọc bên trái phần nội dung, dính theo khi cuộn
   const stepperBar = document.createElement('nav');
-  stepperBar.className = 'kid-stepper-bar';
+  stepperBar.className = keepLegacyRail ? 'kid-stepper-bar' : 'kid-stepper-bar kid-stepper-bar--full';
   stepperBar.setAttribute('aria-label', 'Các bước của bài học');
 
   const pillsHtml = sections.map((sec, idx) => {
@@ -317,19 +324,41 @@ function upgradeKidFriendlyLayout() {
     `;
   }).join('');
 
-  stepperBar.innerHTML = `
-    <div class="rail-head">
-      <span class="rail-kicker">Bài ${currentLesson.id} · ${sections.length} bước</span>
-      <strong class="rail-title">${currentLesson.title.replace(/^Bài \d+:\s*/, '')}</strong>
-    </div>
-    <ol class="kid-step-pills" id="kid-step-pills-root">
-      ${pillsHtml}
-    </ol>
-    <div class="rail-actions">
-      <button type="button" class="kid-mode-toggle" id="btn-toggle-view-mode">Xem toàn bộ bài</button>
-      <a href="index.html" class="rail-back">← Danh sách bài học</a>
-    </div>
-  `;
+  if (keepLegacyRail) {
+    stepperBar.innerHTML = `
+      <div class="rail-head">
+        <span class="rail-kicker">Bài ${currentLesson.id} · ${sections.length} bước</span>
+        <strong class="rail-title">${currentLesson.title.replace(/^Bài \d+:\s*/, '')}</strong>
+      </div>
+      <ol class="kid-step-pills" id="kid-step-pills-root">
+        ${pillsHtml}
+      </ol>
+      <div class="rail-actions">
+        <button type="button" class="kid-mode-toggle" id="btn-toggle-view-mode">Xem toàn bộ bài</button>
+        <a href="index.html" class="rail-back">← Danh sách bài học</a>
+      </div>
+    `;
+  } else {
+    stepperBar.innerHTML = `
+      <div class="rail-head">
+        <strong class="rail-title">Bài ${currentLesson.id}. ${currentLesson.title.replace(/^Bài \d+:\s*/, '')} <span class="rail-step-count">(${sections.length} bước)</span></strong>
+      </div>
+      <button type="button" class="rail-steps-toggle" id="btn-toggle-steps-list" aria-expanded="false" aria-controls="kid-step-pills-root">
+        <span>Các tiến trình</span>
+        <span class="rail-steps-arrow" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </span>
+      </button>
+      <ol class="kid-step-pills" id="kid-step-pills-root">
+        ${pillsHtml}
+      </ol>
+      <div class="rail-actions">
+        <a href="index.html" class="rail-back">← Danh sách bài học</a>
+      </div>
+    `;
+  }
 
   const railHost = mainEl.parentElement;
   railHost.classList.add('has-rail');
@@ -359,6 +388,15 @@ function upgradeKidFriendlyLayout() {
 
   const pillButtons = Array.from(stepperBar.querySelectorAll('.kid-step-pill'));
   const toggleModeBtn = document.getElementById('btn-toggle-view-mode');
+  const toggleStepsBtn = document.getElementById('btn-toggle-steps-list');
+
+  if (toggleStepsBtn) {
+    toggleStepsBtn.addEventListener('click', () => {
+      const nextOpen = !stepperBar.classList.contains('is-steps-open');
+      stepperBar.classList.toggle('is-steps-open', nextOpen);
+      toggleStepsBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+    });
+  }
 
   function updateStepView(newIndex, shouldScroll = true) {
     activeStepIndex = newIndex;

@@ -1,38 +1,132 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Bài 17 Tin học lớp 6: Chương trình máy tính - trang bài học chuẩn với khởi động, kiến thức, luyện tập và điều hướng.">
-  <title>Bài 17. Chương trình máy tính</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261105b">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Bài 17 Tin học lớp 6: Chương trình máy tính - Học liệu số HCMUE." />
+  <title>Bài 17: Chương trình máy tính | Học liệu số Tin học 6 - HCMUE</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261105b" />
 </head>
 <body>
-  <header class="site-header"></header>
-  <div class="page-shell">
-    <main class="lesson-page">
-      <section class="lesson-page__intro" aria-labelledby="lesson-17-title">
-        <div class="lesson-page__eyebrow">Bài 17 · Tin học 6</div>
-        <h1 id="lesson-17-title">Chương trình máy tính</h1>
-        <p>Bài học giúp học sinh hiểu chương trình máy tính là gì và mối liên hệ giữa thuật toán với phần mềm.</p>
-      </section>
+  <div class="academic-Ribbon">
+    <div class="academic-Ribbon__inner">
+      <span>Chủ đề 6 (Chủ đề F): Giải quyết vấn đề với sự trợ giúp của máy tính · Mạch Khoa học máy tính (CS)</span>
+      <span>Sách giáo khoa Tin học 6 – Kết nối tri thức với cuộc sống (Trang 80 – 85)</span>
+    </div>
+  </div>
 
-      <!-- 1. KHỞI ĐỘNG -->
-      <section class="lesson-section" aria-labelledby="warmup-title">
-        <div class="lesson-section__header">
-          <span class="lesson-section__icon" aria-hidden="true">💻</span>
-          <div>
-            <h2 id="warmup-title">1. Khởi động</h2>
-            <p class="lesson-section__lead">Trò chơi "Lập trình Robot": Nạp các chỉ dẫn tuần tự để điều khiển Robot vượt chướng ngại vật đến đích.</p>
-          </div>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/Logo HCMUE.svg" alt="Logo HCMUE" class="brand__logo" />
+        <div class="brand__text">
+          <span class="brand__title">Học Liệu Số Tin Học 6</span>
+          <span class="brand__subtitle">Chủ đề 6 · Bài 17: Chương trình máy tính</span>
         </div>
-        <div class="lesson-frame lesson-frame--wide">
-          <iframe 
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="index.html" class="main-nav__link">Mục lục bài học</a>
+        <a href="dictionary.html" class="main-nav__link">Từ điển thuật ngữ</a>
+        <a href="crossword.html" class="main-nav__link">Ô chữ ôn tập</a>
+        <a href="algorithm.html" class="main-nav__link">Mô phỏng thuật toán</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container lesson-layout">
+    <!-- Cột mục lục tiến trình sư phạm bên trái -->
+    <aside class="lesson-sidebar" aria-label="Tiến trình bài học">
+      <div class="lesson-sidebar__title">Tiến trình bài học</div>
+      <ul class="pedagogical-steps">
+        <li>
+          <a href="#yeu-cau-can-dat" class="pedagogical-steps__link is-active">
+            <span class="step-index">0</span> Yêu cầu cần đạt
+          </a>
+        </li>
+        <li>
+          <a href="#khoi-dong" class="pedagogical-steps__link">
+            <span class="step-index">1</span> Hoạt động Khởi động
+          </a>
+        </li>
+        <li>
+          <a href="#kham-pha-1" class="pedagogical-steps__link">
+            <span class="step-index">2</span> 1. Chương trình &amp; Ngôn ngữ lập trình
+          </a>
+        </li>
+        <li>
+          <a href="#kham-pha-2" class="pedagogical-steps__link">
+            <span class="step-index">3</span> 2. Thực hành tạo chương trình Scratch
+          </a>
+        </li>
+        <li>
+          <a href="#luyen-tap" class="pedagogical-steps__link">
+            <span class="step-index">4</span> Hoạt động Luyện tập
+          </a>
+        </li>
+        <li>
+          <a href="#van-dung" class="pedagogical-steps__link">
+            <span class="step-index">5</span> Hoạt động Vận dụng
+          </a>
+        </li>
+      </ul>
+
+      <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-light);">
+        <button
+          type="button"
+          id="mark-lesson-complete"
+          data-lesson-id="17"
+          class="btn btn--primary"
+          style="width: 100%; justify-content: center;"
+        >
+          Đánh dấu đã hoàn thành bài học
+        </button>
+      </div>
+    </aside>
+
+    <!-- Nội dung bài học chính -->
+    <main class="lesson-main">
+      <header id="yeu-cau-can-dat" class="lesson-header">
+        <div style="display: flex; gap: 0.5rem; align-items: center;">
+          <span class="topic-code">Bài 17</span>
+          <span class="strand-badge strand-badge--cs">Mạch CS · Khoa học máy tính</span>
+        </div>
+        <h1 class="lesson-header__title">Chương trình máy tính</h1>
+
+        <div class="objectives-box">
+          <div class="objectives-box__title">Sau bài học này em sẽ</div>
+          <ul>
+            <li>Biết được <strong>chương trình máy tính</strong> là một dãy các lệnh chỉ dẫn từng bước của thuật toán để máy tính hiểu và thực hiện được.</li>
+            <li>Biết được <strong>ngôn ngữ lập trình</strong> là ngôn ngữ được dùng để viết chương trình máy tính.</li>
+            <li>Xác định được <strong>Đầu vào (Input)</strong>, <strong>Đầu ra (Output)</strong> của bài toán thực tế và mô tả được thuật toán bằng sơ đồ khối.</li>
+            <li>Chuyển đổi được thuật toán đơn giản từ sơ đồ khối sang chương trình bằng ngôn ngữ lập trình trực quan <strong>Scratch</strong>.</li>
+          </ul>
+        </div>
+      </header>
+
+      <!-- 1. HOẠT ĐỘNG KHỞI ĐỘNG -->
+      <section id="khoi-dong" class="lesson-section">
+        <div class="lesson-section__header">
+          <span class="section-pill">Hoạt động 1</span>
+          <h2 class="lesson-section__title">Khởi động: Làm theo chỉ dẫn &amp; Lập trình Robot</h2>
+        </div>
+
+        <p>
+          Trong trò chơi <em>"Làm theo chỉ dẫn"</em> (vẽ lại bức tranh chú cá theo lời mô tả từng nét của bạn), người vẽ chỉ có thể hoàn thành chính xác khi nhận được một dãy chỉ dẫn <strong>rõ ràng, chi tiết và đúng thứ tự</strong>. Máy tính cũng vậy: để máy tính thực hiện công việc thay con người, ta phải nạp cho nó một chuỗi lệnh chính xác!
+        </p>
+
+        <div class="sgk-activity-box">
+          <span class="sgk-activity-box__label">Nhiệm vụ trải nghiệm: Điều khiển Robot vượt chướng ngại vật</span>
+          <p>
+            Em hãy chọn các khối lệnh (<strong>Tiến 1 ô</strong>, <strong>Xoay Trái</strong>, <strong>Xoay Phải</strong>) theo đúng trình tự để dẫn chú Robot 🤖 đi vòng qua các tảng đá 🪨 và chạm tới lá cờ đích 🚩.
+          </p>
+        </div>
+
+        <!-- TRÒ CHƠI 1: ROBOT RUNNER -->
+        <div class="interactive-embed" style="background: #0f172a; border: 2px solid #334155; border-radius: var(--radius-md); padding: 0.5rem; margin-top: 1rem; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.15);">
+          <iframe
             title="Khởi động - Lập trình viên Robot"
-            style="width: 100%; height: 620px; border: none; border-radius: 16px; background: #0f172a;"
+            style="width: 100%; height: 470px; border: none; border-radius: 12px; background: #0f172a; display: block;"
             loading="lazy"
             allow="autoplay"
             allowfullscreen
@@ -49,7 +143,6 @@
     .game-container { display:flex; gap:16px; max-width:850px; width:100%; background:#1e293b; border-radius:18px; padding:16px; border:2px solid #334155; }
     @media(max-width:700px){ .game-container { flex-direction:column; align-items:center; } }
     
-    /* Grid 5x5 */
     .grid-view { display:flex; flex-direction:column; align-items:center; gap:8px; }
     .grid-board { display:grid; grid-template-columns: repeat(5, 52px); grid-template-rows: repeat(5, 52px); gap:4px; background:#0f172a; padding:6px; border-radius:12px; border:2px solid #475569; }
     .cell { width:52px; height:52px; background:#1e293b; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; transition:0.2s; position:relative; }
@@ -58,10 +151,9 @@
     
     .bot { width:38px; height:38px; background:#38bdf8; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; box-shadow:0 0 12px #38bdf8; transition:all 0.3s ease; position:absolute; }
     
-    /* Controls & Program Stack */
-    .program-panel { flex:1; display:flex; flex-direction:column; gap:10px; }
-    .panel-title { font-size:1.1rem; color:#38bdf8; font-weight:900; }
-    .code-list { min-height:120px; max-height:160px; overflow-y:auto; background:#0f172a; border-radius:10px; border:1px solid #334155; padding:8px; display:flex; flex-direction:column; gap:6px; }
+    .program-panel { flex:1; display:flex; flex-direction:column; gap:10px; width:100%; }
+    .panel-title { font-size:1.05rem; color:#38bdf8; font-weight:900; }
+    .code-list { min-height:130px; max-height:175px; overflow-y:auto; background:#0f172a; border-radius:10px; border:1px solid #334155; padding:8px; display:flex; flex-direction:column; gap:6px; }
     .code-item { background:#334155; padding:6px 12px; border-radius:6px; font-size:0.85rem; font-weight:800; display:flex; justify-content:space-between; align-items:center; border-left:4px solid #38bdf8; }
     .code-item.active-cmd { background:#0369a1; border-color:#f59e0b; }
     
@@ -69,16 +161,16 @@
     .cmd-btn { background:#334155; color:#cbd5e1; border:none; border-radius:8px; padding:10px 4px; font-size:0.85rem; font-weight:800; cursor:pointer; transition:0.2s; }
     .cmd-btn:hover { background:#475569; color:#fff; }
     .action-group { display:flex; gap:8px; margin-top:auto; }
-    .run-btn { flex:2; background:#10b981; color:#fff; border:none; border-radius:8px; padding:12px; font-size:1rem; font-weight:900; cursor:pointer; }
+    .run-btn { flex:2; background:#10b981; color:#fff; border:none; border-radius:8px; padding:11px; font-size:0.95rem; font-weight:900; cursor:pointer; }
     .run-btn:hover { background:#059669; }
-    .clear-btn { flex:1; background:#ef4444; color:#fff; border:none; border-radius:8px; padding:12px; font-size:0.9rem; font-weight:800; cursor:pointer; }
+    .clear-btn { flex:1; background:#ef4444; color:#fff; border:none; border-radius:8px; padding:11px; font-size:0.9rem; font-weight:800; cursor:pointer; }
     .status-msg { font-size:0.85rem; font-weight:800; min-height:24px; text-align:center; color:#f59e0b; }
   &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
   &lt;div class=&quot;game-container&quot;&gt;
     &lt;div class=&quot;grid-view&quot;&gt;
-      &lt;div style=&quot;font-weight:900; font-size:0.95rem; color:#94a3b8;&quot;&gt;SÂN CHƠI LẬP TRÌNH 5x5&lt;/div&gt;
+      &lt;div style=&quot;font-weight:900; font-size:0.92rem; color:#94a3b8;&quot;&gt;SÂN CHƠI LẬP TRÌNH 5x5&lt;/div&gt;
       &lt;div class=&quot;grid-board&quot; id=&quot;board&quot;&gt;&lt;/div&gt;
       &lt;div class=&quot;status-msg&quot; id=&quot;status&quot;&gt;Nạp các lệnh chỉ dẫn rồi bấm 'Chạy'!&lt;/div&gt;
     &lt;/div&gt;
@@ -86,7 +178,7 @@
     &lt;div class=&quot;program-panel&quot;&gt;
       &lt;div class=&quot;panel-title&quot;&gt;📜 BẢNG LỆNH CỦA BẠN&lt;/div&gt;
       &lt;div class=&quot;code-list&quot; id=&quot;code-queue&quot;&gt;
-        &lt;div style=&quot;color:#64748b; font-size:0.85rem; text-align:center; margin-top:35px;&quot;&gt;Chưa có lệnh nào. Nhấn các nút bên dưới để thêm lệnh.&lt;/div&gt;
+        &lt;div style=&quot;color:#64748b; font-size:0.85rem; text-align:center; margin-top:40px;&quot;&gt;Chưa có lệnh nào. Nhấn các nút bên dưới để thêm lệnh.&lt;/div&gt;
       &lt;/div&gt;
 
       &lt;div style=&quot;font-size:0.85rem; color:#94a3b8; font-weight:800;&quot;&gt;Khối lệnh điều khiển:&lt;/div&gt;
@@ -109,7 +201,6 @@
     const statusEl = document.getElementById('status');
     const btnRun = document.getElementById('btn-run');
 
-    // Web Audio Sound FX
     const aCtx = new (window.AudioContext || window.webkitAudioContext)();
     function beep(f, dur) {
       try {
@@ -129,9 +220,9 @@
       [0,1,1,0,0],
       [0,0,0,1,0],
       [0,1,0,0,0],
-      [0,0,0,0,2] // 2: Cờ đích
+      [0,0,0,0,2]
     ];
-    let botPos = {x:0, y:0, dir:0}; // dir: 0: Phải, 1: Xuống, 2: Trái, 3: Lên
+    let botPos = {x:0, y:0, dir:0};
     let program = [];
     let isRunning = false;
 
@@ -165,7 +256,7 @@
 
     function addCmd(type) {
       if(isRunning) return;
-      if(program.length &gt;= 14) { statusEl.textContent = 'Đã đầy bộ nhớ 14 lệnh!'; return; }
+      if(program.length &gt;= 16) { statusEl.textContent = 'Đã đầy bộ nhớ 16 lệnh!'; return; }
       beep(450, 0.08);
       program.push(type);
       updateQueueUI();
@@ -173,7 +264,7 @@
 
     function updateQueueUI() {
       if(program.length === 0) {
-        queueEl.innerHTML = '&lt;div style=&quot;color:#64748b; font-size:0.85rem; text-align:center; margin-top:35px;&quot;&gt;Chưa có lệnh nào. Nhấn các nút bên dưới để thêm lệnh.&lt;/div&gt;';
+        queueEl.innerHTML = '&lt;div style=&quot;color:#64748b; font-size:0.85rem; text-align:center; margin-top:40px;&quot;&gt;Chưa có lệnh nào. Nhấn các nút bên dưới để thêm lệnh.&lt;/div&gt;';
         return;
       }
       queueEl.innerHTML = '';
@@ -181,7 +272,7 @@
         const item = document.createElement('div');
         item.className = 'code-item';
         item.id = `cmd-${idx}`;
-        let name = cmd === 'FORWARD' ? 'Bước 1: Tiến 1 ô' : (cmd === 'LEFT' ? 'Xoay Trái 90°' : 'Xoay Phải 90°');
+        let name = cmd === 'FORWARD' ? 'Tiến 1 ô' : (cmd === 'LEFT' ? 'Xoay Trái 90°' : 'Xoay Phải 90°');
         item.innerHTML = `&lt;span&gt;${idx+1}. ${name}&lt;/span&gt;&lt;span style=&quot;cursor:pointer; color:#ef4444;&quot; onclick=&quot;removeCmd(${idx})&quot;&gt;✖&lt;/span&gt;`;
         queueEl.appendChild(item);
       });
@@ -198,7 +289,7 @@
       if(isRunning || program.length === 0) return;
       isRunning = true;
       btnRun.disabled = true;
-      statusEl.textContent = 'Máy tính đang thực thi chỉ dẫn...';
+      statusEl.textContent = 'Máy tính đang thực thi chương trình...';
 
       botPos = {x:0, y:0, dir:0};
       renderBot();
@@ -229,7 +320,7 @@
           }
           if(map[ny][nx] === 1) {
             beep(120, 0.4);
-            statusEl.textContent = '💥 Đâm vào tảng đá! Thuật toán chưa tối ưu.';
+            statusEl.textContent = '💥 Đâm vào tảng đá! Hãy điều chỉnh lại thứ tự lệnh.';
             finishRun();
             return;
           }
@@ -238,7 +329,7 @@
           beep(580, 0.1);
         }
         renderBot();
-        await new Promise(res =&gt; setTimeout(res, 450));
+        await new Promise(res =&gt; setTimeout(res, 420));
 
         if(map[botPos.y][botPos.x] === 2) {
           beep(880, 0.2);
@@ -275,59 +366,118 @@
 &lt;/html&gt;"
           ></iframe>
         </div>
+
+        <p style="margin-top: 1rem; font-weight: 700; color: #0284c7;">
+          &rarr; Kết luận rút ra: Tập hợp các chỉ dẫn tuần tự giúp Robot hoàn thành nhiệm vụ được gọi là <strong>Chương trình máy tính</strong>!
+        </p>
       </section>
 
-      <!-- 2. KHÁM PHÁ KIẾN THỨC -->
-      <section class="lesson-section" aria-labelledby="knowledge-title">
+      <!-- 2. HÌNH THÀNH KIẾN THỨC: MỤC 1 -->
+      <section id="kham-pha-1" class="lesson-section">
         <div class="lesson-section__header">
-          <span class="lesson-section__icon" aria-hidden="true">📦</span>
-          <div>
-            <h2 id="knowledge-title">2. Khám phá kiến thức</h2>
-            <p class="lesson-section__lead">Tóm tắt mối liên hệ giữa thuật toán, chương trình và kết quả thực hiện.</p>
+          <span class="section-pill">Khám phá 1</span>
+          <h2 class="lesson-section__title">1. Chương trình máy tính – Thực hiện thuật toán</h2>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1rem 0;">
+          <div style="background: #eff6ff; border: 2px solid #93c5fd; border-radius: 12px; padding: 1.1rem;">
+            <div style="font-weight: 800; color: #1e40af; font-size: 1.08rem; margin-bottom: 0.4rem;">💻 Chương trình máy tính</div>
+            <p style="font-size: 0.93rem; color: #334155; margin: 0; line-height: 1.6;">
+              Là một <strong>dãy các lệnh</strong> chỉ dẫn từng bước của thuật toán để máy tính hiểu và thực hiện được một nhiệm vụ cụ thể.
+            </p>
+          </div>
+
+          <div style="background: #f0fdf4; border: 2px solid #86efac; border-radius: 12px; padding: 1.1rem;">
+            <div style="font-weight: 800; color: #166534; font-size: 1.08rem; margin-bottom: 0.4rem;">🧩 Ngôn ngữ lập trình</div>
+            <p style="font-size: 0.93rem; color: #334155; margin: 0; line-height: 1.6;">
+              Là ngôn ngữ dùng để viết chương trình máy tính (ví dụ: ngôn ngữ lập trình trực quan kéo thả <strong>Scratch</strong>, hoặc Python, C++...).
+            </p>
           </div>
         </div>
-        <div class="lesson-knowledge">
-          <div class="lesson-frame lesson-frame--wide">
-            <iframe title="Video bài giảng - Chương trình máy tính" srcdoc="<!DOCTYPE html><html lang='vi'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><style>html,body{margin:0;min-height:100%;}body{display:grid;place-items:center;background:#0b1220;color:#e5eefc;font-family:Nunito,sans-serif;text-align:center;padding:24px;}div{max-width:420px;line-height:1.6;}strong{display:block;font-size:1.15rem;margin-bottom:8px;}small{display:block;opacity:.8;margin-top:8px;}</style></head><body><div><strong>📺 Video bài giảng Bài 17</strong><div>Nhúng video ngắn giải thích chương trình máy tính và thuật toán.</div><small>Placeholder tối cho chế độ dark mode.</small></div>  <footer class="site-footer">
-    <div class="footer-inner">
-      <div>
-        <strong>Sản phẩm Nghiên cứu - Nhóm Tứ Tin - Lớp K49.SPTIN.B</strong><br>
-        <span>Đề tài: Thiết kế công cụ hỗ trợ học sinh lớp 6 gặp khó khăn trong việc tiếp thu kiến thức môn Tin học.</span>
-      </div>
-      <div>
-        <strong>HCMUE</strong>
-      </div>
-    </div>
-  </footer>
-</body></html>" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>
+
+        <!-- TRÒ CHƠI MỚI 1: TÍNH TỔNG HAI SỐ a VÀ b -->
+        <div class="interactive-embed" style="background: #ffffff; border: 2px solid #e2e8f0; border-radius: var(--radius-md); padding: 1.25rem; margin: 1.15rem 0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+          <div style="font-weight: 800; color: #0284c7; font-size: 1.06rem; margin-bottom: 0.4rem;">
+            🧮 Thử nghiệm trực quan 1: Chuyển thuật toán "Tính tổng hai số <em>a</em> và <em>b</em>" sang Scratch (SGK trang 72)
           </div>
-          <aside class="lesson-summary" aria-label="Tóm tắt kiến thức bài 17">
-            <h3>Tóm tắt bài học</h3>
-            <p>Chương trình máy tính là tập hợp các lệnh giúp máy tính thực hiện một công việc cụ thể theo thuật toán đã định.</p>
-            <ul>
-              <li>Thuật toán là ý tưởng từng bước.</li>
-              <li>Chương trình là cách viết thuật toán bằng ngôn ngữ máy tính.</li>
-              <li>Một chương trình có thể tạo ra nhiều sản phẩm hữu ích.</li>
-              <li>Kiểm tra và sửa lỗi là phần quan trọng khi làm chương trình.</li>
-            </ul>
-            <a class="lesson-download" href="#" role="button" aria-label="Tải phiếu học tập Bài 17">Tải phiếu học tập</a>
-          </aside>
+          <p style="font-size: 0.92rem; color: #64748b; margin-bottom: 0.85rem;">
+            Em hãy ghép đúng các thành phần của thuật toán tính tổng hai số <em>a</em> và <em>b</em> với các câu lệnh tương ứng trong chương trình Scratch:
+          </p>
+
+          <div style="display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.93rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.6rem; align-items: center; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.75rem;">
+              <div><strong>1. Đầu vào (Input):</strong> Nhập hai số <em>a</em> và <em>b</em></div>
+              <select id="sum-map-1" style="padding: 0.45rem; border-radius: 6px; border: 1px solid #94a3b8;">
+                <option value="">-- Chọn lệnh Scratch tương ứng --</option>
+                <option value="input">Hỏi "Nhập số a", đặt a thành trả lời; Hỏi "Nhập số b", đặt b thành trả lời</option>
+                <option value="process">Đặt Tổng thành (a + b)</option>
+                <option value="output">Nói kết hợp "Tổng hai số là:" và Tổng</option>
+              </select>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.6rem; align-items: center; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.75rem;">
+              <div><strong>2. Bước xử lý:</strong> <strong>Tổng</strong> &larr; <em>a</em> + <em>b</em></div>
+              <select id="sum-map-2" style="padding: 0.45rem; border-radius: 6px; border: 1px solid #94a3b8;">
+                <option value="">-- Chọn lệnh Scratch tương ứng --</option>
+                <option value="input">Hỏi "Nhập số a", đặt a thành trả lời; Hỏi "Nhập số b", đặt b thành trả lời</option>
+                <option value="process">Đặt Tổng thành (a + b)</option>
+                <option value="output">Nói kết hợp "Tổng hai số là:" và Tổng</option>
+              </select>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.6rem; align-items: center; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.75rem;">
+              <div><strong>3. Đầu ra (Output):</strong> Thông báo giá trị của tổng</div>
+              <select id="sum-map-3" style="padding: 0.45rem; border-radius: 6px; border: 1px solid #94a3b8;">
+                <option value="">-- Chọn lệnh Scratch tương ứng --</option>
+                <option value="input">Hỏi "Nhập số a", đặt a thành trả lời; Hỏi "Nhập số b", đặt b thành trả lời</option>
+                <option value="process">Đặt Tổng thành (a + b)</option>
+                <option value="output">Nói kết hợp "Tổng hai số là:" và Tổng</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin-top: 0.85rem;">
+            <button type="button" class="btn btn--primary" id="sum-check-btn">Kiểm tra kết quả</button>
+            <span id="sum-check-msg" style="font-weight: 700; font-size: 0.92rem;"></span>
+          </div>
+        </div>
+
+        <div class="sgk-core-box">
+          <span class="sgk-core-box__label">Kiến thức cốt lõi cần ghi nhớ</span>
+          <ul>
+            <li><strong>Thuật toán</strong> là ý tưởng giải quyết bài toán từng bước; <strong>Chương trình</strong> là cách diễn đạt thuật toán bằng ngôn ngữ lập trình để máy tính thực hiện.</li>
+            <li>Mỗi lệnh trong chương trình Scratch tương ứng với một bước xử lý dữ liệu từ <strong>Đầu vào</strong> đến <strong>Đầu ra</strong>.</li>
+          </ul>
         </div>
       </section>
 
-      <!-- 3. LUYỆN TẬP & VẬN DỤNG -->
-      <section class="lesson-section" aria-labelledby="practice-title">
+      <!-- 3. HÌNH THÀNH KIẾN THỨC: MỤC 2 (THỰC HÀNH SCRATCH LAB) -->
+      <section id="kham-pha-2" class="lesson-section">
         <div class="lesson-section__header">
-          <span class="lesson-section__icon" aria-hidden="true">🧪</span>
-          <div>
-            <h2 id="practice-title">3. Luyện tập &amp; Vận dụng</h2>
-            <p class="lesson-section__lead">Thực hành lắp ghép và vận hành chương trình Scratch tính lãi lỗ bán thiệp (Theo KHBD Bài 17).</p>
-          </div>
+          <span class="section-pill">Khám phá 2</span>
+          <h2 class="lesson-section__title">2. Thực hành tạo chương trình: Tính tiền lãi/lỗ bán thiệp</h2>
         </div>
-        <div class="lesson-frame lesson-frame--wide">
-          <iframe 
-            title="Luyện tập &amp; Vận dụng - Scratch Simulator"
-            style="width: 100%; height: 650px; border: none; border-radius: 16px; background: #0f172a;"
+
+        <div class="sgk-activity-box">
+          <span class="sgk-activity-box__label">Bài toán thực hành (SGK &amp; KHBD Bài 17)</span>
+          <p>
+            Lớp em làm thiệp chúc mừng để gây quỹ. Hãy viết chương trình Scratch nhập vào <strong>số tiền bán thiệp (<em>a</em>)</strong> và <strong>số tiền mua vật liệu (<em>b</em>)</strong>:
+          </p>
+          <ul style="padding-left: 1.25rem; margin-top: 0.4rem; color: var(--text-secondary);">
+            <li>Nếu <em>a</em> &ge; <em>b</em>: Thông báo <strong>Tiền lãi</strong> = <em>a</em> &minus; <em>b</em>.</li>
+            <li>Ngược lại (<em>a</em> &lt; <em>b</em>): Thông báo <strong>Tiền bị lỗ</strong> = <em>b</em> &minus; <em>a</em>.</li>
+          </ul>
+        </div>
+
+        <p style="font-size: 0.93rem; color: #0284c7; font-weight: 700; margin-top: 0.65rem;">
+          💡 Hướng dẫn thao tác: Em hãy <u>bấm chọn</u> hoặc <u>kéo thả thẳng</u> các khối từ kho bên trái sang kịch bản, kéo/vuốt đổi vị trí (hoặc bấm <code>▲</code> <code>▼</code>) cho đúng trình tự thuật toán để <strong>mở khóa Sân khấu chạy thực tế</strong>!
+        </p>
+
+        <!-- TRÒ CHƠI 2: SCRATCH LAB (KHÓA TAB SÂN KHẤU CHO ĐẾN KHI GHÉP ĐÚNG) -->
+        <div class="interactive-embed" style="background: #0f172a; border: 2px solid #334155; border-radius: var(--radius-md); padding: 0.5rem; margin-top: 0.75rem; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.15);">
+          <iframe
+            title="Thực hành - Scratch Lab Tính lãi lỗ bán thiệp"
+            style="width: 100%; height: 570px; border: none; border-radius: 12px; background: #0f172a; display: block;"
             loading="lazy"
             allow="autoplay"
             allowfullscreen
@@ -343,28 +493,40 @@
     body { background:#0f172a; color:#f8fafc; padding:14px; min-height:100vh; display:flex; flex-direction:column; align-items:center; }
     .app-box { width:100%; max-width:880px; background:#1e293b; border-radius:18px; border:2px solid #334155; padding:16px; }
     
-    .nav-tabs { display:flex; gap:10px; margin-bottom:14px; border-bottom:2px solid #334155; padding-bottom:10px; }
-    .tab-btn { background:#334155; color:#cbd5e1; border:none; padding:8px 16px; border-radius:8px; font-weight:800; cursor:pointer; }
+    .nav-tabs { display:flex; gap:10px; margin-bottom:14px; border-bottom:2px solid #334155; padding-bottom:10px; flex-wrap:wrap; }
+    .tab-btn { background:#334155; color:#cbd5e1; border:none; padding:9px 16px; border-radius:8px; font-weight:800; cursor:pointer; transition:0.2s; font-size:0.9rem; }
     .tab-btn.active { background:#38bdf8; color:#0f172a; }
+    .tab-btn.locked { background:#1e293b; border:1px dashed #475569; color:#94a3b8; opacity:0.65; cursor:not-allowed; }
+    .tab-btn.unlocked-glow { background:#10b981; color:#fff; box-shadow:0 0 12px rgba(16, 185, 129, 0.45); }
 
-    /* Builder Area */
-    .builder-grid { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
-    @media(max-width:700px){ .builder-grid { grid-template-columns:1fr; } }
-    .column-box { background:#0f172a; border-radius:12px; padding:12px; border:1px solid #334155; }
-    .column-title { font-size:0.9rem; font-weight:900; color:#38bdf8; margin-bottom:10px; }
+    .builder-grid { display:grid; grid-template-columns: 1fr 1.15fr; gap:16px; }
+    @media(max-width:720px){ .builder-grid { grid-template-columns:1fr; } }
+    .column-box { background:#0f172a; border-radius:12px; padding:12px; border:1px solid #334155; display:flex; flex-direction:column; }
+    .column-title { font-size:0.88rem; font-weight:900; color:#38bdf8; margin-bottom:8px; }
     
-    .block-list { display:flex; flex-direction:column; gap:8px; min-height:220px; }
-    .scratch-block { padding:8px 12px; border-radius:8px; font-size:0.85rem; font-weight:800; cursor:pointer; user-select:none; border-left:6px solid rgba(0,0,0,0.3); transition:0.2s; }
-    .scratch-block:hover { transform:translateX(4px); }
+    .block-list { display:flex; flex-direction:column; gap:7px; min-height:290px; padding:4px; border-radius:8px; transition:background 0.2s; }
+    .block-list.drop-zone-active { background: rgba(56, 189, 248, 0.08); outline: 2px dashed #38bdf8; }
+
+    .scratch-block { padding:8px 10px; border-radius:8px; font-size:0.84rem; font-weight:800; cursor:grab; user-select:none; border-left:6px solid rgba(0,0,0,0.3); transition:transform 0.15s, box-shadow 0.15s, opacity 0.15s; display:flex; align-items:center; justify-content:space-between; gap:6px; touch-action:none; }
+    .scratch-block:active { cursor:grabbing; }
+    .scratch-block:hover { transform:translateX(3px); }
+    .scratch-block.dragging { opacity:0.45; transform:scale(0.98); }
+    .scratch-block.drag-over-top { border-top: 3px solid #38bdf8; }
+    .scratch-block.drag-over-bottom { border-bottom: 3px solid #38bdf8; }
+
+    .block-controls { display:flex; align-items:center; gap:4px; flex-shrink:0; }
+    .mini-btn { background:rgba(15,23,42,0.35); color:#fff; border:none; border-radius:4px; width:22px; height:22px; font-size:0.72rem; font-weight:900; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+    .mini-btn:hover { background:rgba(15,23,42,0.7); }
+    .mini-btn.del:hover { background:#ef4444; }
+
     .c-event { background:#eab308; color:#422006; }
     .c-sensing { background:#0284c7; color:#fff; }
     .c-control { background:#f97316; color:#fff; }
     .c-looks { background:#8b5cf6; color:#fff; }
     
-    /* Interactive Run Stage */
-    .stage { background:radial-gradient(circle at center, #334155, #0f172a); border-radius:14px; border:2px solid #475569; min-height:280px; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; overflow:hidden; padding:20px; }
+    .stage { background:radial-gradient(circle at center, #334155, #0f172a); border-radius:14px; border:2px solid #475569; min-height:290px; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; overflow:hidden; padding:20px; }
     .cat-avatar { font-size:4.5rem; transition:transform 0.3s; }
-    .speech-bubble { background:#fff; color:#0f172a; font-weight:800; font-size:1rem; padding:10px 18px; border-radius:16px; border-bottom-left-radius:0; box-shadow:0 6px 16px rgba(0,0,0,0.4); margin-bottom:10px; max-width:320px; text-align:center; }
+    .speech-bubble { background:#fff; color:#0f172a; font-weight:800; font-size:1rem; padding:10px 18px; border-radius:16px; border-bottom-left-radius:0; box-shadow:0 6px 16px rgba(0,0,0,0.4); margin-bottom:10px; max-width:340px; text-align:center; }
     .interactive-input-box { display:flex; gap:8px; width:100%; max-width:320px; margin-top:14px; }
     .num-input { flex:1; padding:10px; border-radius:8px; border:2px solid #38bdf8; background:#1e293b; color:#fff; font-weight:800; font-size:1rem; outline:none; }
     .submit-btn { background:#10b981; color:#fff; border:none; padding:10px 16px; border-radius:8px; font-weight:800; cursor:pointer; }
@@ -375,21 +537,19 @@
   &lt;div class=&quot;app-box&quot;&gt;
     &lt;div class=&quot;nav-tabs&quot;&gt;
       &lt;button class=&quot;tab-btn active&quot; id=&quot;tab-build&quot; onclick=&quot;switchTab('build')&quot;&gt;🧩 1. Lập trình ghép khối&lt;/button&gt;
-      &lt;button class=&quot;tab-btn&quot; id=&quot;tab-run&quot; onclick=&quot;switchTab('run')&quot;&gt;🐱 2. Sân khấu chạy thực tế&lt;/button&gt;
+      &lt;button class=&quot;tab-btn locked&quot; id=&quot;tab-run&quot; onclick=&quot;switchTab('run')&quot;&gt;🔒 2. Sân khấu chạy thực tế (Ghép đúng để mở)&lt;/button&gt;
     &lt;/div&gt;
 
     &lt;!-- TAB 1: GHÉP KHỐI LỆNH --&gt;
     &lt;div id=&quot;view-build&quot; class=&quot;builder-grid&quot;&gt;
       &lt;div class=&quot;column-box&quot;&gt;
-        &lt;div class=&quot;column-title&quot;&gt;KHO KHỐI LỆNH (Click để chọn vào kịch bản):&lt;/div&gt;
+        &lt;div class=&quot;column-title&quot;&gt;KHO KHỐI LỆNH (Bấm hoặc kéo sang phải):&lt;/div&gt;
         &lt;div class=&quot;block-list&quot; id=&quot;pool-blocks&quot;&gt;&lt;/div&gt;
       &lt;/div&gt;
       &lt;div class=&quot;column-box&quot;&gt;
-        &lt;div class=&quot;column-title&quot;&gt;KỊCH BẢN TÍNH LÃI/LỖ BÁN THIỆP (Click để gỡ bỏ):&lt;/div&gt;
-        &lt;div class=&quot;block-list&quot; id=&quot;user-script&quot;&gt;
-          &lt;div style=&quot;color:#64748b; font-size:0.85rem; text-align:center; margin-top:50px;&quot;&gt;Hãy bấm chọn các khối bên trái theo đúng thứ tự thuật toán!&lt;/div&gt;
-        &lt;/div&gt;
-        &lt;div id=&quot;build-msg&quot; style=&quot;font-size:0.85rem; font-weight:800; margin-top:10px; color:#f59e0b;&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;column-title&quot;&gt;KỊCH BẢN TÍNH LÃI/LỖ (Kéo/vuốt đổi vị trí hoặc bấm ▲▼):&lt;/div&gt;
+        &lt;div class=&quot;block-list&quot; id=&quot;user-script&quot;&gt;&lt;/div&gt;
+        &lt;div id=&quot;build-msg&quot; style=&quot;font-size:0.84rem; font-weight:800; margin-top:10px; color:#f59e0b; min-height:22px; line-height:1.4;&quot;&gt;&lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
 
@@ -404,7 +564,7 @@
           &lt;button class=&quot;submit-btn&quot; onclick=&quot;processUserInput()&quot;&gt;Gửi ✔&lt;/button&gt;
         &lt;/div&gt;
       &lt;/div&gt;
-      &lt;div style=&quot;display:flex; justify-content:space-between; align-items:center; margin-top:12px;&quot;&gt;
+      &lt;div style=&quot;display:flex; justify-content:space-between; align-items:center; margin-top:12px; flex-wrap:wrap; gap:8px;&quot;&gt;
         &lt;button style=&quot;background:#10b981; color:#fff; border:none; border-radius:8px; padding:10px 18px; font-weight:800; cursor:pointer;&quot; onclick=&quot;startScratchExecution()&quot;&gt;🏳️ NHẤN LÁ CỜ XANH ĐỂ CHẠY&lt;/button&gt;
         &lt;span style=&quot;color:#94a3b8; font-size:0.85rem; font-weight:700;&quot;&gt;Biến: a = &lt;span id=&quot;var-a&quot; style=&quot;color:#38bdf8;&quot;&gt;0&lt;/span&gt;đ | b = &lt;span id=&quot;var-b&quot; style=&quot;color:#38bdf8;&quot;&gt;0&lt;/span&gt;đ&lt;/span&gt;
       &lt;/div&gt;
@@ -437,66 +597,241 @@
 
     let pool = [...correctOrder].sort(() =&gt; Math.random() - 0.5);
     let myScript = [];
+    let isScriptUnlocked = false;
+    let dragSource = null;
+
+    function moveScriptItem(fromIdx, toIdx) {
+      if (fromIdx === toIdx || fromIdx &lt; 0 || toIdx &lt; 0 || fromIdx &gt;= myScript.length || toIdx &gt;= myScript.length) return;
+      const [moved] = myScript.splice(fromIdx, 1);
+      myScript.splice(toIdx, 0, moved);
+      sfx(480, 0.06);
+      renderBlocks();
+    }
 
     function renderBlocks() {
       const poolEl = document.getElementById('pool-blocks');
       const scriptEl = document.getElementById('user-script');
       const msgEl = document.getElementById('build-msg');
+      const tabRun = document.getElementById('tab-run');
 
       poolEl.innerHTML = '';
-      pool.forEach(b =&gt; {
+      pool.forEach((b, pIdx) =&gt; {
         const d = document.createElement('div');
         d.className = `scratch-block ${b.cls}`;
-        d.textContent = b.text;
+        d.draggable = true;
+        d.innerHTML = `&lt;span&gt;${b.text}&lt;/span&gt;&lt;span style=&quot;opacity:0.75; font-size:0.78rem;&quot;&gt;+ Thêm&lt;/span&gt;`;
+
         d.onclick = () =&gt; {
           sfx(520, 0.08);
           myScript.push(b);
           pool = pool.filter(x =&gt; x.id !== b.id);
           renderBlocks();
         };
+
+        d.addEventListener('dragstart', (e) =&gt; {
+          dragSource = { from: 'pool', index: pIdx, blockId: b.id };
+          d.classList.add('dragging');
+          e.dataTransfer.effectAllowed = 'move';
+        });
+        d.addEventListener('dragend', () =&gt; {
+          d.classList.remove('dragging');
+          scriptEl.classList.remove('drop-zone-active');
+        });
+
         poolEl.appendChild(d);
       });
 
+      scriptEl.innerHTML = '';
+      scriptEl.ondragover = (e) =&gt; {
+        e.preventDefault();
+        scriptEl.classList.add('drop-zone-active');
+      };
+      scriptEl.ondragleave = () =&gt; {
+        scriptEl.classList.remove('drop-zone-active');
+      };
+      scriptEl.ondrop = (e) =&gt; {
+        e.preventDefault();
+        scriptEl.classList.remove('drop-zone-active');
+        if (!dragSource) return;
+        if (dragSource.from === 'pool') {
+          const item = pool.find(x =&gt; x.id === dragSource.blockId);
+          if (item) {
+            myScript.push(item);
+            pool = pool.filter(x =&gt; x.id !== item.id);
+            sfx(520, 0.08);
+            renderBlocks();
+          }
+        }
+        dragSource = null;
+      };
+
       if(myScript.length === 0) {
-        scriptEl.innerHTML = '&lt;div style=&quot;color:#64748b; font-size:0.85rem; text-align:center; margin-top:50px;&quot;&gt;Hãy bấm chọn các khối bên trái theo đúng thứ tự thuật toán!&lt;/div&gt;';
+        scriptEl.innerHTML = '&lt;div style=&quot;color:#64748b; font-size:0.85rem; text-align:center; margin-top:75px; pointer-events:none;&quot;&gt;Bấm hoặc kéo các khối bên trái thả vào đây!&lt;/div&gt;';
       } else {
-        scriptEl.innerHTML = '';
         myScript.forEach((b, idx) =&gt; {
           const d = document.createElement('div');
           d.className = `scratch-block ${b.cls}`;
-          d.innerHTML = `&lt;span&gt;${idx+1}. ${b.text}&lt;/span&gt;&lt;span style=&quot;float:right; opacity:0.6;&quot;&gt;✖&lt;/span&gt;`;
-          d.onclick = () =&gt; {
+          d.draggable = true;
+          d.dataset.idx = idx;
+
+          const labelSpan = document.createElement('span');
+          labelSpan.textContent = `${idx+1}. ${b.text}`;
+
+          const ctrlBox = document.createElement('div');
+          ctrlBox.className = 'block-controls';
+
+          const upBtn = document.createElement('button');
+          upBtn.type = 'button';
+          upBtn.className = 'mini-btn';
+          upBtn.title = 'Chuyển lên trên';
+          upBtn.textContent = '▲';
+          upBtn.disabled = idx === 0;
+          upBtn.style.opacity = idx === 0 ? '0.35' : '1';
+          upBtn.onclick = (e) =&gt; { e.stopPropagation(); moveScriptItem(idx, idx - 1); };
+
+          const downBtn = document.createElement('button');
+          downBtn.type = 'button';
+          downBtn.className = 'mini-btn';
+          downBtn.title = 'Chuyển xuống dưới';
+          downBtn.textContent = '▼';
+          downBtn.disabled = idx === myScript.length - 1;
+          downBtn.style.opacity = idx === myScript.length - 1 ? '0.35' : '1';
+          downBtn.onclick = (e) =&gt; { e.stopPropagation(); moveScriptItem(idx, idx + 1); };
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'mini-btn del';
+          delBtn.title = 'Gỡ khỏi kịch bản';
+          delBtn.textContent = '✖';
+          delBtn.onclick = (e) =&gt; {
+            e.stopPropagation();
             sfx(300, 0.08);
             pool.push(b);
             myScript.splice(idx, 1);
             renderBlocks();
           };
+
+          ctrlBox.appendChild(upBtn);
+          ctrlBox.appendChild(downBtn);
+          ctrlBox.appendChild(delBtn);
+
+          d.appendChild(labelSpan);
+          d.appendChild(ctrlBox);
+
+          d.addEventListener('dragstart', (e) =&gt; {
+            e.stopPropagation();
+            dragSource = { from: 'script', index: idx, blockId: b.id };
+            d.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+          });
+
+          d.addEventListener('dragover', (e) =&gt; {
+            e.preventDefault();
+            e.stopPropagation();
+            const rect = d.getBoundingClientRect();
+            const isTop = (e.clientY - rect.top) &lt; rect.height / 2;
+            d.classList.toggle('drag-over-top', isTop);
+            d.classList.toggle('drag-over-bottom', !isTop);
+          });
+
+          d.addEventListener('dragleave', () =&gt; {
+            d.classList.remove('drag-over-top', 'drag-over-bottom');
+          });
+
+          d.addEventListener('drop', (e) =&gt; {
+            e.preventDefault();
+            e.stopPropagation();
+            const rect = d.getBoundingClientRect();
+            const isTop = (e.clientY - rect.top) &lt; rect.height / 2;
+            d.classList.remove('drag-over-top', 'drag-over-bottom');
+            scriptEl.classList.remove('drop-zone-active');
+
+            if (!dragSource) return;
+            let targetIdx = isTop ? idx : idx + 1;
+
+            if (dragSource.from === 'script') {
+              const fromIdx = dragSource.index;
+              if (fromIdx &lt; targetIdx) targetIdx--;
+              moveScriptItem(fromIdx, targetIdx);
+            } else if (dragSource.from === 'pool') {
+              const item = pool.find(x =&gt; x.id === dragSource.blockId);
+              if (item) {
+                myScript.splice(targetIdx, 0, item);
+                pool = pool.filter(x =&gt; x.id !== item.id);
+                sfx(520, 0.08);
+                renderBlocks();
+              }
+            }
+            dragSource = null;
+          });
+
+          d.addEventListener('dragend', () =&gt; {
+            d.classList.remove('dragging', 'drag-over-top', 'drag-over-bottom');
+          });
+
+          let touchStartY = 0;
+          d.addEventListener('touchstart', (e) =&gt; {
+            if (e.target.closest('button')) return;
+            touchStartY = e.touches[0].clientY;
+            d.classList.add('dragging');
+          }, { passive: true });
+
+          d.addEventListener('touchend', (e) =&gt; {
+            d.classList.remove('dragging');
+            if (e.target.closest('button')) return;
+            const touchEndY = e.changedTouches[0].clientY;
+            const deltaY = touchEndY - touchStartY;
+            if (Math.abs(deltaY) &gt; 24) {
+              const stepShift = Math.round(deltaY / 38);
+              const newIdx = Math.max(0, Math.min(myScript.length - 1, idx + stepShift));
+              if (newIdx !== idx) moveScriptItem(idx, newIdx);
+            }
+          });
+
           scriptEl.appendChild(d);
         });
       }
 
-      // Check correctness
+      // Kiểm tra thứ tự đúng để mở khóa tab Sân khấu chạy thực tế
       let isCorrect = myScript.length === correctOrder.length &amp;&amp; myScript.every((b, i) =&gt; b.id === correctOrder[i].id);
+      isScriptUnlocked = isCorrect;
+
       if(isCorrect) {
+        sfx(880, 0.15);
+        tabRun.classList.remove('locked');
+        tabRun.classList.add('unlocked-glow');
+        tabRun.innerHTML = '🐱 2. Sân khấu chạy thực tế (Đã mở khóa ✨)';
         msgEl.style.color = '#34d399';
-        msgEl.innerHTML = '🎉 Chính xác! Bạn đã hoàn thiện chương trình Scratch. Hãy chuyển sang tab <strong>2. Sân khấu</strong> để kiểm thử!';
-      } else if(myScript.length &gt; 0) {
-        msgEl.style.color = '#f59e0b';
-        msgEl.textContent = 'Tiếp tục sắp xếp theo đúng trình tự thuật toán (Đầu vào ➔ Xử lý Rẽ nhánh ➔ Đầu ra)...';
+        msgEl.innerHTML = '🎉 Tuyệt vời! Sân khấu đã mở khóa. Hãy bấm vào tab <strong>2. Sân khấu chạy thực tế</strong> ở trên để demo!';
       } else {
-        msgEl.textContent = '';
+        tabRun.classList.add('locked');
+        tabRun.classList.remove('unlocked-glow');
+        tabRun.innerHTML = '🔒 2. Sân khấu chạy thực tế (Ghép đúng để mở)';
+        if(myScript.length &gt; 0) {
+          msgEl.style.color = '#f59e0b';
+          msgEl.textContent = `Đã ghép ${myScript.length}/7 khối. Kéo thả/vuốt đổi chỗ hoặc bấm ▲▼ cho đúng thứ tự để mở Sân khấu!`;
+        } else {
+          msgEl.textContent = '';
+        }
       }
     }
 
     function switchTab(t) {
+      if (t === 'run' &amp;&amp; !isScriptUnlocked) {
+        sfx(190, 0.25);
+        const msgEl = document.getElementById('build-msg');
+        msgEl.style.color = '#f43f5e';
+        msgEl.innerHTML = '🔒 Chưa mở khóa! Em cần ghép <strong>đúng thứ tự cả 7 khối lệnh</strong> rồi mới chạy thử trên Sân khấu được nhé!';
+        return;
+      }
       sfx(440, 0.08);
       document.getElementById('tab-build').classList.toggle('active', t==='build');
       document.getElementById('tab-run').classList.toggle('active', t==='run');
+      if (t === 'run') document.getElementById('tab-run').classList.remove('unlocked-glow');
       document.getElementById('view-build').classList.toggle('hidden', t!=='build');
       document.getElementById('view-run').classList.toggle('hidden', t!=='run');
     }
 
-    // Interactive Scratch Runner
     let valA = 0;
     let valB = 0;
     let step = 0;
@@ -534,7 +869,6 @@
         step = 3;
         document.getElementById('input-wrap').classList.add('hidden');
         
-        // Execute Condition
         setTimeout(() =&gt; {
           if(valA &gt;= valB) {
             let lai = valA - valB;
@@ -559,13 +893,193 @@
         </div>
       </section>
 
-      <!-- ĐIỀU HƯỚNG BÀI HỌC -->
-      <nav class="lesson-footer-nav" aria-label="Điều hướng bài học">
-        <a class="lesson-footer-nav__link lesson-footer-nav__link--prev" href="bai-16-cac-cau-truc-dieu-khien.html" aria-label="Bài trước">← Bài 16: Các cấu trúc điều khiển</a>
-        <a class="lesson-footer-nav__link lesson-footer-nav__link--next" href="index.html" aria-label="Trang chủ">Trang chủ →</a>
+      <!-- 4. LUYỆN TẬP -->
+      <section id="luyen-tap" class="lesson-section">
+        <div class="lesson-section__header">
+          <span class="section-pill">Hoạt động 3</span>
+          <h2 class="lesson-section__title">Luyện tập củng cố (Bài 1, 2, 3 SGK)</h2>
+        </div>
+
+        <!-- TRÒ CHƠI MỚI 2: MÔ PHỎNG BÀI 2 (HÌNH 6.15) -->
+        <div class="interactive-embed" style="background: #ffffff; border: 2px solid #e2e8f0; border-radius: var(--radius-md); padding: 1.25rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+          <div style="font-weight: 800; color: #0284c7; font-size: 1.06rem; margin-bottom: 0.45rem;">
+            🌟 Thử nghiệm trực quan 2: Chạy thử chương trình Scratch xét thưởng ngôi sao (Bài 2 SGK - Hình 6.15)
+          </div>
+          <p style="font-size: 0.92rem; color: #475569; margin-bottom: 0.75rem;">
+            Chương trình nhập điểm 3 môn Toán (<em>a</em>), Văn (<em>b</em>), Tiếng Anh (<em>c</em>), tính <strong>ĐTB</strong> = (<em>a</em> + <em>b</em> + <em>c</em>) / 3. Nếu <strong>ĐTB</strong> &gt; 8 thì thông báo <em>"Bạn được thưởng ngôi sao"</em>, ngược lại thông báo <em>"Bạn cố gắng lên nhé"</em>. Em hãy nhập điểm thử nghiệm:
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.65rem; margin-bottom: 0.75rem;">
+            <label style="font-size: 0.9rem; font-weight: 700; color: #1e293b;">
+              Điểm Toán (<em>a</em>):
+              <input type="number" id="score-math" min="0" max="10" step="0.5" value="9" style="width: 100%; padding: 0.45rem; border-radius: 6px; border: 1px solid #94a3b8; margin-top: 0.25rem;" />
+            </label>
+            <label style="font-size: 0.9rem; font-weight: 700; color: #1e293b;">
+              Điểm Văn (<em>b</em>):
+              <input type="number" id="score-lit" min="0" max="10" step="0.5" value="8" style="width: 100%; padding: 0.45rem; border-radius: 6px; border: 1px solid #94a3b8; margin-top: 0.25rem;" />
+            </label>
+            <label style="font-size: 0.9rem; font-weight: 700; color: #1e293b;">
+              Điểm Tiếng Anh (<em>c</em>):
+              <input type="number" id="score-eng" min="0" max="10" step="0.5" value="10" style="width: 100%; padding: 0.45rem; border-radius: 6px; border: 1px solid #94a3b8; margin-top: 0.25rem;" />
+            </label>
+          </div>
+
+          <button type="button" class="btn btn--primary" id="avg-run-btn">▶ Chạy chương trình xét thưởng</button>
+          <div id="avg-result-box" style="background: #f0f9ff; border: 2px dashed #38bdf8; border-radius: 8px; padding: 0.85rem; margin-top: 0.75rem; font-weight: 700; color: #0f172a;">
+            Bấm nút "Chạy chương trình xét thưởng" để xem kết quả đầu ra!
+          </div>
+        </div>
+
+        <!-- Câu 1 & Câu 3 SGK -->
+        <div class="sgk-activity-box" style="margin-top: 1.1rem;">
+          <span class="sgk-activity-box__label">Câu 1 &amp; Câu 3 (SGK): Kiểm tra nhanh kiến thức</span>
+          <p style="margin-bottom: 0.5rem;">
+            <strong>Câu 3 (Hình 6.16):</strong> Chương trình Scratch cho nhân vật nói <em>"Xin chào"</em> trong 2 giây, sau đó <strong>lặp lại 10 lần</strong> việc <em>di chuyển 10 bước</em>, phát tiếng trống, <em>nếu chạm biên thì bật lại</em> sử dụng những cấu trúc điều khiển nào?
+          </p>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <button type="button" class="btn btn--outline lt17-q3-btn" data-val="1">Chỉ có cấu trúc tuần tự</button>
+            <button type="button" class="btn btn--outline lt17-q3-btn" data-val="2">Chỉ có cấu trúc lặp</button>
+            <button type="button" class="btn btn--outline lt17-q3-btn" data-val="3">Cả 3 cấu trúc: Tuần tự, Rẽ nhánh và Lặp</button>
+          </div>
+          <div id="lt17-q3-msg" style="margin-top: 0.5rem; font-size: 0.92rem; font-weight: 600;"></div>
+        </div>
+      </section>
+
+      <!-- 5. VẬN DỤNG -->
+      <section id="van-dung" class="lesson-section">
+        <div class="lesson-section__header">
+          <span class="section-pill">Hoạt động 4</span>
+          <h2 class="lesson-section__title">Vận dụng thực tiễn &amp; Thử thách sửa lỗi (KHBD Bài 17)</h2>
+        </div>
+
+        <!-- TRÒ CHƠI MỚI 3: TÌM LỖI SAI (DEBUG) CHƯƠNG TRÌNH SCRATCH -->
+        <div class="interactive-embed" style="background: #ffffff; border: 2px solid #e2e8f0; border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1.1rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+          <div style="font-weight: 800; color: #dc2626; font-size: 1.06rem; margin-bottom: 0.4rem;">
+            🐞 Thử thách Vận dụng (Câu 2 SGK): Thám tử tìm lỗi chương trình (Debug)
+          </div>
+          <p style="font-size: 0.93rem; color: #334155; margin-bottom: 0.65rem;">
+            Một bạn viết chương trình Scratch tính trung bình cộng của <strong>ba số <em>a</em>, <em>b</em>, <em>c</em></strong> bằng khối lệnh sau nhưng kết quả chạy ra luôn bị sai:
+          </p>
+          <div style="background: #fff7ed; border: 2px solid #fdba74; border-radius: 8px; padding: 0.75rem 1rem; font-family: monospace; font-size: 0.95rem; font-weight: 700; color: #9a3412; margin-bottom: 0.75rem;">
+            đặt [TBC v] thành ( ( (a + b) + c ) / 2 )
+          </div>
+          <p style="font-size: 0.92rem; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem;">
+            Theo em, lỗi sai nằm ở đâu và cần sửa lại như thế nào?
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 0.45rem;">
+            <button type="button" class="btn btn--outline debug-btn" data-val="wrong1" style="justify-content: flex-start; text-align: left;">A. Sai ở phép cộng, phải đổi thành phép nhân (a * b * c).</button>
+            <button type="button" class="btn btn--outline debug-btn" data-val="correct" style="justify-content: flex-start; text-align: left;">B. Sai ở số chia: tính trung bình cộng của 3 số thì phải chia cho 3 chứ không phải chia cho 2.</button>
+            <button type="button" class="btn btn--outline debug-btn" data-val="wrong2" style="justify-content: flex-start; text-align: left;">C. Thiếu vòng lặp lặp lại 3 lần.</button>
+          </div>
+          <div id="debug-msg" style="margin-top: 0.55rem; font-size: 0.92rem; font-weight: 600;"></div>
+        </div>
+
+        <div class="sgk-activity-box" style="background-color: var(--sgk-practice-bg); border-color: #bbf7d0; border-left-color: var(--sgk-practice-border);">
+          <span class="sgk-activity-box__label" style="color: var(--sgk-practice-border);">Câu 1 Vận dụng (SGK): Tìm số lớn hơn trong hai số <em>a</em> và <em>b</em></span>
+          <p>
+            Em hãy thực hành trên phần mềm Scratch 3.0 để tạo chương trình nhập hai số <em>a</em>, <em>b</em> và thông báo số lớn hơn (hoặc thông báo <em>"Hai số bằng nhau"</em> nếu <em>a</em> = <em>b</em>).
+          </p>
+          <button type="button" class="btn btn--outline toggle-ans-btn" data-target="ans-vd-17" style="margin-top: 0.45rem;">💡 Xem gợi ý cấu trúc rẽ nhánh lồng nhau</button>
+          <div id="ans-vd-17" style="display: none; background: #ffffff; border-left: 3px solid #16a34a; padding: 0.75rem 0.95rem; margin-top: 0.6rem; border-radius: 4px; font-size: 0.92rem; color: #334155; line-height: 1.6;">
+            &bull; <strong>Bước 1:</strong> Hỏi và nhập giá trị cho hai biến <code>a</code> và <code>b</code>.<br>
+            &bull; <strong>Bước 2:</strong> Dùng khối <em>Nếu a = b thì</em> nói <strong>"Hai số bằng nhau"</strong>.<br>
+            &bull; <strong>Bước 3:</strong> Trong nhánh <em>Nếu không thì</em>, lồng thêm khối <em>Nếu a &gt; b thì</em> nói <strong>"Số lớn hơn là " + a</strong>, ngược lại nói <strong>"Số lớn hơn là " + b</strong>.
+          </div>
+        </div>
+      </section>
+
+      <!-- Điều hướng chuyển bài -->
+      <nav class="lesson-pagination" aria-label="Chuyển bài học">
+        <a href="bai-16-cac-cau-truc-dieu-khien.html" class="btn">← Bài 16: Các cấu trúc điều khiển</a>
+        <a href="index.html" class="btn btn--primary">Về Mục lục bài học →</a>
       </nav>
     </main>
   </div>
+
   <script src="assets/js/main.js?v=20261105b"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. TRÒ CHƠI MỚI 1: GHÉP THUẬT TOÁN TÍNH TỔNG 2 SỐ VỚI LỆNH SCRATCH
+      document.getElementById('sum-check-btn')?.addEventListener('click', () => {
+        const v1 = document.getElementById('sum-map-1').value;
+        const v2 = document.getElementById('sum-map-2').value;
+        const v3 = document.getElementById('sum-map-3').value;
+        const msg = document.getElementById('sum-check-msg');
+
+        if (v1 === 'input' && v2 === 'process' && v3 === 'output') {
+          msg.innerHTML = '<span style="color:#16a34a;">🎉 Chính xác! Em đã ánh xạ đúng từ thuật toán sang chương trình Scratch!</span>';
+        } else {
+          msg.innerHTML = '<span style="color:#dc2626;">⚠️ Chưa khớp hoàn toàn! Hãy đối chiếu Đầu vào (Hỏi/Đặt) &rarr; Xử lý (a + b) &rarr; Đầu ra (Nói).</span>';
+        }
+      });
+
+      // 2. TRÒ CHƠI MỚI 2: CHẠY THỬ CHƯƠNG TRÌNH TÍNH ĐIỂM TRUNG BÌNH (BÀI 2 SGK)
+      document.getElementById('avg-run-btn')?.addEventListener('click', () => {
+        const a = parseFloat(document.getElementById('score-math').value);
+        const b = parseFloat(document.getElementById('score-lit').value);
+        const c = parseFloat(document.getElementById('score-eng').value);
+        const resBox = document.getElementById('avg-result-box');
+
+        if (isNaN(a) || isNaN(b) || isNaN(c)) {
+          resBox.innerHTML = '⚠️ Vui lòng nhập đầy đủ điểm số hợp lệ cho cả 3 môn!';
+          return;
+        }
+        const avg = ((a + b + c) / 3).toFixed(2);
+        if (parseFloat(avg) > 8) {
+          resBox.innerHTML = `📊 Điểm trung bình: <strong>${avg}</strong> (&gt; 8.0) &rarr; <span style="color:#16a34a;">🌟 Thông báo: "Bạn được thưởng ngôi sao"!</span>`;
+        } else {
+          resBox.innerHTML = `📊 Điểm trung bình: <strong>${avg}</strong> (&le; 8.0) &rarr; <span style="color:#d97706;">💪 Thông báo: "Bạn cố gắng lên nhé"!</span>`;
+        }
+      });
+
+      // 3. CÂU 3 LUYỆN TẬP SGK
+      document.querySelectorAll('.lt17-q3-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-val');
+          const msg = document.getElementById('lt17-q3-msg');
+          if (val === '3') {
+            msg.innerHTML = '✅ <span style="color:#16a34a;">Chính xác! Nói "Xin chào" rồi di chuyển là tuần tự; lặp 10 lần là cấu trúc lặp; "nếu chạm biên, bật lại" là rẽ nhánh.</span>';
+          } else {
+            msg.innerHTML = '❌ <span style="color:#dc2626;">Chưa đầy đủ! Hãy quan sát kỹ khối "lặp lại 10 lần" và khối "nếu chạm biên, bật lại" nhé.</span>';
+          }
+        });
+      });
+
+      // 4. THỬ THÁCH DEBUG VẬN DỤNG
+      document.querySelectorAll('.debug-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-val');
+          const msg = document.getElementById('debug-msg');
+          if (val === 'correct') {
+            msg.innerHTML = '✅ <span style="color:#16a34a;">Xuất sắc! Trung bình cộng của 3 số a, b, c phải là <code>((a + b) + c) / 3</code>.</span>';
+          } else {
+            msg.innerHTML = '❌ <span style="color:#dc2626;">Chưa đúng lỗi! Hãy đếm xem có bao nhiêu số hạng đang được cộng lại rồi chia cho 2 nhé.</span>';
+          }
+        });
+      });
+
+      // 5. BẬT/TẮT GỢI Ý
+      document.querySelectorAll('.toggle-ans-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.getAttribute('data-target'));
+          if (!target) return;
+          const isHidden = target.style.display === 'none';
+          target.style.display = isHidden ? 'block' : 'none';
+        });
+      });
+    });
+  </script>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Sản phẩm Nghiên cứu - Nhóm Tứ Tin - Lớp K49.SPTIN.B</strong><br>
+        <span>Đề tài: Thiết kế công cụ hỗ trợ học sinh lớp 6 gặp khó khăn trong việc tiếp thu kiến thức môn Tin học.</span>
+      </div>
+      <div>
+        <strong>HCMUE</strong>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

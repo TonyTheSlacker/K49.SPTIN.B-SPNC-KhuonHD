@@ -43,7 +43,7 @@
           <!-- Game Khởi Động -->
           <iframe 
             title="Khởi động - Lập trình viên Robot"
-            style="width: 100%; height: 620px; border: none; border-radius: 16px; background: #0f172a;"
+            style="width: 100%; height: 470px; border: none; border-radius: 12px; background: #0f172a; display: block;"
             loading="lazy"
             allow="autoplay"
             allowfullscreen
@@ -69,10 +69,9 @@
     
     .bot { width:38px; height:38px; background:#38bdf8; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; box-shadow:0 0 12px #38bdf8; transition:all 0.3s ease; position:absolute; }
     
-    /* Controls & Program Stack */
-    .program-panel { flex:1; display:flex; flex-direction:column; gap:10px; }
-    .panel-title { font-size:1.1rem; color:#38bdf8; font-weight:900; }
-    .code-list { min-height:120px; max-height:160px; overflow-y:auto; background:#0f172a; border-radius:10px; border:1px solid #334155; padding:8px; display:flex; flex-direction:column; gap:6px; }
+    .program-panel { flex:1; display:flex; flex-direction:column; gap:10px; width:100%; }
+    .panel-title { font-size:1.05rem; color:#38bdf8; font-weight:900; }
+    .code-list { min-height:130px; max-height:175px; overflow-y:auto; background:#0f172a; border-radius:10px; border:1px solid #334155; padding:8px; display:flex; flex-direction:column; gap:6px; }
     .code-item { background:#334155; padding:6px 12px; border-radius:6px; font-size:0.85rem; font-weight:800; display:flex; justify-content:space-between; align-items:center; border-left:4px solid #38bdf8; }
     .code-item.active-cmd { background:#0369a1; border-color:#f59e0b; }
     
@@ -80,16 +79,16 @@
     .cmd-btn { background:#334155; color:#cbd5e1; border:none; border-radius:8px; padding:10px 4px; font-size:0.85rem; font-weight:800; cursor:pointer; transition:0.2s; }
     .cmd-btn:hover { background:#475569; color:#fff; }
     .action-group { display:flex; gap:8px; margin-top:auto; }
-    .run-btn { flex:2; background:#10b981; color:#fff; border:none; border-radius:8px; padding:12px; font-size:1rem; font-weight:900; cursor:pointer; }
+    .run-btn { flex:2; background:#10b981; color:#fff; border:none; border-radius:8px; padding:11px; font-size:0.95rem; font-weight:900; cursor:pointer; }
     .run-btn:hover { background:#059669; }
-    .clear-btn { flex:1; background:#ef4444; color:#fff; border:none; border-radius:8px; padding:12px; font-size:0.9rem; font-weight:800; cursor:pointer; }
+    .clear-btn { flex:1; background:#ef4444; color:#fff; border:none; border-radius:8px; padding:11px; font-size:0.9rem; font-weight:800; cursor:pointer; }
     .status-msg { font-size:0.85rem; font-weight:800; min-height:24px; text-align:center; color:#f59e0b; }
   &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
   &lt;div class=&quot;game-container&quot;&gt;
     &lt;div class=&quot;grid-view&quot;&gt;
-      &lt;div style=&quot;font-weight:900; font-size:0.95rem; color:#94a3b8;&quot;&gt;SÂN CHƠI LẬP TRÌNH 5x5&lt;/div&gt;
+      &lt;div style=&quot;font-weight:900; font-size:0.92rem; color:#94a3b8;&quot;&gt;SÂN CHƠI LẬP TRÌNH 5x5&lt;/div&gt;
       &lt;div class=&quot;grid-board&quot; id=&quot;board&quot;&gt;&lt;/div&gt;
       &lt;div class=&quot;status-msg&quot; id=&quot;status&quot;&gt;Nạp các lệnh chỉ dẫn rồi bấm 'Chạy'!&lt;/div&gt;
     &lt;/div&gt;
@@ -97,7 +96,7 @@
     &lt;div class=&quot;program-panel&quot;&gt;
       &lt;div class=&quot;panel-title&quot;&gt;📜 BẢNG LỆNH CỦA BẠN&lt;/div&gt;
       &lt;div class=&quot;code-list&quot; id=&quot;code-queue&quot;&gt;
-        &lt;div style=&quot;color:#64748b; font-size:0.85rem; text-align:center; margin-top:35px;&quot;&gt;Chưa có lệnh nào. Nhấn các nút bên dưới để thêm lệnh.&lt;/div&gt;
+        &lt;div style=&quot;color:#64748b; font-size:0.85rem; text-align:center; margin-top:40px;&quot;&gt;Chưa có lệnh nào. Nhấn các nút bên dưới để thêm lệnh.&lt;/div&gt;
       &lt;/div&gt;
 
       &lt;div style=&quot;font-size:0.85rem; color:#94a3b8; font-weight:800;&quot;&gt;Khối lệnh điều khiển:&lt;/div&gt;
@@ -141,9 +140,9 @@
       [0,1,1,0,0],
       [0,0,0,1,0],
       [0,1,0,0,0],
-      [0,0,0,0,2] // 2: Cờ đích
+      [0,0,0,0,2]
     ];
-    let botPos = {x:0, y:0, dir:0}; // dir: 0: Phải, 1: Xuống, 2: Trái, 3: Lên
+    let botPos = {x:0, y:0, dir:0};
     let program = [];
     let isRunning = false;
 
@@ -177,7 +176,7 @@
 
     function addCmd(type) {
       if(isRunning) return;
-      if(program.length &gt;= 14) { statusEl.textContent = 'Đã đầy bộ nhớ 14 lệnh!'; return; }
+      if(program.length &gt;= 16) { statusEl.textContent = 'Đã đầy bộ nhớ 16 lệnh!'; return; }
       beep(450, 0.08);
       program.push(type);
       updateQueueUI();
@@ -185,7 +184,7 @@
 
     function updateQueueUI() {
       if(program.length === 0) {
-        queueEl.innerHTML = '&lt;div style=&quot;color:#64748b; font-size:0.85rem; text-align:center; margin-top:35px;&quot;&gt;Chưa có lệnh nào. Nhấn các nút bên dưới để thêm lệnh.&lt;/div&gt;';
+        queueEl.innerHTML = '&lt;div style=&quot;color:#64748b; font-size:0.85rem; text-align:center; margin-top:40px;&quot;&gt;Chưa có lệnh nào. Nhấn các nút bên dưới để thêm lệnh.&lt;/div&gt;';
         return;
       }
       queueEl.innerHTML = '';
@@ -210,7 +209,7 @@
       if(isRunning || program.length === 0) return;
       isRunning = true;
       btnRun.disabled = true;
-      statusEl.textContent = 'Máy tính đang thực thi chỉ dẫn...';
+      statusEl.textContent = 'Máy tính đang thực thi chương trình...';
 
       botPos = {x:0, y:0, dir:0};
       renderBot();
@@ -241,7 +240,7 @@
           }
           if(map[ny][nx] === 1) {
             beep(120, 0.4);
-            statusEl.textContent = '💥 Đâm vào tảng đá! Thuật toán chưa tối ưu.';
+            statusEl.textContent = '💥 Đâm vào tảng đá! Hãy điều chỉnh lại thứ tự lệnh.';
             finishRun();
             return;
           }
@@ -250,7 +249,7 @@
           beep(580, 0.1);
         }
         renderBot();
-        await new Promise(res =&gt; setTimeout(res, 450));
+        await new Promise(res =&gt; setTimeout(res, 420));
 
         if(map[botPos.y][botPos.x] === 2) {
           beep(880, 0.2);
@@ -287,6 +286,10 @@
 &lt;/html&gt;"
           ></iframe>
         </div>
+
+        <p style="margin-top: 1rem; font-weight: 700; color: #0284c7;">
+          &rarr; Kết luận rút ra: Tập hợp các chỉ dẫn tuần tự giúp Robot hoàn thành nhiệm vụ được gọi là <strong>Chương trình máy tính</strong>!
+        </p>
       </section>
 
       <!-- 2. KHÁM PHÁ KIẾN THỨC -->
@@ -359,10 +362,16 @@
           <span class="section-pill">Hoạt động 3</span>
           <h2 class="lesson-section__title">Luyện tập & Vận dụng</h2>          
         </div>
-        <div class="lesson-frame lesson-frame--wide">
-          <iframe 
-            title="Luyện tập &amp; Vận dụng - Scratch Simulator"
-            style="width: 100%; height: 650px; border: none; border-radius: 16px; background: #0f172a;"
+
+        <p style="font-size: 0.93rem; color: #0284c7; font-weight: 700; margin-top: 0.65rem;">
+          💡 Hướng dẫn thao tác: Em hãy <u>bấm chọn</u> hoặc <u>kéo thả thẳng</u> các khối từ kho bên trái sang kịch bản, kéo/vuốt đổi vị trí (hoặc bấm <code>▲</code> <code>▼</code>) cho đúng trình tự thuật toán để <strong>mở khóa Sân khấu chạy thực tế</strong>!
+        </p>
+
+        <!-- TRÒ CHƠI 2: SCRATCH LAB (KHÓA TAB SÂN KHẤU CHO ĐẾN KHI GHÉP ĐÚNG) -->
+        <div class="interactive-embed" style="background: #0f172a; border: 2px solid #334155; border-radius: var(--radius-md); padding: 0.5rem; margin-top: 0.75rem; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.15);">
+          <iframe
+            title="Thực hành - Scratch Lab Tính lãi lỗ bán thiệp"
+            style="width: 100%; height: 570px; border: none; border-radius: 12px; background: #0f172a; display: block;"
             loading="lazy"
             allow="autoplay"
             allowfullscreen
@@ -378,28 +387,40 @@
     body { background:#0f172a; color:#f8fafc; padding:14px; min-height:100vh; display:flex; flex-direction:column; align-items:center; }
     .app-box { width:100%; max-width:880px; background:#1e293b; border-radius:18px; border:2px solid #334155; padding:16px; }
     
-    .nav-tabs { display:flex; gap:10px; margin-bottom:14px; border-bottom:2px solid #334155; padding-bottom:10px; }
-    .tab-btn { background:#334155; color:#cbd5e1; border:none; padding:8px 16px; border-radius:8px; font-weight:800; cursor:pointer; }
+    .nav-tabs { display:flex; gap:10px; margin-bottom:14px; border-bottom:2px solid #334155; padding-bottom:10px; flex-wrap:wrap; }
+    .tab-btn { background:#334155; color:#cbd5e1; border:none; padding:9px 16px; border-radius:8px; font-weight:800; cursor:pointer; transition:0.2s; font-size:0.9rem; }
     .tab-btn.active { background:#38bdf8; color:#0f172a; }
+    .tab-btn.locked { background:#1e293b; border:1px dashed #475569; color:#94a3b8; opacity:0.65; cursor:not-allowed; }
+    .tab-btn.unlocked-glow { background:#10b981; color:#fff; box-shadow:0 0 12px rgba(16, 185, 129, 0.45); }
 
-    /* Builder Area */
-    .builder-grid { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
-    @media(max-width:700px){ .builder-grid { grid-template-columns:1fr; } }
-    .column-box { background:#0f172a; border-radius:12px; padding:12px; border:1px solid #334155; }
-    .column-title { font-size:0.9rem; font-weight:900; color:#38bdf8; margin-bottom:10px; }
+    .builder-grid { display:grid; grid-template-columns: 1fr 1.15fr; gap:16px; }
+    @media(max-width:720px){ .builder-grid { grid-template-columns:1fr; } }
+    .column-box { background:#0f172a; border-radius:12px; padding:12px; border:1px solid #334155; display:flex; flex-direction:column; }
+    .column-title { font-size:0.88rem; font-weight:900; color:#38bdf8; margin-bottom:8px; }
     
-    .block-list { display:flex; flex-direction:column; gap:8px; min-height:220px; }
-    .scratch-block { padding:8px 12px; border-radius:8px; font-size:0.85rem; font-weight:800; cursor:pointer; user-select:none; border-left:6px solid rgba(0,0,0,0.3); transition:0.2s; }
-    .scratch-block:hover { transform:translateX(4px); }
+    .block-list { display:flex; flex-direction:column; gap:7px; min-height:290px; padding:4px; border-radius:8px; transition:background 0.2s; }
+    .block-list.drop-zone-active { background: rgba(56, 189, 248, 0.08); outline: 2px dashed #38bdf8; }
+
+    .scratch-block { padding:8px 10px; border-radius:8px; font-size:0.84rem; font-weight:800; cursor:grab; user-select:none; border-left:6px solid rgba(0,0,0,0.3); transition:transform 0.15s, box-shadow 0.15s, opacity 0.15s; display:flex; align-items:center; justify-content:space-between; gap:6px; touch-action:none; }
+    .scratch-block:active { cursor:grabbing; }
+    .scratch-block:hover { transform:translateX(3px); }
+    .scratch-block.dragging { opacity:0.45; transform:scale(0.98); }
+    .scratch-block.drag-over-top { border-top: 3px solid #38bdf8; }
+    .scratch-block.drag-over-bottom { border-bottom: 3px solid #38bdf8; }
+
+    .block-controls { display:flex; align-items:center; gap:4px; flex-shrink:0; }
+    .mini-btn { background:rgba(15,23,42,0.35); color:#fff; border:none; border-radius:4px; width:22px; height:22px; font-size:0.72rem; font-weight:900; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+    .mini-btn:hover { background:rgba(15,23,42,0.7); }
+    .mini-btn.del:hover { background:#ef4444; }
+
     .c-event { background:#eab308; color:#422006; }
     .c-sensing { background:#0284c7; color:#fff; }
     .c-control { background:#f97316; color:#fff; }
     .c-looks { background:#8b5cf6; color:#fff; }
     
-    /* Interactive Run Stage */
-    .stage { background:radial-gradient(circle at center, #334155, #0f172a); border-radius:14px; border:2px solid #475569; min-height:280px; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; overflow:hidden; padding:20px; }
+    .stage { background:radial-gradient(circle at center, #334155, #0f172a); border-radius:14px; border:2px solid #475569; min-height:290px; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; overflow:hidden; padding:20px; }
     .cat-avatar { font-size:4.5rem; transition:transform 0.3s; }
-    .speech-bubble { background:#fff; color:#0f172a; font-weight:800; font-size:1rem; padding:10px 18px; border-radius:16px; border-bottom-left-radius:0; box-shadow:0 6px 16px rgba(0,0,0,0.4); margin-bottom:10px; max-width:320px; text-align:center; }
+    .speech-bubble { background:#fff; color:#0f172a; font-weight:800; font-size:1rem; padding:10px 18px; border-radius:16px; border-bottom-left-radius:0; box-shadow:0 6px 16px rgba(0,0,0,0.4); margin-bottom:10px; max-width:340px; text-align:center; }
     .interactive-input-box { display:flex; gap:8px; width:100%; max-width:320px; margin-top:14px; }
     .num-input { flex:1; padding:10px; border-radius:8px; border:2px solid #38bdf8; background:#1e293b; color:#fff; font-weight:800; font-size:1rem; outline:none; }
     .submit-btn { background:#10b981; color:#fff; border:none; padding:10px 16px; border-radius:8px; font-weight:800; cursor:pointer; }
@@ -410,21 +431,19 @@
   &lt;div class=&quot;app-box&quot;&gt;
     &lt;div class=&quot;nav-tabs&quot;&gt;
       &lt;button class=&quot;tab-btn active&quot; id=&quot;tab-build&quot; onclick=&quot;switchTab('build')&quot;&gt;🧩 1. Lập trình ghép khối&lt;/button&gt;
-      &lt;button class=&quot;tab-btn&quot; id=&quot;tab-run&quot; onclick=&quot;switchTab('run')&quot;&gt;🐱 2. Sân khấu chạy thực tế&lt;/button&gt;
+      &lt;button class=&quot;tab-btn locked&quot; id=&quot;tab-run&quot; onclick=&quot;switchTab('run')&quot;&gt;🔒 2. Sân khấu chạy thực tế (Ghép đúng để mở)&lt;/button&gt;
     &lt;/div&gt;
 
     &lt;!-- TAB 1: GHÉP KHỐI LỆNH --&gt;
     &lt;div id=&quot;view-build&quot; class=&quot;builder-grid&quot;&gt;
       &lt;div class=&quot;column-box&quot;&gt;
-        &lt;div class=&quot;column-title&quot;&gt;KHO KHỐI LỆNH (Click để chọn vào kịch bản):&lt;/div&gt;
+        &lt;div class=&quot;column-title&quot;&gt;KHO KHỐI LỆNH (Bấm hoặc kéo sang phải):&lt;/div&gt;
         &lt;div class=&quot;block-list&quot; id=&quot;pool-blocks&quot;&gt;&lt;/div&gt;
       &lt;/div&gt;
       &lt;div class=&quot;column-box&quot;&gt;
-        &lt;div class=&quot;column-title&quot;&gt;KỊCH BẢN TÍNH LÃI/LỖ BÁN THIỆP (Click để gỡ bỏ):&lt;/div&gt;
-        &lt;div class=&quot;block-list&quot; id=&quot;user-script&quot;&gt;
-          &lt;div style=&quot;color:#64748b; font-size:0.85rem; text-align:center; margin-top:50px;&quot;&gt;Hãy bấm chọn các khối bên trái theo đúng thứ tự thuật toán!&lt;/div&gt;
-        &lt;/div&gt;
-        &lt;div id=&quot;build-msg&quot; style=&quot;font-size:0.85rem; font-weight:800; margin-top:10px; color:#f59e0b;&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;column-title&quot;&gt;KỊCH BẢN TÍNH LÃI/LỖ (Kéo/vuốt đổi vị trí hoặc bấm ▲▼):&lt;/div&gt;
+        &lt;div class=&quot;block-list&quot; id=&quot;user-script&quot;&gt;&lt;/div&gt;
+        &lt;div id=&quot;build-msg&quot; style=&quot;font-size:0.84rem; font-weight:800; margin-top:10px; color:#f59e0b; min-height:22px; line-height:1.4;&quot;&gt;&lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
 
@@ -473,66 +492,241 @@
 
     let pool = [...correctOrder].sort(() =&gt; Math.random() - 0.5);
     let myScript = [];
+    let isScriptUnlocked = false;
+    let dragSource = null;
+
+    function moveScriptItem(fromIdx, toIdx) {
+      if (fromIdx === toIdx || fromIdx &lt; 0 || toIdx &lt; 0 || fromIdx &gt;= myScript.length || toIdx &gt;= myScript.length) return;
+      const [moved] = myScript.splice(fromIdx, 1);
+      myScript.splice(toIdx, 0, moved);
+      sfx(480, 0.06);
+      renderBlocks();
+    }
 
     function renderBlocks() {
       const poolEl = document.getElementById('pool-blocks');
       const scriptEl = document.getElementById('user-script');
       const msgEl = document.getElementById('build-msg');
+      const tabRun = document.getElementById('tab-run');
 
       poolEl.innerHTML = '';
-      pool.forEach(b =&gt; {
+      pool.forEach((b, pIdx) =&gt; {
         const d = document.createElement('div');
         d.className = `scratch-block ${b.cls}`;
-        d.textContent = b.text;
+        d.draggable = true;
+        d.innerHTML = `&lt;span&gt;${b.text}&lt;/span&gt;&lt;span style=&quot;opacity:0.75; font-size:0.78rem;&quot;&gt;+ Thêm&lt;/span&gt;`;
+
         d.onclick = () =&gt; {
           sfx(520, 0.08);
           myScript.push(b);
           pool = pool.filter(x =&gt; x.id !== b.id);
           renderBlocks();
         };
+
+        d.addEventListener('dragstart', (e) =&gt; {
+          dragSource = { from: 'pool', index: pIdx, blockId: b.id };
+          d.classList.add('dragging');
+          e.dataTransfer.effectAllowed = 'move';
+        });
+        d.addEventListener('dragend', () =&gt; {
+          d.classList.remove('dragging');
+          scriptEl.classList.remove('drop-zone-active');
+        });
+
         poolEl.appendChild(d);
       });
 
+      scriptEl.innerHTML = '';
+      scriptEl.ondragover = (e) =&gt; {
+        e.preventDefault();
+        scriptEl.classList.add('drop-zone-active');
+      };
+      scriptEl.ondragleave = () =&gt; {
+        scriptEl.classList.remove('drop-zone-active');
+      };
+      scriptEl.ondrop = (e) =&gt; {
+        e.preventDefault();
+        scriptEl.classList.remove('drop-zone-active');
+        if (!dragSource) return;
+        if (dragSource.from === 'pool') {
+          const item = pool.find(x =&gt; x.id === dragSource.blockId);
+          if (item) {
+            myScript.push(item);
+            pool = pool.filter(x =&gt; x.id !== item.id);
+            sfx(520, 0.08);
+            renderBlocks();
+          }
+        }
+        dragSource = null;
+      };
+
       if(myScript.length === 0) {
-        scriptEl.innerHTML = '&lt;div style=&quot;color:#64748b; font-size:0.85rem; text-align:center; margin-top:50px;&quot;&gt;Hãy bấm chọn các khối bên trái theo đúng thứ tự thuật toán!&lt;/div&gt;';
+        scriptEl.innerHTML = '&lt;div style=&quot;color:#64748b; font-size:0.85rem; text-align:center; margin-top:75px; pointer-events:none;&quot;&gt;Bấm hoặc kéo các khối bên trái thả vào đây!&lt;/div&gt;';
       } else {
-        scriptEl.innerHTML = '';
         myScript.forEach((b, idx) =&gt; {
           const d = document.createElement('div');
           d.className = `scratch-block ${b.cls}`;
-          d.innerHTML = `&lt;span&gt;${idx+1}. ${b.text}&lt;/span&gt;&lt;span style=&quot;float:right; opacity:0.6;&quot;&gt;✖&lt;/span&gt;`;
-          d.onclick = () =&gt; {
+          d.draggable = true;
+          d.dataset.idx = idx;
+
+          const labelSpan = document.createElement('span');
+          labelSpan.textContent = `${idx+1}. ${b.text}`;
+
+          const ctrlBox = document.createElement('div');
+          ctrlBox.className = 'block-controls';
+
+          const upBtn = document.createElement('button');
+          upBtn.type = 'button';
+          upBtn.className = 'mini-btn';
+          upBtn.title = 'Chuyển lên trên';
+          upBtn.textContent = '▲';
+          upBtn.disabled = idx === 0;
+          upBtn.style.opacity = idx === 0 ? '0.35' : '1';
+          upBtn.onclick = (e) =&gt; { e.stopPropagation(); moveScriptItem(idx, idx - 1); };
+
+          const downBtn = document.createElement('button');
+          downBtn.type = 'button';
+          downBtn.className = 'mini-btn';
+          downBtn.title = 'Chuyển xuống dưới';
+          downBtn.textContent = '▼';
+          downBtn.disabled = idx === myScript.length - 1;
+          downBtn.style.opacity = idx === myScript.length - 1 ? '0.35' : '1';
+          downBtn.onclick = (e) =&gt; { e.stopPropagation(); moveScriptItem(idx, idx + 1); };
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'mini-btn del';
+          delBtn.title = 'Gỡ khỏi kịch bản';
+          delBtn.textContent = '✖';
+          delBtn.onclick = (e) =&gt; {
+            e.stopPropagation();
             sfx(300, 0.08);
             pool.push(b);
             myScript.splice(idx, 1);
             renderBlocks();
           };
+
+          ctrlBox.appendChild(upBtn);
+          ctrlBox.appendChild(downBtn);
+          ctrlBox.appendChild(delBtn);
+
+          d.appendChild(labelSpan);
+          d.appendChild(ctrlBox);
+
+          d.addEventListener('dragstart', (e) =&gt; {
+            e.stopPropagation();
+            dragSource = { from: 'script', index: idx, blockId: b.id };
+            d.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+          });
+
+          d.addEventListener('dragover', (e) =&gt; {
+            e.preventDefault();
+            e.stopPropagation();
+            const rect = d.getBoundingClientRect();
+            const isTop = (e.clientY - rect.top) &lt; rect.height / 2;
+            d.classList.toggle('drag-over-top', isTop);
+            d.classList.toggle('drag-over-bottom', !isTop);
+          });
+
+          d.addEventListener('dragleave', () =&gt; {
+            d.classList.remove('drag-over-top', 'drag-over-bottom');
+          });
+
+          d.addEventListener('drop', (e) =&gt; {
+            e.preventDefault();
+            e.stopPropagation();
+            const rect = d.getBoundingClientRect();
+            const isTop = (e.clientY - rect.top) &lt; rect.height / 2;
+            d.classList.remove('drag-over-top', 'drag-over-bottom');
+            scriptEl.classList.remove('drop-zone-active');
+
+            if (!dragSource) return;
+            let targetIdx = isTop ? idx : idx + 1;
+
+            if (dragSource.from === 'script') {
+              const fromIdx = dragSource.index;
+              if (fromIdx &lt; targetIdx) targetIdx--;
+              moveScriptItem(fromIdx, targetIdx);
+            } else if (dragSource.from === 'pool') {
+              const item = pool.find(x =&gt; x.id === dragSource.blockId);
+              if (item) {
+                myScript.splice(targetIdx, 0, item);
+                pool = pool.filter(x =&gt; x.id !== item.id);
+                sfx(520, 0.08);
+                renderBlocks();
+              }
+            }
+            dragSource = null;
+          });
+
+          d.addEventListener('dragend', () =&gt; {
+            d.classList.remove('dragging', 'drag-over-top', 'drag-over-bottom');
+          });
+
+          let touchStartY = 0;
+          d.addEventListener('touchstart', (e) =&gt; {
+            if (e.target.closest('button')) return;
+            touchStartY = e.touches[0].clientY;
+            d.classList.add('dragging');
+          }, { passive: true });
+
+          d.addEventListener('touchend', (e) =&gt; {
+            d.classList.remove('dragging');
+            if (e.target.closest('button')) return;
+            const touchEndY = e.changedTouches[0].clientY;
+            const deltaY = touchEndY - touchStartY;
+            if (Math.abs(deltaY) &gt; 24) {
+              const stepShift = Math.round(deltaY / 38);
+              const newIdx = Math.max(0, Math.min(myScript.length - 1, idx + stepShift));
+              if (newIdx !== idx) moveScriptItem(idx, newIdx);
+            }
+          });
+
           scriptEl.appendChild(d);
         });
       }
 
-      // Check correctness
+      // Kiểm tra thứ tự đúng để mở khóa tab Sân khấu chạy thực tế
       let isCorrect = myScript.length === correctOrder.length &amp;&amp; myScript.every((b, i) =&gt; b.id === correctOrder[i].id);
+      isScriptUnlocked = isCorrect;
+
       if(isCorrect) {
+        sfx(880, 0.15);
+        tabRun.classList.remove('locked');
+        tabRun.classList.add('unlocked-glow');
+        tabRun.innerHTML = '🐱 2. Sân khấu chạy thực tế (Đã mở khóa ✨)';
         msgEl.style.color = '#34d399';
-        msgEl.innerHTML = '🎉 Chính xác! Bạn đã hoàn thiện chương trình Scratch. Hãy chuyển sang tab <strong>2. Sân khấu</strong> để kiểm thử!';
-      } else if(myScript.length &gt; 0) {
-        msgEl.style.color = '#f59e0b';
-        msgEl.textContent = 'Tiếp tục sắp xếp theo đúng trình tự thuật toán (Đầu vào ➔ Xử lý Rẽ nhánh ➔ Đầu ra)...';
+        msgEl.innerHTML = '🎉 Tuyệt vời! Sân khấu đã mở khóa. Hãy bấm vào tab <strong>2. Sân khấu chạy thực tế</strong> ở trên để demo!';
       } else {
-        msgEl.textContent = '';
+        tabRun.classList.add('locked');
+        tabRun.classList.remove('unlocked-glow');
+        tabRun.innerHTML = '🔒 2. Sân khấu chạy thực tế (Ghép đúng để mở)';
+        if(myScript.length &gt; 0) {
+          msgEl.style.color = '#f59e0b';
+          msgEl.textContent = `Đã ghép ${myScript.length}/7 khối. Kéo thả/vuốt đổi chỗ hoặc bấm ▲▼ cho đúng thứ tự để mở Sân khấu!`;
+        } else {
+          msgEl.textContent = '';
+        }
       }
     }
 
     function switchTab(t) {
+      if (t === 'run' &amp;&amp; !isScriptUnlocked) {
+        sfx(190, 0.25);
+        const msgEl = document.getElementById('build-msg');
+        msgEl.style.color = '#f43f5e';
+        msgEl.innerHTML = '🔒 Chưa mở khóa! Em cần ghép <strong>đúng thứ tự cả 7 khối lệnh</strong> rồi mới chạy thử trên Sân khấu được nhé!';
+        return;
+      }
       sfx(440, 0.08);
       document.getElementById('tab-build').classList.toggle('active', t==='build');
       document.getElementById('tab-run').classList.toggle('active', t==='run');
+      if (t === 'run') document.getElementById('tab-run').classList.remove('unlocked-glow');
       document.getElementById('view-build').classList.toggle('hidden', t!=='build');
       document.getElementById('view-run').classList.toggle('hidden', t!=='run');
     }
 
-    // Interactive Scratch Runner
     let valA = 0;
     let valB = 0;
     let step = 0;
@@ -570,7 +764,6 @@
         step = 3;
         document.getElementById('input-wrap').classList.add('hidden');
         
-        // Execute Condition
         setTimeout(() =&gt; {
           if(valA &gt;= valB) {
             let lai = valA - valB;
@@ -602,6 +795,7 @@
       </nav>
     </main>
   </div>
+
   <script src="assets/js/main.js?v=20261105b"></script>
   <footer class="site-footer">
     <div class="footer-inner">

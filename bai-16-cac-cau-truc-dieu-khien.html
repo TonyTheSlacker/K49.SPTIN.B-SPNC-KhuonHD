@@ -55,14 +55,14 @@
   &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
   &lt;style&gt;
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Nunito', sans-serif; }
-    body { background: linear-gradient(135deg, #0f172a, #1e293b); color: #f8fafc; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .card { background: #1e293b; border: 2px solid #334155; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.5); width: 100%; max-width: 620px; padding: 24px; text-align: center; position: relative; overflow: hidden; }
-    .badge { display: inline-block; background: #f59e0b; color: #1e293b; font-weight: 800; font-size: 0.85rem; padding: 4px 14px; border-radius: 999px; text-transform: uppercase; margin-bottom: 12px; }
-    h1 { font-size: 1.6rem; font-weight: 900; color: #38bdf8; margin-bottom: 10px; }
-    p.desc { font-size: 0.95rem; color: #94a3b8; line-height: 1.5; margin-bottom: 20px; }
+    body { background: linear-gradient(135deg, #0f172a, #1e293b); color: #f8fafc; display: flex; align-items: flex-start; justify-content: center; padding: 16px; }
+    .card { background: #1e293b; border: 2px solid #334155; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.5); width: 100%; max-width: 620px; padding: 22px; text-align: center; position: relative; overflow: hidden; }
+    .badge { display: inline-block; background: #f59e0b; color: #1e293b; font-weight: 800; font-size: 0.85rem; padding: 4px 14px; border-radius: 999px; text-transform: uppercase; margin-bottom: 10px; }
+    h1 { font-size: 1.55rem; font-weight: 900; color: #38bdf8; margin-bottom: 10px; }
+    p.desc { font-size: 0.95rem; color: #94a3b8; line-height: 1.5; margin-bottom: 18px; }
     
-    .avatar-box { width: 110px; height: 110px; margin: 0 auto 16px; background: #334155; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 4px solid #38bdf8; transition: transform 0.3s; }
-    .avatar-svg { width: 75px; height: 75px; }
+    .avatar-box { width: 105px; height: 105px; margin: 0 auto 14px; background: #334155; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 4px solid #38bdf8; transition: transform 0.3s; }
+    .avatar-svg { width: 72px; height: 72px; }
     .nod-anim { animation: nodEffect 0.5s ease-in-out; }
     .shake-anim { animation: shakeEffect 0.5s ease-in-out; }
 
@@ -77,25 +77,25 @@
       40%, 80% { transform: rotate(14deg); }
     }
 
-    .btn { cursor: pointer; border: none; border-radius: 14px; font-weight: 800; font-size: 1.05rem; padding: 12px 24px; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn { cursor: pointer; border: none; border-radius: 14px; font-weight: 800; font-size: 1.02rem; padding: 12px 22px; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
     .btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
     .btn:active { transform: translateY(1px); }
     .btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; width: 100%; box-shadow: 0 4px 15px rgba(37,99,235,0.4); }
     
-    .topics { display: flex; gap: 12px; margin-bottom: 20px; }
+    .topics { display: flex; gap: 12px; margin-bottom: 18px; }
     .topic-btn { flex: 1; padding: 12px; border-radius: 12px; background: #334155; color: #cbd5e1; border: 2px solid transparent; cursor: pointer; font-weight: 700; transition: all 0.2s; }
     .topic-btn.active { border-color: #38bdf8; background: rgba(56,189,248,0.15); color: #38bdf8; }
 
-    .stats-bar { display: flex; justify-content: space-between; align-items: center; background: #0f172a; padding: 10px 16px; border-radius: 12px; margin-bottom: 16px; font-weight: 700; }
+    .stats-bar { display: flex; justify-content: space-between; align-items: center; background: #0f172a; padding: 10px 16px; border-radius: 12px; margin-bottom: 14px; font-weight: 700; }
     .timer { color: #f43f5e; font-size: 1.15rem; }
     .score { color: #10b981; font-size: 1.15rem; }
-    .question-box { background: #0f172a; border: 2px dashed #475569; border-radius: 16px; padding: 22px 16px; margin-bottom: 20px; min-height: 100px; display: flex; align-items: center; justify-content: center; }
-    .question-text { font-size: 1.15rem; font-weight: 800; color: #f1f5f9; line-height: 1.5; }
+    .question-box { background: #0f172a; border: 2px dashed #475569; border-radius: 16px; padding: 20px 16px; margin-bottom: 18px; min-height: 95px; display: flex; align-items: center; justify-content: center; }
+    .question-text { font-size: 1.12rem; font-weight: 800; color: #f1f5f9; line-height: 1.5; }
     .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .btn-yes { background: linear-gradient(135deg, #10b981, #059669); color: white; box-shadow: 0 4px 14px rgba(16,185,129,0.3); }
     .btn-no { background: linear-gradient(135deg, #f43f5e, #e11d48); color: white; box-shadow: 0 4px 14px rgba(244,63,94,0.3); }
 
-    .diagram { background: #0f172a; border-radius: 14px; padding: 16px; margin: 16px 0; text-align: left; font-size: 0.9rem; border: 1px solid #334155; }
+    .diagram { background: #0f172a; border-radius: 14px; padding: 14px; margin: 14px 0; text-align: left; font-size: 0.9rem; border: 1px solid #334155; }
     .diagram-title { font-weight: 800; color: #f59e0b; margin-bottom: 8px; text-align: center; }
     .flow-line { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 6px 0; font-weight: 700; }
     .rhombus { background: #38bdf8; color: #0f172a; padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 800; }
@@ -199,6 +199,14 @@
     let curTopic = 'bio'; let qList = []; let qIdx = 0; let score = 0; let timeLeft = 60; let timerId = null;
     const AudioCtx = window.AudioContext || window.webkitAudioContext; let ctx = null;
 
+    function syncFrameHeight() {
+      try {
+        if (window.frameElement) {
+          window.frameElement.style.height = (document.documentElement.scrollHeight + 8) + 'px';
+        }
+      } catch (e) {}
+    }
+
     function playBeep(freq, type, duration) {
       try {
         if (!ctx) ctx = new AudioCtx();
@@ -231,6 +239,7 @@
       document.getElementById('timer-val').textContent = timeLeft;
 
       qList = [...questionsDB[curTopic]].sort(() =&gt; Math.random() - 0.5); qIdx = 0; showQuestion();
+      syncFrameHeight();
 
       timerId = setInterval(() =&gt; {
         timeLeft--; document.getElementById('timer-val').textContent = timeLeft;
@@ -267,16 +276,24 @@
       document.getElementById('game-screen').classList.add('hidden');
       document.getElementById('end-screen').classList.remove('hidden');
       document.getElementById('final-score').textContent = score;
+      syncFrameHeight();
     }
 
     function resetGame() {
       document.getElementById('end-screen').classList.add('hidden');
       document.getElementById('intro-screen').classList.remove('hidden');
+      syncFrameHeight();
     }
+
+    window.addEventListener('load', syncFrameHeight);
   &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;"></iframe>
         </div>
+
+        <p style="margin-top: 1rem; font-weight: 700; color: #0284c7;">
+          &rarr; Nhận xét rút ra: Hành động <em>gật đầu</em> hay <em>lắc đầu</em> phụ thuộc hoàn toàn vào điều kiện câu khẳng định là <strong>Đúng</strong> hay <strong>Sai</strong>, và quá trình đọc câu hỏi – trả lời lặp lại liên tục cho đến khi <strong>hết 60 giây</strong>. Đó chính là 3 cấu trúc điều khiển cơ bản của thuật toán!
+        </p>
       </section>
 
       <section id="kham-pha-1" class="lesson-section">
@@ -348,12 +365,34 @@
           <span class="section-pill">Hoạt động 3</span>
           <h2 class="lesson-section__title">Luyện tập</h2>          
         </div>
-        <div class="lesson-frame lesson-frame--wide">
-          <!-- Game Luyện Tập / Vận Dụng -->
-          <iframe 
-            title="Luyện tập - Phân loại Cấu trúc" 
-            style="width: 100%; height: 620px; border: none; border-radius: 16px; background: #0f172a;"
-            loading="lazy" 
+
+        <div class="sgk-core-box" style="margin-top: 1.25rem;">
+          <span class="sgk-core-box__label">Kiến thức cốt lõi cần ghi nhớ</span>
+          <ul>
+            <li>Cấu trúc lặp dùng để thực hiện lặp lại một hay nhiều bước khi điều kiện lặp còn thỏa mãn.</li>
+            <li>Mọi cấu trúc lặp đều có <strong>điều kiện dừng</strong> để thoát khỏi vòng lặp và kết thúc thuật toán.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. LUYỆN TẬP -->
+      <section id="luyen-tap" class="lesson-section">
+        <div class="lesson-section__header">
+          <span class="section-pill">Hoạt động 3</span>
+          <h2 class="lesson-section__title">Luyện tập củng cố (SGK &amp; KHBD Bài 16)</h2>
+        </div>
+
+        <p>
+          Thực hành nhận diện và phân loại 3 cấu trúc điều khiển (<strong>Tuần tự</strong>, <strong>Rẽ nhánh</strong>, <strong>Lặp</strong>) qua các bài tập trong Sách giáo khoa:
+        </p>
+
+        <!-- TRÒ CHƠI LUYỆN TẬP (ĐÃ FIX KẸT NÚT TIẾP TỤC & TỰ ĐỘNG CO GIÃN CHIỀU CAO) -->
+        <div class="interactive-embed" style="background: #0f172a; border: 2px solid #334155; border-radius: var(--radius-md); padding: 0.5rem; margin-top: 0.85rem; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.15);">
+          <iframe
+            id="iframe-quiz-b16"
+            title="Luyện tập - Phân loại Cấu trúc"
+            style="width: 100%; height: 640px; border: none; border-radius: 12px; background: #0f172a; display: block;"
+            loading="lazy"
             allow="autoplay"
             allowfullscreen
             srcdoc="&lt;!DOCTYPE html&gt;
@@ -365,22 +404,22 @@
   &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
   &lt;style&gt;
     * { box-sizing: border-box; font-family: 'Nunito', sans-serif; margin: 0; padding: 0; }
-    body { background: #0f172a; color: #f8fafc; padding: 16px; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
-    .card { background: #1e293b; border-radius: 16px; padding: 24px; width: 100%; max-width: 600px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); text-align: center; border: 2px solid #334155; position: relative;}
-    h2 { color: #38bdf8; font-weight: 800; font-size: 1.5rem; margin-bottom: 8px; }
-    .progress { font-size: 0.95rem; color: #94a3b8; margin-bottom: 20px; font-weight: 700; background: #0f172a; display:inline-block; padding: 4px 16px; border-radius: 20px;}
-    .question { font-size: 1.15rem; font-weight: 700; margin-bottom: 24px; color: #fff; line-height: 1.5; background: #0f172a; padding: 20px; border-radius: 12px; border: 1px dashed #475569; }
-    .opts { display: flex; flex-direction: column; gap: 12px; }
-    .opt-btn { background: #334155; border: 2px solid #475569; color: #f8fafc; padding: 14px 20px; border-radius: 12px; font-size: 1.05rem; font-weight: 700; cursor: pointer; transition: all 0.2s; text-align: left; }
+    body { background: #0f172a; color: #f8fafc; padding: 14px; display: flex; align-items: flex-start; justify-content: center; }
+    .card { background: #1e293b; border-radius: 16px; padding: 20px; width: 100%; max-width: 600px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); text-align: center; border: 2px solid #334155; position: relative; }
+    h2 { color: #38bdf8; font-weight: 800; font-size: 1.45rem; margin-bottom: 8px; }
+    .progress { font-size: 0.92rem; color: #94a3b8; margin-bottom: 14px; font-weight: 700; background: #0f172a; display: inline-block; padding: 4px 16px; border-radius: 20px; }
+    .question { font-size: 1.08rem; font-weight: 700; margin-bottom: 16px; color: #fff; line-height: 1.5; background: #0f172a; padding: 16px; border-radius: 12px; border: 1px dashed #475569; }
+    .opts { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn { background: #334155; border: 2px solid #475569; color: #f8fafc; padding: 12px 16px; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.2s; text-align: left; }
     .opt-btn:hover:not(:disabled) { border-color: #38bdf8; background: #1e293b; transform: translateX(4px); }
     .opt-btn.correct { background: #065f46 !important; border-color: #10b981 !important; color: #fff !important; }
     .opt-btn.wrong { background: #7f1d1d !important; border-color: #f43f5e !important; color: #fff !important; }
-    .opt-btn:disabled { cursor: not-allowed; opacity: 0.9; }
-    .explanation { margin-top: 20px; padding: 16px; border-radius: 12px; background: rgba(56,189,248,0.1); border: 1px solid #0284c7; color: #e0f2fe; text-align: left; font-size: 0.95rem; line-height: 1.5; display: none; animation: fadeIn 0.4s ease-in-out;}
-    .next-btn { margin-top: 20px; background: linear-gradient(135deg, #0284c7, #2563eb); border: none; color: white; font-weight: 800; font-size: 1.1rem; padding: 12px 30px; border-radius: 12px; cursor: pointer; display: none; transition: 0.2s; box-shadow: 0 4px 15px rgba(37,99,235,0.4); margin-left: auto; margin-right: auto;}
-    .next-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,99,235,0.6);}
-    .score-board { font-size: 2.2rem; color: #10b981; font-weight: 900; margin: 20px 0; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .opt-btn:disabled { cursor: not-allowed; opacity: 0.95; }
+    .explanation { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: rgba(56,189,248,0.12); border: 1px solid #0284c7; color: #e0f2fe; text-align: left; font-size: 0.93rem; line-height: 1.5; display: none; animation: fadeIn 0.3s ease-in-out; }
+    .next-btn { margin-top: 14px; background: linear-gradient(135deg, #0284c7, #2563eb); border: none; color: white; font-weight: 800; font-size: 1.05rem; padding: 11px 28px; border-radius: 12px; cursor: pointer; display: none; transition: 0.2s; box-shadow: 0 4px 15px rgba(37,99,235,0.4); margin-left: auto; margin-right: auto; }
+    .next-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,99,235,0.6); }
+    .score-board { font-size: 2.2rem; color: #10b981; font-weight: 900; margin: 16px 0; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
   &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
@@ -402,7 +441,6 @@
   &lt;/div&gt;
   
   &lt;script&gt;
-     // Dữ liệu được lấy trực tiếp từ Bài tập 1, 2, 3 trong SGK (phần Luyện tập)
      const data = [
        { q: 'Nếu có kẻ trên mạng đe doạ thì em cần nói cho cha mẹ biết.', a: 0, 
          opts: ['Cấu trúc Rẽ nhánh (Dạng thiếu)', 'Cấu trúc Lặp', 'Cấu trúc Tuần tự'], 
@@ -418,66 +456,89 @@
          exp: 'Tuyệt vời! Đây là Rẽ nhánh dạng đủ. Bất kể điều kiện Đúng hay Sai, đều có một hành động tương ứng được thực hiện (Đi du lịch hoặc Ở nhà).' },
        { q: 'Trong Scratch, bạn Khoa muốn chú cá di chuyển 10 bước liên tục cho đến khi chạm vào biên sân khấu thì dừng lại.', a: 1, 
          opts: ['Cấu trúc Rẽ nhánh', 'Cấu trúc Lặp', 'Cấu trúc Tuần tự'], 
-         exp: 'Chính xác! Hành động &quot;di chuyển 10 bước&quot; được LẶP LẠI nhiều lần. Vòng lặp này chỉ dừng khi điều kiện &quot;chạm biên&quot; được thỏa mãn (trúng đích).' }
+         exp: 'Chính xác! Hành động &quot;di chuyển 10 bước&quot; được LẶP LẠI nhiều lần. Vòng lặp này chỉ dừng khi điều kiện &quot;chạm biên&quot; được thỏa mãn.' }
      ];
-     let cur = 0; let score = 0;
-     const qEl = document.getElementById('q-text');
-     const optsEl = document.getElementById('opts');
-     const expEl = document.getElementById('exp');
-     const nextEl = document.getElementById('next');
-     const progEl = document.getElementById('progress');
+
+     let cur = 0;
+     let score = 0;
+     let qEl = document.getElementById('q-text');
+     let optsEl = document.getElementById('opts');
+     let expEl = document.getElementById('exp');
+     let nextEl = document.getElementById('next');
+     let progEl = document.getElementById('progress');
      const gameEl = document.getElementById('game');
+
+     function syncFrameHeight() {
+       try {
+         if (window.frameElement) {
+           window.frameElement.style.height = (document.documentElement.scrollHeight + 10) + 'px';
+         }
+       } catch (e) {}
+     }
 
      const AudioCtx = window.AudioContext || window.webkitAudioContext;
      let ctx = null;
      function playSnd(freq, type, dur) {
        try {
-         if(!ctx) ctx = new AudioCtx();
-         if(ctx.state === 'suspended') ctx.resume();
+         if (!ctx) ctx = new AudioCtx();
+         if (ctx.state === 'suspended') ctx.resume();
          const osc = ctx.createOscillator(); const gain = ctx.createGain();
          osc.type = type; osc.frequency.value = freq;
          gain.gain.setValueAtTime(0.2, ctx.currentTime);
          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
          osc.connect(gain); gain.connect(ctx.destination);
          osc.start(); osc.stop(ctx.currentTime + dur);
-       } catch(e){}
+       } catch (e) {}
      }
-     function sndC(){ playSnd(600,'sine',0.1); setTimeout(()=&gt;playSnd(900,'sine',0.25),100); }
-     function sndW(){ playSnd(200,'sawtooth',0.3); }
+     function sndC() { playSnd(600, 'sine', 0.1); setTimeout(() =&gt; playSnd(900, 'sine', 0.25), 100); }
+     function sndW() { playSnd(200, 'sawtooth', 0.3); }
 
      function loadQ() {
-       expEl.style.display = 'none'; nextEl.style.display = 'none';
+       expEl.style.display = 'none';
+       nextEl.style.display = 'none';
        optsEl.innerHTML = '';
        const d = data[cur];
-       progEl.innerText = 'Câu ' + (cur+1) + ' / ' + data.length;
+       progEl.innerText = 'Câu ' + (cur + 1) + ' / ' + data.length;
        qEl.innerText = d.q;
        d.opts.forEach((opt, i) =&gt; {
          const b = document.createElement('button');
-         b.className = 'opt-btn'; b.innerText = opt;
+         b.type = 'button';
+         b.className = 'opt-btn';
+         b.innerText = opt;
          b.onclick = () =&gt; check(i, b);
          optsEl.appendChild(b);
        });
+       syncFrameHeight();
      }
 
      function check(idx, btn) {
        const btns = document.querySelectorAll('.opt-btn');
        btns.forEach(b =&gt; b.disabled = true);
        const d = data[cur];
-       if(idx === d.a) {
-         btn.classList.add('correct'); score++; sndC();
+       if (idx === d.a) {
+         btn.classList.add('correct');
+         score++;
+         sndC();
        } else {
-         btn.classList.add('wrong'); sndW();
-         btns[d.a].classList.add('correct'); // Highlight câu đúng
+         btn.classList.add('wrong');
+         sndW();
+         btns[d.a].classList.add('correct');
        }
        expEl.innerHTML = '&lt;strong&gt;💡 Giải thích:&lt;/strong&gt; &lt;br&gt;' + d.exp;
        expEl.style.display = 'block';
+       nextEl.innerText = (cur === data.length - 1) ? 'Xem kết quả 🏆' : 'Tiếp tục ➡️';
        nextEl.style.display = 'block';
+       syncFrameHeight();
+       nextEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
      }
 
      function nextQ() {
        cur++;
-       if(cur &lt; data.length) loadQ();
-       else end();
+       if (cur &lt; data.length) {
+         loadQ();
+       } else {
+         end();
+       }
      }
 
      function end() {
@@ -493,11 +554,22 @@
        loadQ();
      }
 
-     // Start game
      loadQ();
   &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;"></iframe>
+        </div>
+
+        <!-- Hộp tổng hợp hướng dẫn vẽ sơ đồ khối Bài 1, 2, 3 SGK -->
+        <div class="sgk-activity-box" style="margin-top: 1.1rem;">
+          <span class="sgk-activity-box__label">Hướng dẫn vẽ sơ đồ khối vào vở (Bài 1, 2, 3 SGK)</span>
+          <p>Em bấm nút bên dưới để đối chiếu cách vẽ sơ đồ khối cho các bài tập Luyện tập trong SGK:</p>
+          <button type="button" class="btn btn--outline toggle-ans-btn" data-target="ans-lt-sgk" style="margin-top: 0.45rem;">👁️ Xem hướng dẫn chi tiết Bài 1, 2, 3 SGK</button>
+          <div id="ans-lt-sgk" style="display: none; background: #f0fdf4; border-left: 3px solid #16a34a; padding: 0.75rem 0.95rem; margin-top: 0.65rem; border-radius: 4px; font-size: 0.93rem; line-height: 1.65;">
+            &bull; <strong>Bài 1 (Quy tắc an toàn mạng a, b, c):</strong> Cả 3 câu đều vẽ theo <em>cấu trúc rẽ nhánh dạng thiếu</em>: Hình thoi ghi điều kiện kiểm tra &rarr; nhánh <strong>Đúng</strong> nối tới hình chữ nhật ghi hành động bảo vệ (nói với cha mẹ / không mở tệp đính kèm / không gửi thông tin) rồi nhập lại vào luồng chính; nhánh <strong>Sai</strong> đi thẳng xuống dưới.<br>
+            &bull; <strong>Bài 2 (Câu b):</strong> Vẽ theo <em>cấu trúc lặp</em>: Hình thoi kiểm tra <em>"Chưa làm hết bài tập?"</em> &rarr; <strong>Đúng</strong>: Hình chữ nhật <em>"Làm bài tập"</em> rồi quay mũi tên lên trên hình thoi; <strong>Sai</strong>: Kết thúc.<br>
+            &bull; <strong>Bài 3 (Hình 6.11a &amp; 6.11b):</strong> Cả hai sơ đồ khối đều mô tả <em>cấu trúc lặp</em> (lặp lại hành động <em>"Ném bóng vào đích"</em> khi điều kiện <em>"Chưa trúng đích?"</em> còn Đúng).
+          </div>
         </div>
       </section>
 
@@ -507,7 +579,7 @@
       </nav>      
     </main>
   </div>
-  
+
   <script src="assets/js/main.js?v=20261105b"></script>
   <footer class="site-footer">    
     <div class="footer-inner">

@@ -1,0 +1,17 @@
+{
+  "name": "hoc-lieu-tin-hoc-6",
+  "version": "1.1.0",
+  "description": "Học liệu số tương tác môn Tin học lớp 6 tích hợp Turso Database và Admin Panel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node tests/run-tests.js"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.14.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

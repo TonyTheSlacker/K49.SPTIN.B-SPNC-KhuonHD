@@ -1,134 +1,49 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Bài 16 Tin học lớp 6: Các cấu trúc điều khiển - Học liệu số HCMUE." />
-  <title>Bài 16: Các cấu trúc điều khiển | Học liệu số Tin học 6 - HCMUE</title>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261105b" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bài 16 Tin học lớp 6: Các cấu trúc điều khiển - trang bài học chuẩn với khởi động, kiến thức, luyện tập và điều hướng.">
+  <title>Bài 16. Các cấu trúc điều khiển</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261105b">
+  <link rel="icon" type="image/png" href="assets/images/Logo Tu Tin.png">
 </head>
 <body>
-  <div class="academic-Ribbon">
-    <div class="academic-Ribbon__inner">
-      <span>Chủ đề 6 (Chủ đề F): Giải quyết vấn đề với sự trợ giúp của máy tính · Mạch Khoa học máy tính (CS)</span>
-      <span>Sách giáo khoa Tin học 6 – Kết nối tri thức với cuộc sống (Trang 74 – 79)</span>
-    </div>
-  </div>
-
-  <header class="site-header">
-    <div class="site-header__inner">
-      <a href="index.html" class="brand">
-        <img src="assets/images/Logo HCMUE.svg" alt="Logo HCMUE" class="brand__logo" />
-        <div class="brand__text">
-          <span class="brand__title">Học Liệu Số Tin Học 6</span>
-          <span class="brand__subtitle">Chủ đề 6 · Bài 16: Các cấu trúc điều khiển</span>
-        </div>
-      </a>
-
-      <nav class="main-nav" aria-label="Điều hướng chính">
-        <a href="index.html" class="main-nav__link">Mục lục bài học</a>
-        <a href="dictionary.html" class="main-nav__link">Từ điển thuật ngữ</a>
-        <a href="crossword.html" class="main-nav__link">Ô chữ ôn tập</a>
-        <a href="algorithm.html" class="main-nav__link">Mô phỏng thuật toán</a>
-      </nav>
-    </div>
-  </header>
+  <header class="site-header"></header>
 
   <div class="container lesson-layout">
-    <!-- Cột mục lục tiến trình sư phạm bên trái -->
-    <aside class="lesson-sidebar" aria-label="Tiến trình bài học">
-      <div class="lesson-sidebar__title">Tiến trình bài học</div>
-      <ul class="pedagogical-steps">
-        <li>
-          <a href="#yeu-cau-can-dat" class="pedagogical-steps__link is-active">
-            <span class="step-index">0</span> Yêu cầu cần đạt
-          </a>
-        </li>
-        <li>
-          <a href="#khoi-dong" class="pedagogical-steps__link">
-            <span class="step-index">1</span> Hoạt động Khởi động
-          </a>
-        </li>
-        <li>
-          <a href="#kham-pha-1" class="pedagogical-steps__link">
-            <span class="step-index">2</span> 1. Tuần tự &amp; Rẽ nhánh
-          </a>
-        </li>
-        <li>
-          <a href="#kham-pha-2" class="pedagogical-steps__link">
-            <span class="step-index">3</span> 2. Cấu trúc lặp
-          </a>
-        </li>
-        <li>
-          <a href="#luyen-tap" class="pedagogical-steps__link">
-            <span class="step-index">4</span> Hoạt động Luyện tập
-          </a>
-        </li>
-        <li>
-          <a href="#van-dung" class="pedagogical-steps__link">
-            <span class="step-index">5</span> Hoạt động Vận dụng
-          </a>
-        </li>
-      </ul>
-
-      <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-light);">
-        <button
-          type="button"
-          id="mark-lesson-complete"
-          data-lesson-id="16"
-          class="btn btn--primary"
-          style="width: 100%; justify-content: center;"
-        >
-          Đánh dấu đã hoàn thành bài học
-        </button>
-      </div>
-    </aside>
-
     <!-- Nội dung bài học chính -->
     <main class="lesson-main">
       <header id="yeu-cau-can-dat" class="lesson-header">
         <div style="display: flex; gap: 0.5rem; align-items: center;">
           <span class="topic-code">Bài 16</span>
-          <span class="strand-badge strand-badge--cs">Mạch CS · Khoa học máy tính</span>
+          <!-- <span class="strand-badge strand-badge--cs">Mạch CS · Khoa học máy tính</span> -->
         </div>
         <h1 class="lesson-header__title">Các cấu trúc điều khiển</h1>
 
         <div class="objectives-box">
           <div class="objectives-box__title">Sau bài học này em sẽ</div>
           <ul>
-            <li>Biết được ba cấu trúc điều khiển cơ bản của thuật toán: <strong>cấu trúc tuần tự</strong>, <strong>cấu trúc rẽ nhánh</strong> (dạng thiếu và dạng đủ) và <strong>cấu trúc lặp</strong>.</li>
-            <li>Mô tả được thuật toán đơn giản có chứa các cấu trúc tuần tự, rẽ nhánh và lặp dưới dạng liệt kê bằng ngôn ngữ tự nhiên hoặc <strong>sơ đồ khối</strong>.</li>
-            <li>Nhận diện và vẽ được các ký hiệu hình khối tiêu chuẩn dùng trong sơ đồ khối để biểu diễn các cấu trúc điều khiển.</li>
-            <li>Phát hiện và giải quyết được một số công việc thực tế hằng ngày có ứng dụng các cấu trúc điều khiển.</li>
+            <li>...........</li>
           </ul>
         </div>
       </header>
 
-      <!-- 1. HOẠT ĐỘNG KHỞI ĐỘNG -->
       <section id="khoi-dong" class="lesson-section">
         <div class="lesson-section__header">
           <span class="section-pill">Hoạt động 1</span>
-          <h2 class="lesson-section__title">Khởi động: Trò chơi "Đúng hay Sai?"</h2>
+          <h2 class="lesson-section__title">Khởi động</h2>
         </div>
 
-        <p>
-          Trong cuộc sống cũng như khi giải quyết bài toán trên máy tính, hành động của chúng ta thường phụ thuộc vào việc kiểm tra một điều kiện là <strong>Đúng</strong> hay <strong>Sai</strong>, đồng thời lặp đi lặp lại cho đến khi hết thời gian quy định.
-        </p>
-
-        <div class="sgk-activity-box">
-          <span class="sgk-activity-box__label">Luật chơi trải nghiệm (SGK &amp; KHBD Bài 16)</span>
-          <p>
-            Em hãy chọn một trong hai chủ đề <strong>Sinh học</strong> hoặc <strong>Toán học</strong>. Trong thời gian <strong>60 giây</strong>, đọc nhanh từng câu khẳng định và phản xạ trả lời:
-            bấm <strong>👍 GẬT ĐẦU</strong> nếu câu khẳng định <em>Đúng</em>, hoặc bấm <strong>👎 LẮC ĐẦU</strong> nếu câu khẳng định <em>Sai</em>.
-          </p>
-        </div>
-
-        <!-- TRÒ CHƠI KHỞI ĐỘNG: ĐÚNG HAY SAI CÓ ROBOT SVG & ÂM THANH -->
-        <div class="interactive-embed" style="background: #0f172a; border: 2px solid #334155; border-radius: var(--radius-md); padding: 0.5rem; margin-top: 1rem; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.15);">
-          <iframe
-            title="Khởi động - Trò chơi Đúng hay Sai"
-            style="width: 100%; height: 570px; border: none; border-radius: 12px; background: #0f172a; display: block;"
-            loading="lazy"
+        <div class="lesson-frame lesson-frame--wide">
+          <!-- Game Khởi Động -->
+          <iframe 
+            title="Khởi động - Trò chơi Đúng hay Sai" 
+            style="width: 100%; height: 580px; border: none; border-radius: 16px; background: #0f172a;"
+            loading="lazy" 
             allow="autoplay"
             allowfullscreen
             srcdoc="&lt;!DOCTYPE html&gt;
@@ -332,12 +247,16 @@
       }, 1000);
     }
 
+    let isTransitioning = false;
     function showQuestion() {
+      isTransitioning = false;
       if (qIdx &gt;= qList.length) { qList = [...questionsDB[curTopic]].sort(() =&gt; Math.random() - 0.5); qIdx = 0; }
       document.getElementById('question-display').textContent = qList[qIdx].q;
     }
 
     function handleAnswer(userChoice) {
+      if (isTransitioning) return;
+      isTransitioning = true;
       const avatar = document.getElementById('avatar-robot');
       const mouth = document.getElementById('mouth');
       avatar.classList.remove('nod-anim', 'shake-anim'); void avatar.offsetWidth;
@@ -377,220 +296,74 @@
         </p>
       </section>
 
-      <!-- 2. HÌNH THÀNH KIẾN THỨC: MỤC 1 -->
       <section id="kham-pha-1" class="lesson-section">
         <div class="lesson-section__header">
-          <span class="section-pill">Khám phá 1</span>
-          <h2 class="lesson-section__title">1. Cấu trúc tuần tự và Cấu trúc rẽ nhánh</h2>
+          <span class="section-pill">Khám phá</span>
+          <h2 class="lesson-section__title">Khám phá các cấu trúc điều khiển</h2>
         </div>
+      
+        <div class="lesson-knowledge">
+          <div class="lesson-frame lesson-frame--wide">
+            <iframe
+    title="Video bài giảng - Cấu trúc điều khiển"
+    srcdoc="<!DOCTYPE html>
+<html lang='vi'>
+    <head>
+        <meta charset='UTF-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+        <style>
+            html, body {
+                margin: 0;
+                min-height: 100%;
+            }
 
-        <!-- Mục 1a: Cấu trúc tuần tự -->
-        <h3 style="color: #1e40af; font-size: 1.12rem; margin: 1rem 0 0.5rem;">a) Cấu trúc tuần tự (Hình 6.6)</h3>
-        <div class="sgk-activity-box">
-          <span class="sgk-activity-box__label">Khái niệm Cấu trúc tuần tự (SGK &amp; KHBD)</span>
-          <p>
-            <strong>Cấu trúc tuần tự</strong> thực hiện lần lượt các lệnh theo đúng trình tự từ bắt đầu đến kết thúc; lệnh sau chỉ được thực hiện khi lệnh trước đã kết thúc. Không thể tự ý đảo ngược thứ tự các bước thực hiện.
-          </p>
+            body {
+                display: grid;
+                place-items: center;
+                background: #0b1220;
+                color: #e5eefc;
+                font-family: Nunito, sans-serif;
+                text-align: center;
+                padding: 24px;
+            }
+
+            div {
+                max-width: 420px;
+                line-height: 1.6;
+            }
+
+            strong {
+                display: block;
+                font-size: 1.15rem;
+                margin-bottom: 8px;
+            }
+
+            small {
+                display: block;
+                opacity: .8;
+                margin-top: 8px;
+            }
+        </style>
+    </head>
+    <body>
+        <div>
+            <strong>📺 Video bài giảng Bài 16</strong>
+            <div>Nhúng video ngắn giới thiệu rẽ nhánh và lặp trong thuật toán.</div>
+            <small>Placeholder tối cho chế độ dark mode.</small>
         </div>
-
-        <!-- TRÒ CHƠI MỚI 1: SẮP XẾP THỨ TỰ TUẦN TỰ -->
-        <div class="interactive-embed" style="background: #ffffff; border: 2px solid #e2e8f0; border-radius: var(--radius-md); padding: 1.25rem; margin: 1rem 0 1.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
-          <div style="font-weight: 800; color: #0284c7; font-size: 1.06rem; margin-bottom: 0.4rem;">
-            🧩 Thử nghiệm trực quan 1: Sắp xếp thứ tự tuần tự quy trình chấm điểm
+    </body>
+</html>"
+>  
+          </iframe>
           </div>
-          <p style="font-size: 0.92rem; color: #64748b; margin-bottom: 0.75rem;">
-            Trong trò chơi "Đúng hay Sai?", thư ký lớp đánh giá điểm mỗi câu trả lời theo 3 bước tuần tự. Em hãy bấm các nút bên dưới theo đúng thứ tự từ <strong>Bước 1</strong> đến <strong>Bước 3</strong>:
-          </p>
-          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.85rem;" id="seq-btn-group">
-            <button type="button" class="btn btn--outline btn-seq" data-step="2">Kiểm tra trùng khớp với đáp án chuẩn</button>
-            <button type="button" class="btn btn--outline btn-seq" data-step="3">Cộng 1 điểm vào bảng điểm (nếu đúng)</button>
-            <button type="button" class="btn btn--outline btn-seq" data-step="1">Quan sát câu trả lời (gật/lắc đầu) của bạn chơi</button>
-          </div>
-          <div style="display: flex; gap: 0.5rem; align-items: center;">
-            <div id="seq-status" style="flex: 1; background: #f8fafc; border: 2px dashed #38bdf8; border-radius: 8px; padding: 0.85rem; font-weight: 700; color: #0284c7; text-align: center;">
-              Hãy chọn Bước 1 đầu tiên theo đúng logic tuần tự nhé!
-            </div>
-            <button type="button" class="btn btn--outline" id="seq-reset" title="Làm lại">↻ Làm lại</button>
-          </div>
-        </div>
-
-        <!-- Mục 1b: Cấu trúc rẽ nhánh -->
-        <h3 style="color: #166534; font-size: 1.12rem; margin: 1rem 0 0.5rem;">b) Cấu trúc rẽ nhánh: Dạng thiếu và Dạng đủ (Hình 6.7 &amp; Hình 6.8)</h3>
-        <p>
-          Trong sơ đồ khối, <strong>hình thoi</strong> được dùng để kiểm tra điều kiện và chia luồng thực hiện thành hai nhánh <strong>Đúng</strong> và <strong>Sai</strong>:
-        </p>
-
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem; margin: 1.1rem 0;">
-          <div style="background: #eff6ff; border: 2px solid #93c5fd; border-radius: 12px; padding: 1.1rem;">
-            <div style="font-weight: 800; color: #1e40af; font-size: 1.06rem; margin-bottom: 0.4rem;">🌿 Cấu trúc rẽ nhánh dạng thiếu (Hình 6.7)</div>
-            <p style="font-size: 0.93rem; color: #334155; margin: 0 0 0.5rem; line-height: 1.6;">
-              <strong>Cấu trúc:</strong> <em>Nếu &lt;Điều kiện&gt; đúng thì thực hiện &lt;Lệnh&gt;.</em> (Nếu điều kiện sai thì bỏ qua, không làm gì cả).
-            </p>
-            <div style="background: #ffffff; border-radius: 8px; padding: 0.65rem 0.75rem; font-size: 0.9rem; color: #1e3a8a; border: 1px solid #bfdbfe;">
-              <strong>Ví dụ:</strong> <em>"Nếu trời mưa thì em không đi đá bóng."</em>
-            </div>
-          </div>
-
-          <div style="background: #f0fdf4; border: 2px solid #86efac; border-radius: 12px; padding: 1.1rem;">
-            <div style="font-weight: 800; color: #166534; font-size: 1.06rem; margin-bottom: 0.4rem;">🌳 Cấu trúc rẽ nhánh dạng đủ (Hình 6.8)</div>
-            <p style="font-size: 0.93rem; color: #334155; margin: 0 0 0.5rem; line-height: 1.6;">
-              <strong>Cấu trúc:</strong> <em>Nếu &lt;Điều kiện&gt; đúng thì thực hiện &lt;Lệnh 1&gt;, ngược lại (nếu sai) thì thực hiện &lt;Lệnh 2&gt;.</em>
-            </p>
-            <div style="background: #ffffff; border-radius: 8px; padding: 0.65rem 0.75rem; font-size: 0.9rem; color: #14532d; border: 1px solid #bbf7d0;">
-              <strong>Ví dụ:</strong> <em>"Nếu trời mưa thì em ở nhà đọc sách, ngược lại thì em đi đá bóng."</em>
-            </div>
-          </div>
-        </div>
-
-        <!-- TRÒ CHƠI MỚI 2: PHÂN LOẠI RẼ NHÁNH DẠNG THIẾU / DẠNG ĐỦ -->
-        <div class="interactive-embed" style="background: #ffffff; border: 2px solid #e2e8f0; border-radius: var(--radius-md); padding: 1.25rem; margin: 1.25rem 0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
-          <div style="font-weight: 800; color: #16a34a; font-size: 1.06rem; margin-bottom: 0.4rem;">
-            🎯 Thử nghiệm trực quan 2: Phân biệt Rẽ nhánh Dạng thiếu và Dạng đủ
-          </div>
-          <p style="font-size: 0.92rem; color: #64748b; margin-bottom: 0.75rem;">
-            Đọc từng tình huống dưới đây và bấm chọn dạng cấu trúc rẽ nhánh tương ứng:
-          </p>
-
-          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-            <div class="branch-item" data-answer="du" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.85rem;">
-              <div style="font-weight: 600; color: #1e293b; margin-bottom: 0.5rem;">
-                1. "Nếu câu khẳng định đúng thì bạn thứ hai gật đầu, nếu sai thì bạn thứ hai lắc đầu."
-              </div>
-              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                <button type="button" class="btn btn--outline btn-branch" data-choice="thieu">Rẽ nhánh dạng thiếu</button>
-                <button type="button" class="btn btn--outline btn-branch" data-choice="du">Rẽ nhánh dạng đủ</button>
-              </div>
-              <div class="branch-msg" style="margin-top: 0.45rem; font-size: 0.9rem; font-weight: 600;"></div>
-            </div>
-
-            <div class="branch-item" data-answer="thieu" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.85rem;">
-              <div style="font-weight: 600; color: #1e293b; margin-bottom: 0.5rem;">
-                2. "Nếu có kẻ đe dọa trên mạng thì em nói cho cha mẹ biết."
-              </div>
-              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                <button type="button" class="btn btn--outline btn-branch" data-choice="thieu">Rẽ nhánh dạng thiếu</button>
-                <button type="button" class="btn btn--outline btn-branch" data-choice="du">Rẽ nhánh dạng đủ</button>
-              </div>
-              <div class="branch-msg" style="margin-top: 0.45rem; font-size: 0.9rem; font-weight: 600;"></div>
-            </div>
-
-            <div class="branch-item" data-answer="du" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.85rem;">
-              <div style="font-weight: 600; color: #1e293b; margin-bottom: 0.5rem;">
-                3. "Nếu được nghỉ ba ngày vào dịp Tết Dương lịch thì gia đình em đi du lịch, còn không sẽ có kế hoạch khác."
-              </div>
-              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                <button type="button" class="btn btn--outline btn-branch" data-choice="thieu">Rẽ nhánh dạng thiếu</button>
-                <button type="button" class="btn btn--outline btn-branch" data-choice="du">Rẽ nhánh dạng đủ</button>
-              </div>
-              <div class="branch-msg" style="margin-top: 0.45rem; font-size: 0.9rem; font-weight: 600;"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="sgk-core-box">
-          <span class="sgk-core-box__label">Kiến thức cốt lõi cần ghi nhớ</span>
-          <ul>
-            <li><strong>Cấu trúc tuần tự:</strong> Thực hiện lần lượt các lệnh theo đúng trình tự từ bắt đầu đến kết thúc.</li>
-            <li><strong>Cấu trúc rẽ nhánh dạng thiếu:</strong> Chỉ thực hiện hành động khi điều kiện <em>Đúng</em>.</li>
-            <li><strong>Cấu trúc rẽ nhánh dạng đủ:</strong> Có hành động tương ứng cho cả hai trường hợp điều kiện <em>Đúng</em> và <em>Sai</em>.</li>
-          </ul>
         </div>
       </section>
+       
 
-      <!-- 3. HÌNH THÀNH KIẾN THỨC: MỤC 2 -->
-      <section id="kham-pha-2" class="lesson-section">
+      <section id="luyen-tap" class="lesson-section">
         <div class="lesson-section__header">
-          <span class="section-pill">Khám phá 2</span>
-          <h2 class="lesson-section__title">2. Cấu trúc lặp (Hình 6.9 &amp; Hình 6.10)</h2>
-        </div>
-
-        <div class="sgk-activity-box">
-          <span class="sgk-activity-box__label">Khái niệm Cấu trúc lặp (SGK &amp; KHBD)</span>
-          <p>
-            <strong>Cấu trúc lặp</strong> dùng để mô tả các bước của thuật toán được thực hiện lặp đi lặp lại nhiều lần. Trong cấu trúc lặp, bao giờ cũng có bước <strong>kiểm tra điều kiện kết thúc</strong> quá trình lặp (mũi tên quay ngược lại bước kiểm tra tạo thành vòng lặp kín).
-          </p>
-          <p style="margin-top: 0.4rem; color: #0284c7; font-weight: 700;">
-            &rarr; Ba cấu trúc: tuần tự, rẽ nhánh và lặp là đủ để mô tả mọi thuật toán!
-          </p>
-        </div>
-
-        <!-- TRÒ CHƠI MỚI 3: HOÀN THIỆN SƠ ĐỒ KHỐI HÌNH 6.10 & MÔ PHỎNG CHÚ CÁ SCRATCH -->
-        <div class="interactive-embed" style="background: #ffffff; border: 2px solid #e2e8f0; border-radius: var(--radius-md); padding: 1.25rem; margin-top: 1.1rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
-          <div style="font-weight: 800; color: #0284c7; font-size: 1.06rem; margin-bottom: 0.4rem;">
-            🐟 Thử nghiệm trực quan 3: Hoàn thiện sơ đồ khối (Hình 6.10) &amp; Mô phỏng chú cá Scratch
-          </div>
-          <p style="font-size: 0.93rem; color: #334155; margin-bottom: 0.85rem;">
-            <strong>Tình huống SGK:</strong> Bạn Khoa đang lập trình bằng Scratch, Khoa muốn các chú cá <em>di chuyển 10 bước một liên tục cho đến khi chạm biên thì dừng lại</em>. Em hãy hoàn thiện 5 vị trí trống trong sơ đồ khối Hình 6.10 và bấm chạy thử mô phỏng bên cạnh:
-          </p>
-
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; align-items: start;">
-            <!-- Cột trái: Điền khuyết sơ đồ khối Hình 6.10 -->
-            <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 1rem;">
-              <div style="font-weight: 700; color: #1e40af; margin-bottom: 0.6rem;">Bước 1: Điền các bước vào Hình 6.10</div>
-              <div style="display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.92rem;">
-                <label>
-                  <strong>1. Điều kiện trong hình thoi:</strong>
-                  <select id="fish-slot-1" style="width: 100%; padding: 0.4rem; border-radius: 6px; border: 1px solid #94a3b8; margin-top: 0.2rem;">
-                    <option value="">-- Chọn nội dung --</option>
-                    <option value="cham-bien">Chạm biên?</option>
-                    <option value="di-chuyen">Di chuyển 10 bước</option>
-                    <option value="dung-lai">Dừng lại</option>
-                  </select>
-                </label>
-                <label>
-                  <strong>2. Nhãn nhánh đi xuống (tiếp tục lặp):</strong>
-                  <select id="fish-slot-2" style="width: 100%; padding: 0.4rem; border-radius: 6px; border: 1px solid #94a3b8; margin-top: 0.2rem;">
-                    <option value="">-- Chọn nhãn nhánh --</option>
-                    <option value="dung">Đúng</option>
-                    <option value="sai">Sai</option>
-                  </select>
-                </label>
-                <label>
-                  <strong>3. Hành động khi chưa chạm biên:</strong>
-                  <select id="fish-slot-3" style="width: 100%; padding: 0.4rem; border-radius: 6px; border: 1px solid #94a3b8; margin-top: 0.2rem;">
-                    <option value="">-- Chọn hành động --</option>
-                    <option value="di-chuyen">Di chuyển 10 bước</option>
-                    <option value="dung-lai">Dừng lại</option>
-                  </select>
-                </label>
-                <label>
-                  <strong>4. Nhãn nhánh rẽ phải (thoát vòng lặp):</strong>
-                  <select id="fish-slot-4" style="width: 100%; padding: 0.4rem; border-radius: 6px; border: 1px solid #94a3b8; margin-top: 0.2rem;">
-                    <option value="">-- Chọn nhãn nhánh --</option>
-                    <option value="dung">Đúng</option>
-                    <option value="sai">Sai</option>
-                  </select>
-                </label>
-                <label>
-                  <strong>5. Hành động kết thúc khi chạm biên:</strong>
-                  <select id="fish-slot-5" style="width: 100%; padding: 0.4rem; border-radius: 6px; border: 1px solid #94a3b8; margin-top: 0.2rem;">
-                    <option value="">-- Chọn hành động --</option>
-                    <option value="di-chuyen">Di chuyển 10 bước</option>
-                    <option value="dung-lai">Dừng lại</option>
-                  </select>
-                </label>
-              </div>
-              <button type="button" class="btn btn--primary" id="fish-check-btn" style="margin-top: 0.75rem; width: 100%; justify-content: center;">Kiểm tra sơ đồ khối</button>
-              <div id="fish-check-msg" style="margin-top: 0.5rem; font-size: 0.9rem; font-weight: 700; text-align: center;"></div>
-            </div>
-
-            <!-- Cột phải: Mô phỏng sân khấu Scratch -->
-            <div style="background: #eff6ff; border: 2px solid #93c5fd; border-radius: 10px; padding: 1rem;">
-              <div style="font-weight: 700; color: #1e40af; margin-bottom: 0.6rem;">Bước 2: Chạy mô phỏng sân khấu Scratch</div>
-              <div id="scratch-stage" style="position: relative; height: 135px; background: linear-gradient(180deg, #bae6fd 0%, #38bdf8 100%); border: 3px solid #0284c7; border-radius: 8px; overflow: hidden; margin-bottom: 0.75rem;">
-                <div style="position: absolute; right: 0; top: 0; bottom: 0; width: 10px; background: #ef4444;" title="Biên sân khấu"></div>
-                <div style="position: absolute; right: 14px; top: 6px; font-size: 0.78rem; font-weight: 800; color: #b91c1c; background: rgba(255,255,255,0.85); padding: 1px 6px; border-radius: 4px;">Biên sân khấu</div>
-                <div id="scratch-fish" style="position: absolute; left: 10px; top: 50px; font-size: 2.2rem; transition: left 0.25s linear;">🐠</div>
-              </div>
-              <div id="scratch-log" style="background: #ffffff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 0.55rem; font-size: 0.88rem; color: #1e3a8a; font-weight: 600; text-align: center; margin-bottom: 0.65rem;">
-                Trạng thái: Chờ bấm nút chạy mô phỏng
-              </div>
-              <div style="display: flex; gap: 0.5rem;">
-                <button type="button" class="btn btn--primary" id="scratch-run-btn" style="flex: 1; justify-content: center;">▶ Chạy vòng lặp</button>
-                <button type="button" class="btn btn--outline" id="scratch-reset-btn">↺ Đặt lại</button>
-              </div>
-            </div>
-          </div>
+          <span class="section-pill">Hoạt động 3</span>
+          <h2 class="lesson-section__title">Luyện tập</h2>          
         </div>
 
         <div class="sgk-core-box" style="margin-top: 1.25rem;">
@@ -628,7 +401,7 @@
   &lt;meta charset=&quot;UTF-8&quot;&gt;
   &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
   &lt;title&gt;Luyện Tập - Phân Loại Cấu Trúc&lt;/title&gt;
-  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
   &lt;style&gt;
     * { box-sizing: border-box; font-family: 'Nunito', sans-serif; margin: 0; padding: 0; }
     body { background: #0f172a; color: #f8fafc; padding: 14px; display: flex; align-items: flex-start; justify-content: center; }
@@ -651,12 +424,20 @@
 &lt;/head&gt;
 &lt;body&gt;
   &lt;div class=&quot;card&quot; id=&quot;game&quot;&gt;
-     &lt;h2&gt;🧠 Phân Loại Cấu Trúc&lt;/h2&gt;
-     &lt;div class=&quot;progress&quot; id=&quot;progress&quot;&gt;Câu 1 / 5&lt;/div&gt;
-     &lt;div class=&quot;question&quot; id=&quot;q-text&quot;&gt;Đang tải câu hỏi...&lt;/div&gt;
-     &lt;div class=&quot;opts&quot; id=&quot;opts&quot;&gt;&lt;/div&gt;
-     &lt;div class=&quot;explanation&quot; id=&quot;exp&quot;&gt;&lt;/div&gt;
-     &lt;button type=&quot;button&quot; class=&quot;next-btn&quot; id=&quot;next&quot; onclick=&quot;nextQ()&quot;&gt;Tiếp tục ➡️&lt;/button&gt;
+     &lt;div id=&quot;quiz-view&quot;&gt;
+       &lt;h2&gt;🧠 Phân Loại Cấu Trúc&lt;/h2&gt;
+       &lt;div class=&quot;progress&quot; id=&quot;progress&quot;&gt;Câu 1 / 5&lt;/div&gt;
+       &lt;div class=&quot;question&quot; id=&quot;q-text&quot;&gt;Loading...&lt;/div&gt;
+       &lt;div class=&quot;opts&quot; id=&quot;opts&quot;&gt;&lt;/div&gt;
+       &lt;div class=&quot;explanation&quot; id=&quot;exp&quot;&gt;&lt;/div&gt;
+       &lt;button class=&quot;next-btn&quot; id=&quot;next&quot; onclick=&quot;nextQ()&quot;&gt;Tiếp tục ➡️&lt;/button&gt;
+     &lt;/div&gt;
+     &lt;div id=&quot;result-view&quot; style=&quot;display:none;&quot;&gt;
+       &lt;h2 style=&quot;font-size:2rem;&quot;&gt;🎉 Hoàn thành!&lt;/h2&gt;
+       &lt;div class=&quot;score-board&quot; id=&quot;final-score-board&quot;&gt;&lt;/div&gt;
+       &lt;p style=&quot;color:#cbd5e1;margin-bottom:30px;font-size:1.1rem;&quot;&gt;Bạn đã phân biệt rất tốt 3 cấu trúc điều khiển cơ bản!&lt;/p&gt;
+       &lt;button class=&quot;next-btn&quot; style=&quot;display:inline-block;&quot; onclick=&quot;restartQuiz()&quot;&gt;🔄 Chơi lại&lt;/button&gt;
+     &lt;/div&gt;
   &lt;/div&gt;
   
   &lt;script&gt;
@@ -761,27 +542,15 @@
      }
 
      function end() {
-       gameEl.innerHTML = '&lt;h2 style=&quot;font-size:1.85rem;&quot;&gt;🎉 Hoàn thành!&lt;/h2&gt;' +
-         '&lt;div class=&quot;score-board&quot;&gt;' + score + ' / ' + data.length + '&lt;/div&gt;' +
-         '&lt;p style=&quot;color:#cbd5e1;margin-bottom:22px;font-size:1.05rem;&quot;&gt;Bạn đã phân biệt rất tốt 3 cấu trúc điều khiển cơ bản!&lt;/p&gt;' +
-         '&lt;button type=&quot;button&quot; class=&quot;next-btn&quot; style=&quot;display:inline-block;&quot; onclick=&quot;restartGame()&quot;&gt;🔄 Chơi lại&lt;/button&gt;';
-       syncFrameHeight();
+       document.getElementById('quiz-view').style.display = 'none';
+       document.getElementById('result-view').style.display = 'block';
+       document.getElementById('final-score-board').textContent = score + ' / ' + data.length;
      }
 
-     function restartGame() {
-       cur = 0;
-       score = 0;
-       gameEl.innerHTML = '&lt;h2&gt;🧠 Phân Loại Cấu Trúc&lt;/h2&gt;' +
-         '&lt;div class=&quot;progress&quot; id=&quot;progress&quot;&gt;Câu 1 / 5&lt;/div&gt;' +
-         '&lt;div class=&quot;question&quot; id=&quot;q-text&quot;&gt;Đang tải câu hỏi...&lt;/div&gt;' +
-         '&lt;div class=&quot;opts&quot; id=&quot;opts&quot;&gt;&lt;/div&gt;' +
-         '&lt;div class=&quot;explanation&quot; id=&quot;exp&quot;&gt;&lt;/div&gt;' +
-         '&lt;button type=&quot;button&quot; class=&quot;next-btn&quot; id=&quot;next&quot; onclick=&quot;nextQ()&quot;&gt;Tiếp tục ➡️&lt;/button&gt;';
-       qEl = document.getElementById('q-text');
-       optsEl = document.getElementById('opts');
-       expEl = document.getElementById('exp');
-       nextEl = document.getElementById('next');
-       progEl = document.getElementById('progress');
+     function restartQuiz() {
+       cur = 0; score = 0;
+       document.getElementById('result-view').style.display = 'none';
+       document.getElementById('quiz-view').style.display = 'block';
        loadQ();
      }
 
@@ -804,151 +573,15 @@
         </div>
       </section>
 
-      <!-- 5. VẬN DỤNG -->
-      <section id="van-dung" class="lesson-section">
-        <div class="lesson-section__header">
-          <span class="section-pill">Hoạt động 4</span>
-          <h2 class="lesson-section__title">Vận dụng thực tiễn (KHBD Bài 16)</h2>
-        </div>
-
-        <div class="sgk-activity-box" style="background-color: var(--sgk-practice-bg); border-color: #bbf7d0; border-left-color: var(--sgk-practice-border);">
-          <span class="sgk-activity-box__label" style="color: var(--sgk-practice-border);">Nhiệm vụ nhóm: Thiết kế sơ đồ khối quy trình thực tế</span>
-          <p>
-            Em hãy thảo luận cùng nhóm để mô tả thuật toán và vẽ sơ đồ khối trên giấy A3 cho một trong hai tình huống sau:
-          </p>
-          <ul style="padding-left: 1.25rem; margin: 0.5rem 0 0.75rem; color: var(--text-secondary); line-height: 1.6;">
-            <li><strong>Tình huống 1 (Quy trình điểm danh đầu giờ):</strong> Lớp trưởng lần lượt kiểm tra từng bạn trong sổ đầu bài. Nếu bạn có mặt thì đánh dấu "Có mặt", ngược lại ghi "Vắng" cho đến khi hết danh sách lớp.</li>
-            <li><strong>Tình huống 2 (Xếp loại điểm kiểm tra):</strong> Nhập điểm kiểm tra môn Tin học. Nếu điểm từ 5.0 trở lên thì thông báo "Đạt", ngược lại thông báo "Chưa đạt".</li>
-          </ul>
-          <button type="button" class="btn btn--outline toggle-ans-btn" data-target="ans-vd-1">💡 Xem gợi ý phân tích cấu trúc điều khiển</button>
-          <div id="ans-vd-1" style="display: none; background: #ffffff; border-left: 3px solid #16a34a; padding: 0.75rem 0.95rem; margin-top: 0.6rem; border-radius: 4px; font-size: 0.92rem; color: #334155; line-height: 1.6;">
-            &bull; <strong>Tình huống 1</strong> kết hợp <strong>cấu trúc lặp</strong> (lặp qua từng học sinh đến khi hết danh sách) và <strong>cấu trúc rẽ nhánh dạng đủ</strong> bên trong vòng lặp (Có mặt? &rarr; Đúng: đánh dấu Có mặt | Sai: ghi Vắng).<br>
-            &bull; <strong>Tình huống 2</strong> sử dụng <strong>cấu trúc tuần tự</strong> (Nhập điểm &rarr; Kiểm tra &rarr; Xuất kết quả) kết hợp <strong>cấu trúc rẽ nhánh dạng đủ</strong> (Điểm &ge; 5.0? &rarr; Đúng: Đạt | Sai: Chưa đạt).
-          </div>
-        </div>
-      </section>
-
-      <!-- Điều hướng chuyển bài -->
       <nav class="lesson-pagination" aria-label="Chuyển bài học">
-        <a href="bai-15-thuat-toan.html" class="btn">← Bài 15: Thuật toán</a>
-        <a href="bai-17-chuong-trinh-may-tinh.html" class="btn btn--primary">Bài 17: Chương trình máy tính →</a>
-      </nav>
+        <a href="bai-15-thuat-toan.html" class="btn">← Bài 15. Thuật toán</a>
+        <a href="bai-17-chuong-trinh-may-tinh.html" class="btn btn--primary">Bài 17. Chương trình máy tính →</a>
+      </nav>      
     </main>
   </div>
 
   <script src="assets/js/main.js?v=20261105b"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // 1. TRÒ CHƠI MỚI 1: SẮP XẾP THỨ TỰ TUẦN TỰ
-      const seqBtns = document.querySelectorAll('.btn-seq');
-      const seqStatus = document.getElementById('seq-status');
-      const seqReset = document.getElementById('seq-reset');
-      let seqStep = 1;
-
-      seqBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const step = Number(btn.getAttribute('data-step'));
-          if (step === seqStep) {
-            btn.classList.remove('btn--outline');
-            btn.classList.add('btn--primary');
-            btn.disabled = true;
-            if (seqStep === 3) {
-              seqStatus.innerHTML = '🎉 <strong style="color:#16a34a;">Chính xác! Em đã sắp xếp đúng cấu trúc tuần tự 3 bước chấm điểm!</strong>';
-            } else {
-              seqStatus.innerHTML = `✅ Đúng rồi! Đã xong Bước ${seqStep}. Chọn tiếp Bước ${seqStep + 1} nhé!`;
-              seqStep++;
-            }
-          } else if (step > seqStep) {
-            seqStatus.innerHTML = `⚠️ Chưa đúng trình tự! Cần thực hiện <strong>Bước ${seqStep}</strong> trước.`;
-          }
-        });
-      });
-
-      seqReset?.addEventListener('click', () => {
-        seqStep = 1;
-        seqBtns.forEach(btn => {
-          btn.disabled = false;
-          btn.classList.remove('btn--primary');
-          btn.classList.add('btn--outline');
-        });
-        seqStatus.innerHTML = 'Hãy chọn Bước 1 đầu tiên theo đúng logic tuần tự nhé!';
-      });
-
-      // 2. TRÒ CHƠI MỚI 2: PHÂN LOẠI RẼ NHÁNH DẠNG THIẾU / DẠNG ĐỦ
-      document.querySelectorAll('.branch-item').forEach(item => {
-        const correct = item.getAttribute('data-answer');
-        const msg = item.querySelector('.branch-msg');
-        item.querySelectorAll('.btn-branch').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const choice = btn.getAttribute('data-choice');
-            if (choice === correct) {
-              msg.innerHTML = correct === 'du'
-                ? '✅ <span style="color:#16a34a;">Chính xác! Có đủ 2 hành động cho cả trường hợp Đúng và Sai nên là dạng đủ.</span>'
-                : '✅ <span style="color:#16a34a;">Chính xác! Chỉ nêu hành động khi điều kiện Đúng (không nêu nếu Sai) nên là dạng thiếu.</span>';
-            } else {
-              msg.innerHTML = '❌ <span style="color:#dc2626;">Chưa chính xác! Hãy xem câu có nêu hành động khi điều kiện Sai hay không nhé.</span>';
-            }
-          });
-        });
-      });
-
-      // 3. TRÒ CHƠI MỚI 3: KIỂM TRA SƠ ĐỒ KHỐI HÌNH 6.10 & MÔ PHỎNG CÁ SCRATCH
-      document.getElementById('fish-check-btn')?.addEventListener('click', () => {
-        const s1 = document.getElementById('fish-slot-1').value;
-        const s2 = document.getElementById('fish-slot-2').value;
-        const s3 = document.getElementById('fish-slot-3').value;
-        const s4 = document.getElementById('fish-slot-4').value;
-        const s5 = document.getElementById('fish-slot-5').value;
-        const msg = document.getElementById('fish-check-msg');
-
-        if (s1 === 'cham-bien' && s2 === 'sai' && s3 === 'di-chuyen' && s4 === 'dung' && s5 === 'dung-lai') {
-          msg.innerHTML = '<span style="color:#16a34a;">🎉 Hoàn hảo! Sơ đồ khối Hình 6.10 đã chính xác 100%!</span>';
-        } else {
-          msg.innerHTML = '<span style="color:#dc2626;">⚠️ Chưa khớp hoàn toàn! Gợi ý: Hỏi "Chạm biên?" &rarr; Sai thì "Di chuyển 10 bước", Đúng thì "Dừng lại".</span>';
-        }
-      });
-
-      let fishTimer = null;
-      let fishPos = 10;
-      const fishEl = document.getElementById('scratch-fish');
-      const stageEl = document.getElementById('scratch-stage');
-      const scratchLog = document.getElementById('scratch-log');
-
-      document.getElementById('scratch-run-btn')?.addEventListener('click', () => {
-        clearInterval(fishTimer);
-        fishTimer = setInterval(() => {
-          const maxLeft = stageEl.clientWidth - 62;
-          if (fishPos >= maxLeft) {
-            clearInterval(fishTimer);
-            scratchLog.innerHTML = '🛑 <strong>Chạm biên? = ĐÚNG</strong> &rarr; Thực hiện lệnh <strong>Dừng lại</strong> (Thoát vòng lặp)!';
-          } else {
-            fishPos = Math.min(fishPos + 28, maxLeft);
-            fishEl.style.left = fishPos + 'px';
-            scratchLog.innerHTML = '🔄 <strong>Chạm biên? = SAI</strong> &rarr; Chú cá <strong>Di chuyển 10 bước</strong> và lặp lại!';
-          }
-        }, 350);
-      });
-
-      document.getElementById('scratch-reset-btn')?.addEventListener('click', () => {
-        clearInterval(fishTimer);
-        fishPos = 10;
-        fishEl.style.left = '10px';
-        scratchLog.innerHTML = 'Trạng thái: Chờ bấm nút chạy mô phỏng';
-      });
-
-      // 4. BẬT/TẮT HƯỚNG DẪN ĐÁP ÁN
-      document.querySelectorAll('.toggle-ans-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const target = document.getElementById(btn.getAttribute('data-target'));
-          if (!target) return;
-          const isHidden = target.style.display === 'none';
-          target.style.display = isHidden ? 'block' : 'none';
-        });
-      });
-    });
-  </script>
-
-  <footer class="site-footer">
+  <footer class="site-footer">    
     <div class="footer-inner">
       <div>
         <strong>Sản phẩm Nghiên cứu - Nhóm Tứ Tin - Lớp K49.SPTIN.B</strong><br>

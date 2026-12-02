@@ -3,90 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bài 2: Xử lí thông tin | Học liệu số Tin học 6 - HCMUE</title>
+  <title>Bài 2. Xử lí thông tin</title>
   <link rel="stylesheet" href="assets/css/style.css?v=20261105b" />
+  <link rel="icon" type="image/png" href="assets/images/Logo Tu Tin.png" />
 </head>
 <body>
-  <div class="academic-Ribbon">
-    <div class="academic-Ribbon__inner">
-      <span>Chủ đề 1 (Chủ đề A): Máy tính và cộng đồng · Mạch Khoa học máy tính (CS)</span>
-      <span>Sách giáo khoa Tin học 6 – Kết nối tri thức với cuộc sống (Trang 9 – 12)</span>
-    </div>
-  </div>
-
-  <header class="site-header">
-    <div class="site-header__inner">
-      <a href="index.html" class="brand">
-        <img src="assets/images/Logo HCMUE.svg" alt="Logo HCMUE" class="brand__logo" />
-        <div class="brand__text">
-          <span class="brand__title">Học Liệu Số Tin Học 6</span>
-          <span class="brand__subtitle">Chủ đề 1 · Bài 2: Xử lí thông tin</span>
-        </div>
-      </a>
-
-      <nav class="main-nav" aria-label="Điều hướng chính">
-        <a href="index.html" class="main-nav__link">Mục lục bài học</a>
-        <a href="dictionary.html" class="main-nav__link">Từ điển thuật ngữ</a>
-        <a href="crossword.html" class="main-nav__link">Ô chữ ôn tập</a>
-        <a href="algorithm.html" class="main-nav__link">Mô phỏng thuật toán</a>
-      </nav>
-    </div>
+  <header class="site-header">    
   </header>
 
   <div class="container lesson-layout">
-    <aside class="lesson-sidebar" aria-label="Tiến trình bài học">
-      <div class="lesson-sidebar__title">Tiến trình bài học</div>
-      <ul class="pedagogical-steps">
-        <li>
-          <a href="#yeu-cau-can-dat" class="pedagogical-steps__link is-active">
-            <span class="step-index">0</span> Yêu cầu cần đạt
-          </a>
-        </li>
-        <li>
-          <a href="#khoi-dong" class="pedagogical-steps__link">
-            <span class="step-index">1</span> Hoạt động Khởi động
-          </a>
-        </li>
-        <li>
-          <a href="#kham-pha-1" class="pedagogical-steps__link">
-            <span class="step-index">2</span> 1. Xử lí thông tin ở con người
-          </a>
-        </li>
-        <li>
-          <a href="#kham-pha-2" class="pedagogical-steps__link">
-            <span class="step-index">3</span> 2. Xử lí thông tin trong máy tính
-          </a>
-        </li>
-        <li>
-          <a href="#luyen-tap" class="pedagogical-steps__link">
-            <span class="step-index">4</span> Hoạt động Luyện tập
-          </a>
-        </li>
-        <li>
-          <a href="#van-dung" class="pedagogical-steps__link">
-            <span class="step-index">5</span> Hoạt động Vận dụng
-          </a>
-        </li>
-      </ul>
-
-      <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-light);">
-        <button
-          type="button"
-          id="mark-lesson-complete"
-          data-lesson-id="2"
-          class="btn btn--primary"
-          style="width: 100%;"
-        >
-          Đánh dấu đã hoàn thành bài học
-        </button>
-      </div>
-    </aside>
-
+    <!-- Nội dung bài học chính -->
     <main class="lesson-main">
       <header id="yeu-cau-can-dat" class="lesson-header">
         <div style="display: flex; gap: 0.5rem; align-items: center;">
           <span class="topic-code">Bài 02</span>
-          <span class="strand-badge strand-badge--cs">Mạch CS · Khoa học máy tính</span>
+          <!-- <span class="strand-badge strand-badge--cs">Mạch CS · Khoa học máy tính</span> -->
         </div>
         <h1 class="lesson-header__title">Xử lí thông tin</h1>
 
@@ -117,7 +48,7 @@
             <span>Phiếu tương tác 2.1 · Mô phỏng 4 bước xử lí thông tin trong tình huống sút phạt 11m</span>
             <a href="assets/games/bai-2-khoi-dong.html" target="_blank">Mở toàn màn hình ↗</a>
           </div>
-          <iframe src="assets/games/bai-2-khoi-dong.html" title="Trò chơi khởi động Bài 2"></iframe>
+          <iframe src="assets/games/bai-2-khoi-dong.html" data-max-height="2400" title="Trò chơi khởi động Bài 2"></iframe>
         </div>
       </section>
 
@@ -190,10 +121,10 @@
           <hr style="border: none; border-top: 1px dashed #bfdbfe; margin: 0.85rem 0;" />
           <p><strong>Câu 2:</strong> Hãy phân loại các công việc sau đây theo bốn hoạt động xử lí thông tin:</p>
           <ul style="padding-left: 1.25rem; margin-top: 0.4rem; color: var(--text-primary);">
-            <li>a) Quan sát đường đi của một chiếc tàu biển $\rightarrow$ <strong>Thu nhận thông tin</strong>.</li>
-            <li>b) Ghi chép các sự kiện của một chuyến tham quan vào sổ tay $\rightarrow$ <strong>Lưu trữ thông tin</strong>.</li>
-            <li>c) Chuyển thể một bài văn xuôi thành văn vần $\rightarrow$ <strong>Xử lí (biến đổi) thông tin</strong>.</li>
-            <li>d) Thuyết trình chủ đề tình bạn trước tập thể lớp $\rightarrow$ <strong>Truyền thông tin</strong>.</li>
+            <li>a) Quan sát đường đi của một chiếc tàu biển &rarr; <strong>Thu nhận thông tin</strong>.</li>
+            <li>b) Ghi chép các sự kiện của một chuyến tham quan vào sổ tay &rarr; <strong>Lưu trữ thông tin</strong>.</li>
+            <li>c) Chuyển thể một bài văn xuôi thành văn vần &rarr; <strong>Xử lí (biến đổi) thông tin</strong>.</li>
+            <li>d) Thuyết trình chủ đề tình bạn trước tập thể lớp &rarr; <strong>Truyền thông tin</strong>.</li>
           </ul>
         </div>
       </section>
@@ -219,8 +150,8 @@
       </section>
 
       <nav class="lesson-pagination" aria-label="Chuyển bài học">
-        <a href="bai-1-thong-tin-va-du-lieu.html" class="btn">← Bài 1: Thông tin và dữ liệu</a>
-        <a href="bai-3-thong-tin-trong-may-tinh.html" class="btn btn--primary">Bài 3: Thông tin trong máy tính →</a>
+        <a href="bai-1-thong-tin-va-du-lieu.html" class="btn">← Bài 1. Thông tin và dữ liệu</a>
+        <a href="bai-3-thong-tin-trong-may-tinh.html" class="btn btn--primary">Bài 3. Thông tin trong máy tính →</a>
       </nav>
     </main>
   </div>

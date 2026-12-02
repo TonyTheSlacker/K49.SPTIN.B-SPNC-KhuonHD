@@ -3,229 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Bài 14 Tin học lớp 6: Thực hành tổng hợp: Hoàn thiện sổ lưu niệm - Học liệu số HCMUE." />
-  <title>Bài 14: Thực hành tổng hợp: Hoàn thiện sổ lưu niệm | Học liệu số Tin học 6 - HCMUE</title>
+  <title>Bài 14. Thực hành tổng hợp: Hoàn thiện sổ lưu niệm</title>
   <link rel="stylesheet" href="assets/css/style.css?v=20261105b" />
-  <style>
-    /* Bổ sung giao diện tươi mới cho các khu vực thực hành tương tác Bài 14 */
-    .b14-ribbon-tabs {
-      display: flex;
-      gap: 6px;
-      background: #e2e8f0;
-      padding: 6px 8px 0;
-      border-radius: 10px 10px 0 0;
-      flex-wrap: wrap;
-    }
-    .b14-r-tab {
-      background: transparent;
-      border: none;
-      padding: 7px 14px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      color: #475569;
-      border-radius: 8px 8px 0 0;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .b14-r-tab.active {
-      background: #ffffff;
-      color: #0284c7;
-      box-shadow: 0 -2px 6px rgba(15, 23, 42, 0.06);
-    }
-    .b14-ribbon-body {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-top: none;
-      border-radius: 0 0 10px 10px;
-      padding: 12px;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .b14-tool-btn {
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: #1e293b;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: 0.2s;
-    }
-    .b14-tool-btn:hover {
-      border-color: #38bdf8;
-      background: #f0f9ff;
-      color: #0284c7;
-    }
-    .b14-tool-btn.is-selected {
-      background: #0284c7;
-      border-color: #0284c7;
-      color: #ffffff;
-    }
-    .b14-file-card {
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-left: 5px solid #0284c7;
-      border-radius: 9px;
-      padding: 9px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      cursor: grab;
-      transition: 0.15s;
-      user-select: none;
-    }
-    .b14-file-card:hover {
-      background: #f0f9ff;
-      border-color: #38bdf8;
-    }
-    .b14-file-card.dragging {
-      opacity: 0.5;
-    }
-    .b14-step-arrows {
-      display: flex;
-      gap: 4px;
-    }
-    .b14-arrow-btn {
-      background: #e2e8f0;
-      border: none;
-      border-radius: 5px;
-      width: 26px;
-      height: 26px;
-      font-weight: 800;
-      font-size: 0.78rem;
-      color: #334155;
-      cursor: pointer;
-    }
-    .b14-arrow-btn:hover:not(:disabled) {
-      background: #0284c7;
-      color: #ffffff;
-    }
-    .b14-arrow-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
-
-    /* Khung xem trước Trang bìa Sổ lưu niệm */
-    .cover-preview-sheet {
-      width: 100%;
-      max-width: 310px;
-      min-height: 390px;
-      margin: 0 auto;
-      border-radius: 10px;
-      padding: 20px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.14);
-      border: 6px solid #1e3a8a;
-      background: linear-gradient(160deg, #eff6ff 0%, #ffffff 55%, #dbeafe 100%);
-      transition: all 0.3s ease;
-      position: relative;
-    }
-    .cover-preview-sheet.theme-sunset {
-      border-color: #be185d;
-      background: linear-gradient(160deg, #fdf2f8 0%, #ffffff 55%, #fce7f3 100%);
-    }
-    .cover-preview-sheet.theme-mint {
-      border-color: #047857;
-      background: linear-gradient(160deg, #ecfdf5 0%, #ffffff 55%, #d1fae5 100%);
-    }
-    .cover-preview-sheet.is-landscape {
-      max-width: 410px;
-      min-height: 280px;
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/images/Logo Tu Tin.png" />
 </head>
 <body>
-  <div class="academic-Ribbon">
-    <div class="academic-Ribbon__inner">
-      <span>Chủ đề 5 (Chủ đề E): Ứng dụng tin học · Mạch Công nghệ thông tin và truyền thông (ICT)</span>
-      <span>Sách giáo khoa Tin học 6 – Kết nối tri thức với cuộc sống (Trang 64 – 67)</span>
-    </div>
-  </div>
-
   <header class="site-header">
-    <div class="site-header__inner">
-      <a href="index.html" class="brand">
-        <img src="assets/images/Logo HCMUE.svg" alt="Logo HCMUE" class="brand__logo" />
-        <div class="brand__text">
-          <span class="brand__title">Học Liệu Số Tin Học 6</span>
-          <span class="brand__subtitle">Chủ đề 5 · Bài 14: Thực hành tổng hợp: Hoàn thiện sổ lưu niệm</span>
-        </div>
-      </a>
-
-      <nav class="main-nav" aria-label="Điều hướng chính">
-        <a href="index.html" class="main-nav__link">Mục lục bài học</a>
-        <a href="dictionary.html" class="main-nav__link">Từ điển thuật ngữ</a>
-        <a href="crossword.html" class="main-nav__link">Ô chữ ôn tập</a>
-        <a href="algorithm.html" class="main-nav__link">Mô phỏng thuật toán</a>
-      </nav>
-    </div>
   </header>
 
-  <div class="container lesson-layout">
-    <!-- Cột mục lục tiến trình sư phạm bên trái -->
-    <aside class="lesson-sidebar" aria-label="Tiến trình bài học">
-      <div class="lesson-sidebar__title">Tiến trình bài học</div>
-      <ul class="pedagogical-steps">
-        <li>
-          <a href="#yeu-cau-can-dat" class="pedagogical-steps__link is-active">
-            <span class="step-index">0</span> Yêu cầu cần đạt
-          </a>
-        </li>
-        <li>
-          <a href="#khoi-dong" class="pedagogical-steps__link">
-            <span class="step-index">1</span> Hoạt động Khởi động
-          </a>
-        </li>
-        <li>
-          <a href="#kham-pha-1" class="pedagogical-steps__link">
-            <span class="step-index">2</span> 1. Tập hợp nội dung đã có
-          </a>
-        </li>
-        <li>
-          <a href="#kham-pha-2" class="pedagogical-steps__link">
-            <span class="step-index">3</span> 2. Định dạng &amp; Tạo trang bìa
-          </a>
-        </li>
-        <li>
-          <a href="#luyen-tap" class="pedagogical-steps__link">
-            <span class="step-index">4</span> Hoạt động Luyện tập
-          </a>
-        </li>
-        <li>
-          <a href="#van-dung" class="pedagogical-steps__link">
-            <span class="step-index">5</span> Hoạt động Vận dụng
-          </a>
-        </li>
-      </ul>
-
-      <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-light);">
-        <button
-          type="button"
-          id="mark-lesson-complete"
-          data-lesson-id="14"
-          class="btn btn--primary"
-          style="width: 100%; justify-content: center;"
-        >
-          Đánh dấu đã hoàn thành bài học
-        </button>
-      </div>
-    </aside>
-
+  <div class="container lesson-layout">    
     <!-- Nội dung bài học chính -->
     <main class="lesson-main">
       <header id="yeu-cau-can-dat" class="lesson-header">
         <div style="display: flex; gap: 0.5rem; align-items: center;">
           <span class="topic-code">Bài 14</span>
-          <span class="strand-badge strand-badge--ict">Mạch ICT · Công nghệ thông tin</span>
+          <!-- <span class="strand-badge strand-badge--ict">Mạch ICT · Công nghệ thông tin</span> -->
         </div>
         <h1 class="lesson-header__title">Thực hành tổng hợp: Hoàn thiện sổ lưu niệm</h1>
 
@@ -574,8 +367,8 @@
 
       <!-- Điều hướng chuyển bài -->
       <nav class="lesson-pagination" aria-label="Chuyển bài học">
-        <a href="bai-13-tim-kiem-va-thay-the.html" class="btn">← Bài 13: Tìm kiếm và thay thế</a>
-        <a href="bai-15-thuat-toan.html" class="btn btn--primary">Bài 15: Thuật toán →</a>
+        <a href="bai-13-tim-kiem-va-thay-the.html" class="btn">← Bài 13. Tìm kiếm và thay thế</a>
+        <a href="bai-15-thuat-toan.html" class="btn btn--primary">Bài 15. Thuật toán →</a>
       </nav>
     </main>
   </div>

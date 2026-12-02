@@ -3,291 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Bài 15 Tin học lớp 6: Thuật toán - Học liệu số HCMUE." />
-  <title>Bài 15: Thuật toán | Học liệu số Tin học 6 - HCMUE</title>
+  <title>Bài 15. Thuật toán</title>  
   <link rel="stylesheet" href="assets/css/style.css?v=20261105b" />
-  <style>
-    /* Giao diện bổ sung tươi mới cho các hoạt động tương tác Bài 15 */
-    .b15-tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 1rem;
-      flex-wrap: wrap;
-    }
-    .b15-tab-btn {
-      background: #f1f5f9;
-      color: #475569;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 999px;
-      padding: 7px 16px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .b15-tab-btn:hover {
-      border-color: #38bdf8;
-      color: #0284c7;
-    }
-    .b15-tab-btn.active {
-      background: #0284c7;
-      border-color: #0284c7;
-      color: #ffffff;
-      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
-    }
-    .b15-hidden {
-      display: none !important;
-    }
-
-    /* Sân khấu gấp giấy Đông - Tây - Nam - Bắc */
-    .origami-stage {
-      display: grid;
-      grid-template-columns: 210px 1fr;
-      gap: 1rem;
-      align-items: center;
-      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-      border: 2px solid #7dd3fc;
-      border-radius: 12px;
-      padding: 1rem;
-      margin-bottom: 0.85rem;
-    }
-    @media (max-width: 640px) {
-      .origami-stage {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-    }
-    .origami-canvas {
-      width: 170px;
-      height: 170px;
-      margin: 0 auto;
-      background: #ffffff;
-      border-radius: 14px;
-      border: 2px dashed #38bdf8;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.1);
-    }
-
-    /* Thẻ ghép đôi hình khối (Khám phá 2) */
-    .shape-match-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.25fr;
-      gap: 1rem;
-      margin-top: 0.75rem;
-    }
-    @media (max-width: 680px) {
-      .shape-match-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-    .shape-card, .meaning-card {
-      background: #f8fafc;
-      border: 2px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 0.65rem 0.85rem;
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: #1e293b;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      transition: all 0.18s ease;
-      text-align: left;
-    }
-    .shape-card:hover:not(:disabled), .meaning-card:hover:not(:disabled) {
-      border-color: #38bdf8;
-      background: #f0f9ff;
-      transform: translateY(-1px);
-    }
-    .shape-card.selected, .meaning-card.selected {
-      border-color: #0284c7;
-      background: #e0f2fe;
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18);
-    }
-    .shape-card.matched, .meaning-card.matched {
-      border-color: #16a34a;
-      background: #dcfce7;
-      color: #166534;
-      cursor: default;
-    }
-
-    /* Sơ đồ khối kéo thả & chạy thử (Luyện tập) */
-    .fc-builder-list {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0;
-    }
-    .fc-node-wrap {
-      width: 100%;
-      max-width: 480px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .fc-node {
-      width: 100%;
-      padding: 9px 14px;
-      font-weight: 800;
-      font-size: 0.9rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      cursor: grab;
-      user-select: none;
-      transition: transform 0.15s, box-shadow 0.2s;
-      border: 2px solid transparent;
-    }
-    .fc-node:active {
-      cursor: grabbing;
-    }
-    .fc-node.is-running {
-      box-shadow: 0 0 0 4px #f59e0b;
-      transform: scale(1.02);
-    }
-    .fc-oval {
-      background: #fce7f3;
-      border-color: #db2777;
-      color: #831843;
-      border-radius: 999px;
-    }
-    .fc-para {
-      background: #dcfce7;
-      border-color: #16a34a;
-      color: #14532d;
-      border-radius: 8px;
-      transform: skewX(-10deg);
-    }
-    .fc-para > * {
-      transform: skewX(10deg);
-    }
-    .fc-rect {
-      background: #fef3c7;
-      border-color: #d97706;
-      color: #78350f;
-      border-radius: 6px;
-    }
-    .fc-arrow {
-      font-size: 1.1rem;
-      font-weight: 900;
-      color: #0284c7;
-      line-height: 1.2;
-      margin: 2px 0;
-    }
-    .fc-ctrl-btns {
-      display: flex;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-    .fc-mini-btn {
-      background: rgba(15, 23, 42, 0.12);
-      border: none;
-      border-radius: 5px;
-      width: 25px;
-      height: 25px;
-      font-weight: 900;
-      font-size: 0.75rem;
-      cursor: pointer;
-      color: inherit;
-    }
-    .fc-mini-btn:hover:not(:disabled) {
-      background: rgba(15, 23, 42, 0.25);
-    }
-    .fc-mini-btn:disabled {
-      opacity: 0.3;
-      cursor: not-allowed;
-    }
-  </style>
+  <link rel="icon" type="image/png" href="assets/images/Logo Tu Tin.png" />
 </head>
-<body>
-  <div class="academic-Ribbon">
-    <div class="academic-Ribbon__inner">
-      <span>Chủ đề 6 (Chủ đề F): Giải quyết vấn đề với sự trợ giúp của máy tính · Mạch Khoa học máy tính (CS)</span>
-      <span>Sách giáo khoa Tin học 6 – Kết nối tri thức với cuộc sống (Trang 68 – 73)</span>
-    </div>
-  </div>
-
+<body> 
   <header class="site-header">
-    <div class="site-header__inner">
-      <a href="index.html" class="brand">
-        <img src="assets/images/Logo HCMUE.svg" alt="Logo HCMUE" class="brand__logo" />
-        <div class="brand__text">
-          <span class="brand__title">Học Liệu Số Tin Học 6</span>
-          <span class="brand__subtitle">Chủ đề 6 · Bài 15: Thuật toán</span>
-        </div>
-      </a>
-
-      <nav class="main-nav" aria-label="Điều hướng chính">
-        <a href="index.html" class="main-nav__link">Mục lục bài học</a>
-        <a href="dictionary.html" class="main-nav__link">Từ điển thuật ngữ</a>
-        <a href="crossword.html" class="main-nav__link">Ô chữ ôn tập</a>
-        <a href="algorithm.html" class="main-nav__link">Mô phỏng thuật toán</a>
-      </nav>
-    </div>
   </header>
 
-  <div class="container lesson-layout">
-    <!-- Cột mục lục tiến trình sư phạm bên trái -->
-    <aside class="lesson-sidebar" aria-label="Tiến trình bài học">
-      <div class="lesson-sidebar__title">Tiến trình bài học</div>
-      <ul class="pedagogical-steps">
-        <li>
-          <a href="#yeu-cau-can-dat" class="pedagogical-steps__link is-active">
-            <span class="step-index">0</span> Yêu cầu cần đạt
-          </a>
-        </li>
-        <li>
-          <a href="#khoi-dong" class="pedagogical-steps__link">
-            <span class="step-index">1</span> Hoạt động Khởi động
-          </a>
-        </li>
-        <li>
-          <a href="#kham-pha-1" class="pedagogical-steps__link">
-            <span class="step-index">2</span> 1. Thuật toán, Đầu vào &amp; Đầu ra
-          </a>
-        </li>
-        <li>
-          <a href="#kham-pha-2" class="pedagogical-steps__link">
-            <span class="step-index">3</span> 2. Hai cách mô tả thuật toán
-          </a>
-        </li>
-        <li>
-          <a href="#luyen-tap" class="pedagogical-steps__link">
-            <span class="step-index">4</span> Hoạt động Luyện tập
-          </a>
-        </li>
-        <li>
-          <a href="#van-dung" class="pedagogical-steps__link">
-            <span class="step-index">5</span> Hoạt động Vận dụng
-          </a>
-        </li>
-      </ul>
-
-      <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-light);">
-        <button
-          type="button"
-          id="mark-lesson-complete"
-          data-lesson-id="15"
-          class="btn btn--primary"
-          style="width: 100%; justify-content: center;"
-        >
-          Đánh dấu đã hoàn thành bài học
-        </button>
-      </div>
-    </aside>
-
+  <div class="container lesson-layout"> 
     <!-- Nội dung bài học chính -->
     <main class="lesson-main">
       <header id="yeu-cau-can-dat" class="lesson-header">
         <div style="display: flex; gap: 0.5rem; align-items: center;">
           <span class="topic-code">Bài 15</span>
-          <span class="strand-badge strand-badge--cs">Mạch CS · Khoa học máy tính</span>
+          <!-- <span class="strand-badge strand-badge--cs">Mạch CS · Khoa học máy tính</span> -->
         </div>
         <h1 class="lesson-header__title">Thuật toán</h1>
 
@@ -319,61 +49,20 @@
             <button type="button" class="b15-tab-btn active" data-kdtab="origami">🪁 Trò chơi 1: Gấp giấy Đông – Tây – Nam – Bắc (KHBD)</button>
             <button type="button" class="b15-tab-btn" data-kdtab="lemon">🍋 Trò chơi 2: Pha nước chanh đường (Ôn luyện)</button>
           </div>
-
-          <!-- TAB 1: GẤP GIẤY ĐÔNG - TÂY - NAM - BẮC (THEO KHBD BÀI 15) -->
-          <div id="kd-panel-origami">
-            <p style="font-size: 0.92rem; color: #475569; margin-bottom: 0.75rem;">
-              Em hãy bấm lần lượt từ <strong>Bước 1</strong> đến <strong>Bước 6</strong> theo đúng hướng dẫn trong SGK trang 70 để hoàn thành trò chơi gấp giấy:
-            </p>
-
-            <div class="origami-stage">
-              <div class="origami-canvas" id="origami-visual">
-                <div style="font-size: 3.1rem; line-height: 1;">🟨</div>
-                <div style="font-size: 0.82rem; font-weight: 800; color: #0284c7; margin-top: 6px;">Tờ giấy hình vuông</div>
-              </div>
-              <div>
-                <div id="origami-step-badge" style="display: inline-block; background: #0284c7; color: #fff; font-size: 0.78rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;">
-                  Sẵn sàng bắt đầu (0/6 bước)
-                </div>
-                <div id="origami-desc" style="font-weight: 700; font-size: 0.95rem; color: #0f172a; line-height: 1.55;">
-                  Hãy bấm nút <strong>Bước 1</strong> bên dưới để tạo hai đường chéo nếp gấp đầu tiên!
-                </div>
-              </div>
-            </div>
-
-            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem;" id="origami-btn-group">
-              <button type="button" class="btn btn--outline btn-origami" data-ostep="1">Bước 1: Gấp 2 đường chéo tạo nếp</button>
-              <button type="button" class="btn btn--outline btn-origami" data-ostep="2">Bước 2: Gấp 4 góc vào tâm</button>
-              <button type="button" class="btn btn--outline btn-origami" data-ostep="3">Bước 3: Lật mặt bên kia</button>
-              <button type="button" class="btn btn--outline btn-origami" data-ostep="4">Bước 4: Tiếp tục gấp 4 góc vào tâm</button>
-              <button type="button" class="btn btn--outline btn-origami" data-ostep="5">Bước 5: Luồn ngón cái &amp; trỏ vào 4 góc</button>
-              <button type="button" class="btn btn--outline btn-origami" data-ostep="6">Bước 6: Chỉnh sửa các nếp gấp</button>
-            </div>
-
-            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center;">
-              <button type="button" class="btn btn--outline" id="btn-test-swap" style="border-color: #f59e0b; color: #b45309;">
-                🔀 Thử đảo Bước 3 và Bước 4 xem sao?
-              </button>
-              <button type="button" class="btn btn--outline" id="btn-reset-origami">🔄 Gấp lại từ đầu</button>
-            </div>
-            <div id="origami-swap-msg" style="margin-top: 0.6rem; font-size: 0.91rem; font-weight: 700; color: #b45309;"></div>
+          <p style="font-size: 0.92rem; color: #64748b; margin-bottom: 0.75rem;">
+            Em hãy bấm các nút bên dưới theo đúng thứ tự từ Bước 1 đến Bước 4 để giúp chú Robot hoàn thành ly nước chanh ngon lành nhé:
+          </p>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.85rem;" id="lemon-btn-group">
+            <button type="button" class="btn btn-outline btn-lemon" data-step="3">Vắt nửa quả chanh bỏ hạt</button>
+            <button type="button" class="btn btn-outline btn-lemon" data-step="1">Rót nước lọc vào cốc</button>
+            <button type="button" class="btn btn-outline btn-lemon" data-step="4">Thêm vài viên đá và thưởng thức</button>
+            <button type="button" class="btn btn-outline btn-lemon" data-step="2">Cho 2 thìa đường vào khuấy tan</button>
           </div>
-
-          <!-- TAB 2: TÁI CHẾ TRÒ CHƠI CŨ PHA NƯỚC CHANH -->
-          <div id="kd-panel-lemon" class="b15-hidden">
-            <p style="font-size: 0.92rem; color: #475569; margin-bottom: 0.75rem;">
-              Bấm các nút bên dưới theo đúng thứ tự logic từ <strong>Bước 1</strong> đến <strong>Bước 4</strong> để hoàn thành thuật toán pha một ly nước chanh đường:
-            </p>
-            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.85rem;" id="lemon-btn-group">
-              <button type="button" class="btn btn--outline btn-lemon" data-step="3">Vắt nửa quả chanh bỏ hạt</button>
-              <button type="button" class="btn btn--outline btn-lemon" data-step="1">Rót nước lọc vào cốc</button>
-              <button type="button" class="btn btn--outline btn-lemon" data-step="4">Thêm vài viên đá và thưởng thức</button>
-              <button type="button" class="btn btn--outline btn-lemon" data-step="2">Cho 2 thìa đường vào khuấy tan</button>
-            </div>
-            <div id="lemon-status" style="background: #f8fafc; border: 2px dashed #38bdf8; border-radius: 8px; padding: 0.85rem; font-weight: 700; color: #0284c7; text-align: center; min-height: 48px;">
-              Bấm nút theo đúng thứ tự logic để tạo thuật toán nhé!
-            </div>
-            <button type="button" class="btn btn--outline" id="btn-reset-lemon" style="margin-top: 0.65rem;">🔄 Làm lại ly mới</button>
+          <div id="lemon-status" style="background: #f8fafc; border: 2px dashed #38bdf8; border-radius: 8px; padding: 0.85rem; font-weight: 700; color: #0284c7; text-align: center; min-height: 48px; display: flex; align-items: center; justify-content: center;">
+            <span>Bấm nút theo đúng thứ tự logic để tạo thuật toán nhé!</span>
+          </div>
+          <div style="text-align: center; margin-top: 0.75rem;">
+            <button type="button" class="btn btn-outline" id="btn-lemon-reset" style="display: none;">🔄 Làm lại</button>
           </div>
         </div>
       </section>
@@ -564,52 +253,23 @@
           <h2 class="lesson-section__title">Luyện tập củng cố (SGK trang 72 – Bài 1, 2, 3)</h2>
         </div>
 
-        <!-- TRÒ CHƠI MỚI 3 (LUYỆN TẬP 3 SGK - HÌNH 6.4): LẮP RÁP & CHẠY THỬ SƠ ĐỒ KHỐI TÍNH TBC -->
-        <div class="interactive-embed" style="background: #ffffff; border: 2px solid #e2e8f0; border-radius: var(--radius-md); padding: 1.25rem; box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05);">
-          <div style="font-weight: 800; color: #0284c7; font-size: 1.06rem; margin-bottom: 0.35rem;">
-            📊 Trò chơi thực hành 3 (Luyện tập 3 SGK - Hình 6.4): Lắp ráp &amp; Chạy thử Sơ đồ khối tính trung bình cộng của <em>a</em> và <em>b</em>
-          </div>
-          <p style="font-size: 0.91rem; color: #475569; margin-bottom: 0.85rem;">
-            Em hãy kéo thả hoặc bấm nút <code>▲</code> <code>▼</code> để sắp xếp 6 khối lệnh bên dưới theo đúng thứ tự từ <strong>Bắt đầu</strong> đến <strong>Kết thúc</strong>:
+        <div class="sgk-activity-box">
+          <span class="sgk-activity-box__label">Câu 1 (SGK trang 72): Xác định Input và Output</span>
+          <p>
+            Cho bài toán: <em>"Tính diện tích của một hình tam giác khi biết độ dài đáy a và chiều cao tương ứng h."</em>
           </p>
-
-          <div class="fc-builder-list" id="fc-tbc-list"></div>
-
-          <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin-top: 0.95rem;">
-            <button type="button" class="btn btn--primary" id="btn-verify-fc">✔️ Kiểm tra Sơ đồ khối</button>
-            <span id="fc-verify-msg" style="font-weight: 700; font-size: 0.92rem;"></span>
-          </div>
-
-          <!-- Khu vực chạy thử mô phỏng luồng dữ liệu qua sơ đồ khối -->
-          <div style="background: #f8fafc; border: 1.5px dashed #38bdf8; border-radius: 10px; padding: 0.95rem; margin-top: 1rem;">
-            <div style="font-weight: 800; color: #0f172a; font-size: 0.93rem; margin-bottom: 0.5rem;">
-              ⚡ Chạy mô phỏng kiểm tra thuật toán với số cụ thể:
-            </div>
-            <div style="display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center;">
-              <label style="font-size: 0.9rem; font-weight: 700;">
-                Số <em>a</em>: <input type="number" id="tbc-a" value="8" style="width: 76px; padding: 0.35rem 0.5rem; border-radius: 6px; border: 1px solid #94a3b8;" />
-              </label>
-              <label style="font-size: 0.9rem; font-weight: 700;">
-                Số <em>b</em>: <input type="number" id="tbc-b" value="10" style="width: 76px; padding: 0.35rem 0.5rem; border-radius: 6px; border: 1px solid #94a3b8;" />
-              </label>
-              <button type="button" class="btn btn--outline" id="btn-run-tbc-sim">▶ Chạy từng bước sơ đồ</button>
-            </div>
-            <div id="tbc-sim-log" style="margin-top: 0.55rem; font-size: 0.9rem; font-weight: 700; color: #0284c7;">
-              Nhập hai số a, b rồi bấm "Chạy từng bước sơ đồ" để xem máy tính xử lý!
-            </div>
+          <div style="background: #f0fdf4; border-left: 3px solid #16a34a; padding: 0.65rem 0.9rem; margin-top: 0.5rem; border-radius: 4px;">
+            <strong>Trả lời:</strong><br>
+            &bull; <strong>Đầu vào (Input):</strong> Độ dài đáy <em>a</em> và chiều cao <em>h</em> của tam giác.<br>
+            &bull; <strong>Đầu ra (Output):</strong> Diện tích <em>S</em> của tam giác (<em>S</em> = (<em>a</em> &times; <em>h</em>) / 2).
           </div>
         </div>
 
-        <!-- Câu 2 SGK trang 72 (Định dạng sạch không lỗi font) -->
-        <div class="sgk-activity-box" style="margin-top: 1.1rem;">
-          <span class="sgk-activity-box__label">Câu 2 (SGK trang 72): Nhận diện hình khối kiểm tra điều kiện</span>
-          <p style="margin-bottom: 0.5rem;">
-            Hình khối nào trong sơ đồ khối được dùng để kiểm tra điều kiện (ví dụ: <strong>ĐTB &ge; 8.0</strong>)?
-          </p>
-          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-            <button type="button" class="btn btn--outline lt15-q2-btn" data-ok="0">Hình Oval (Bầu dục)</button>
-            <button type="button" class="btn btn--outline lt15-q2-btn" data-ok="1">Hình Thoi (có 2 nhánh Đúng / Sai)</button>
-            <button type="button" class="btn btn--outline lt15-q2-btn" data-ok="0">Hình Bình hành</button>
+        <div class="sgk-activity-box" style="margin-top: 1rem;">
+          <span class="sgk-activity-box__label">Câu 2 (SGK trang 72): Nhận diện hình khối</span>
+          <p>Hình khối nào trong sơ đồ khối được dùng để kiểm tra điều kiện (ví dụ: điểm <em>TB</em> &ge; 8.0)?</p>
+          <div style="background: #f8fafc; border-left: 3px solid #0284c7; padding: 0.65rem 0.9rem; margin-top: 0.5rem; border-radius: 4px;">
+            <strong>Đáp án:</strong> <strong>Hình thoi</strong> được sử dụng để kiểm tra điều kiện. Từ hình thoi sẽ có hai nhánh rẽ: nhánh <em>Đúng (Yes)</em> và nhánh <em>Sai (No)</em>.
           </div>
           <div id="lt15-q2-msg" style="margin-top: 0.5rem; font-size: 0.92rem; font-weight: 700;"></div>
         </div>
@@ -658,8 +318,8 @@
 
       <!-- Điều hướng chuyển bài -->
       <nav class="lesson-pagination" aria-label="Chuyển bài học">
-        <a href="bai-14-thuc-hanh-tong-hop-hoan-thien-so-luu-niem.html" class="btn">← Bài 14: Thực hành tổng hợp</a>
-        <a href="bai-16-cac-cau-truc-dieu-khien.html" class="btn btn--primary">Bài 16: Các cấu trúc điều khiển →</a>
+        <a href="bai-14-thuc-hanh-tong-hop-hoan-thien-so-luu-niem.html" class="btn">← Bài 14. Thực hành tổng hợp</a>
+        <a href="bai-16-cac-cau-truc-dieu-khien.html" class="btn btn--primary">Bài 16. Các cấu trúc điều khiển →</a>
       </nav>
     </main>
   </div>
@@ -667,134 +327,41 @@
   <script src="assets/js/main.js?v=20261105b"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // 0. CHUYỂN TAB HOẠT ĐỘNG KHỞI ĐỘNG
-      document.querySelectorAll('.b15-tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.b15-tab-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          const tab = btn.getAttribute('data-kdtab');
-          document.getElementById('kd-panel-origami').classList.toggle('b15-hidden', tab !== 'origami');
-          document.getElementById('kd-panel-lemon').classList.toggle('b15-hidden', tab !== 'lemon');
-        });
-      });
+      const btns = document.querySelectorAll('.btn-lemon');
+      const status = document.getElementById('lemon-status');
+      const resetBtn = document.getElementById('btn-lemon-reset');
+      if (!btns.length || !status) return;
 
-      // 1A. TRÒ CHƠI KHỞI ĐỘNG MỚI: GẤP GIẤY ĐÔNG - TÂY - NAM - BẮC (THEO KHBD)
-      const origamiSteps = {
-        1: { icon: '❎', label: 'Tờ giấy có 2 nếp gấp chéo hình chữ X', desc: '<strong>Bước 1 hoàn thành!</strong> Đã gấp hai đường chéo của tờ giấy hình vuông để tạo nếp gấp và mở tờ giấy ra.' },
-        2: { icon: '💠', label: 'Hình vuông nhỏ hơn (4 góc gấp vào tâm)', desc: '<strong>Bước 2 hoàn thành!</strong> Bốn góc của tờ giấy đã được gấp gọn gàng vào đúng giao điểm tâm.' },
-        3: { icon: '🔄', label: 'Mặt sau phẳng mịn sẵn sàng gấp tiếp', desc: '<strong>Bước 3 hoàn thành!</strong> Đã lật ngược tờ giấy sang mặt bên kia.' },
-        4: { icon: '🔸', label: '4 góc mặt sau tiếp tục gấp vào tâm', desc: '<strong>Bước 4 hoàn thành!</strong> Đã gấp tiếp bốn góc của mặt sau vào tâm, tạo 4 ô vuông nhỏ.' },
-        5: { icon: '🤌', label: '4 khe hở ở mặt dưới đã mở', desc: '<strong>Bước 5 hoàn thành!</strong> Luồn ngón cái và ngón trỏ của hai tay vào bốn góc ở mặt dưới.' },
-        6: { icon: '🪁', label: 'Hoàn thiện trò chơi Đông – Tây – Nam – Bắc!', desc: '🎉 <strong>Xuất sắc!</strong> Em đã hoàn thành đầy đủ 6 bước thuật toán gấp hình trò chơi Đông – Tây – Nam – Bắc!' }
+      let currentStep = 1;
+      const resetLemon = () => {
+        currentStep = 1;
+        btns.forEach(btn => {
+          btn.disabled = false;
+          btn.classList.remove('btn-primary');
+          btn.classList.add('btn-outline');
+        });
+        status.innerHTML = '<span>Bấm nút theo đúng thứ tự logic để tạo thuật toán nhé!</span>';
+        if (resetBtn) resetBtn.style.display = 'none';
       };
 
-      let oStep = 1;
-      const oVisual = document.getElementById('origami-visual');
-      const oBadge = document.getElementById('origami-step-badge');
-      const oDesc = document.getElementById('origami-desc');
-      const oSwapMsg = document.getElementById('origami-swap-msg');
+      if (resetBtn) resetBtn.onclick = resetLemon;
 
-      document.querySelectorAll('.btn-origami').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const s = Number(btn.getAttribute('data-ostep'));
-          if (s === oStep) {
-            btn.classList.remove('btn--outline');
-            btn.classList.add('btn--primary');
-            btn.disabled = true;
-            const info = origamiSteps[s];
-            oVisual.innerHTML = `<div style="font-size: 3.1rem; line-height: 1;">${info.icon}</div><div style="font-size: 0.8rem; font-weight: 800; color: #0284c7; margin-top: 6px;">${info.label}</div>`;
-            oBadge.textContent = `Tiến độ: ${s}/6 bước`;
-            oDesc.innerHTML = info.desc;
-            oSwapMsg.textContent = '';
-            oStep++;
-          } else if (s > oStep) {
-            oSwapMsg.innerHTML = `⚠️ Sai thứ tự rồi! Em phải làm xong <strong>Bước ${oStep}</strong> trước thì mới gấp tiếp được Bước ${s}!`;
-          }
-        });
-      });
-
-      document.getElementById('btn-test-swap')?.addEventListener('click', () => {
-        oVisual.innerHTML = `<div style="font-size: 3.1rem; line-height: 1;">💥📄</div><div style="font-size: 0.8rem; font-weight: 800; color: #dc2626; margin-top: 6px;">Lỗi nếp gấp bị chồng đè!</div>`;
-        oSwapMsg.innerHTML = '❌ <strong>Kết quả thảo luận KHBD:</strong> Nếu đảo ngược Bước 3 (Lật mặt) và Bước 4 (Gấp 4 góc vào tâm), các nếp gấp sẽ chồng lên cùng một mặt, <strong>không thể tạo ra 4 khe hở</strong> để luồn ngón tay chơi Đông – Tây – Nam – Bắc!';
-      });
-
-      document.getElementById('btn-reset-origami')?.addEventListener('click', () => {
-        oStep = 1;
-        document.querySelectorAll('.btn-origami').forEach(b => {
-          b.disabled = false;
-          b.className = 'btn btn--outline btn-origami';
-        });
-        oVisual.innerHTML = `<div style="font-size: 3.1rem; line-height: 1;">🟨</div><div style="font-size: 0.82rem; font-weight: 800; color: #0284c7; margin-top: 6px;">Tờ giấy hình vuông</div>`;
-        oBadge.textContent = 'Sẵn sàng bắt đầu (0/6 bước)';
-        oDesc.innerHTML = 'Hãy bấm nút <strong>Bước 1</strong> bên dưới để tạo hai đường chéo nếp gấp đầu tiên!';
-        oSwapMsg.textContent = '';
-      });
-
-      // 1B. TÁI CHẾ TRÒ CHƠI CŨ: PHA NƯỚC CHANH ĐƯỜNG
-      let lemonStep = 1;
-      const lemonStatus = document.getElementById('lemon-status');
-      document.querySelectorAll('.btn-lemon').forEach(btn => {
-        btn.addEventListener('click', () => {
+      btns.forEach(btn => {
+        btn.onclick = () => {
           const step = Number(btn.getAttribute('data-step'));
-          if (step === lemonStep) {
-            btn.classList.remove('btn--outline');
-            btn.classList.add('btn--primary');
+          if (step === currentStep) {
+            btn.classList.remove('btn-outline');
+            btn.classList.add('btn-primary');
             btn.disabled = true;
-            if (lemonStep === 4) {
-              lemonStatus.innerHTML = '🎉 <strong style="color: #16a34a;">Xuất sắc! Em đã hoàn thành thuật toán 4 bước để pha một ly nước chanh thơm ngon!</strong>';
+            if (currentStep === 4) {
+              status.innerHTML = '<span>🎉 <strong style="color: #16a34a;">Xuất sắc! Em đã hoàn thành thuật toán 4 bước để pha một ly nước chanh thơm ngon!</strong></span>';
+              if (resetBtn) resetBtn.style.display = 'inline-flex';
             } else {
-              lemonStatus.innerHTML = `✅ Đúng rồi! Đã xong Bước ${lemonStep}. Hãy bấm bước tiếp theo!`;
-              lemonStep++;
+              status.innerHTML = `<span>✅ Đúng rồi! Đã xong Bước ${currentStep}. Hãy bấm tiếp bước tiếp theo!</span>`;
+              currentStep++;
             }
-          } else if (step > lemonStep) {
-            lemonStatus.innerHTML = `⚠️ Chưa đúng bước! Em cần thực hiện xong <strong>Bước ${lemonStep}</strong> trước nhé!`;
-          }
-        });
-      });
-
-      document.getElementById('btn-reset-lemon')?.addEventListener('click', () => {
-        lemonStep = 1;
-        document.querySelectorAll('.btn-lemon').forEach(b => {
-          b.disabled = false;
-          b.className = 'btn btn--outline btn-lemon';
-        });
-        lemonStatus.innerHTML = 'Bấm nút theo đúng thứ tự logic để tạo thuật toán nhé!';
-      });
-
-      // 2. TRÒ CHƠI 1: KIỂM TRA INPUT / OUTPUT
-      document.getElementById('btn-check-io')?.addEventListener('click', () => {
-        const ok1 = document.getElementById('io-1-in').value === 'ok' && document.getElementById('io-1-out').value === 'ok';
-        const ok2 = document.getElementById('io-2-in').value === 'ok' && document.getElementById('io-2-out').value === 'ok';
-        const ok3 = document.getElementById('io-3-in').value === 'ok' && document.getElementById('io-3-out').value === 'ok';
-        const msg = document.getElementById('io-check-msg');
-        const count = [ok1, ok2, ok3].filter(Boolean).length;
-        if (count === 3) {
-          msg.innerHTML = '<span style="color:#16a34a;">🎉 Hoàn hảo (3/3)! Em đã phân biệt rất chuẩn xác Đầu vào và Đầu ra!</span>';
-        } else {
-          msg.innerHTML = `<span style="color:#dc2626;">⚠️ Mới đúng ${count}/3 bài toán. Hãy kiểm tra lại: Đầu vào là dữ liệu cho trước, Đầu ra là kết quả thu được!</span>`;
-        }
-      });
-
-      // 3. TRÒ CHƠI 2: GHÉP ĐÔI HÌNH KHỐI SƠ ĐỒ KHỐI
-      let selectedShapeBtn = null;
-      let matchedCount = 0;
-      const matchStatus = document.getElementById('shape-match-status');
-
-      document.querySelectorAll('.shape-card').forEach(btn => {
-        btn.addEventListener('click', () => {
-          if (btn.classList.contains('matched')) return;
-          document.querySelectorAll('.shape-card').forEach(b => b.classList.remove('selected'));
-          btn.classList.add('selected');
-          selectedShapeBtn = btn;
-        });
-      });
-
-      document.querySelectorAll('.meaning-card').forEach(mBtn => {
-        mBtn.addEventListener('click', () => {
-          if (mBtn.classList.contains('matched')) return;
-          if (!selectedShapeBtn) {
-            matchStatus.innerHTML = '<span style="color:#d97706;">👈 Hãy bấm chọn 1 hình khối ở cột bên trái trước nhé!</span>';
-            return;
+          } else if (step > currentStep) {
+            status.innerHTML = `<span>⚠️ Chưa đúng bước! Em cần thực hiện xong <strong>Bước ${currentStep}</strong> trước nhé!</span>`;
           }
           const shapeKey = selectedShapeBtn.getAttribute('data-key');
           const meanKey = mBtn.getAttribute('data-key');

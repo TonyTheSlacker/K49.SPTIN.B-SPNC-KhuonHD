@@ -90,7 +90,7 @@ button{font-family:inherit; cursor:pointer}
 .ket h2{margin-bottom:10px}
 .anh-giay{margin:0 auto 12px; max-width:520px; min-height:120px; display:grid; place-items:center; border:2px dashed #d5dbea; border-radius:14px; color:#8a93a8; font-weight:700; overflow:hidden}
 .anh-giay img{display:block; width:100%; height:auto}
-.chon-anh{position:relative; overflow:hidden}
+.chon-anh{display:inline-block; position:relative; overflow:hidden; vertical-align:middle}
 .chon-anh input{position:absolute; inset:0; opacity:0; cursor:pointer}
 .ghi-chu{margin:10px 0 0 !important; font-size:15px !important; color:#8a93a8 !important}
 
@@ -677,12 +677,14 @@ function luuAnh() {
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
       window.__anhDaLuu = a.download;
-      $('#daLuu').textContent = 'Đã lưu ảnh “' + a.download + '”. Em có thể gửi ảnh này cho thầy cô.';
+      const daLuuEl = $('#daLuu');
+      if (daLuuEl) daLuuEl.textContent = 'Đã lưu ảnh “' + a.download + '”. Em có thể gửi ảnh này cho thầy cô.';
     }, 'image/png');
   };
   img.src = url;
 }
 // Em vẽ trên giấy: làm theo 4 bước rồi chọn ảnh chụp để xem lại
+let anhGiayUrl = null;
 function manGiay() {
   $('#tienDo').innerHTML = '';
   $('#man').innerHTML = `<div class="the">
@@ -695,7 +697,9 @@ function manGiay() {
   $('#oAnh').addEventListener('change', e => {
     const f = e.target.files && e.target.files[0];
     if (!f) return;
-    $('#anhGiay').innerHTML = `<img src="${URL.createObjectURL(f)}" alt="Ảnh chụp sơ đồ tư duy của em">`;
+    if (anhGiayUrl) URL.revokeObjectURL(anhGiayUrl);
+    anhGiayUrl = URL.createObjectURL(f);
+    $('#anhGiay').innerHTML = `<img src="${anhGiayUrl}" alt="Ảnh chụp sơ đồ tư duy của em">`;
     tieng(true);
   });
   $('#nutMay').addEventListener('click', manDauP2);

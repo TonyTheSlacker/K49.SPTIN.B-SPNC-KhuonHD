@@ -128,6 +128,7 @@
     start();
     lock(true);
     stepButton.disabled = true;
+    stepButton.textContent = 'Chạy từng bước';
     next();
     timer = window.setInterval(() => {
       if (index < steps.length - 1) next(); else stop();

@@ -1645,6 +1645,7 @@ if ('ResizeObserver' in window) {
     if (kieu && k !== kieu && S.man === 'canh' && $('.so-do')) {
       const c = S.hoatDong, than = $('#bangThan');
       huyHen();
+      S.moc = [];
       than.classList.add('instant');
       const hanh = BANG[c.loai](c, than);
       S.theoCau = hanh.theoCau || null; S.hienHet = hanh.hienHet || null;

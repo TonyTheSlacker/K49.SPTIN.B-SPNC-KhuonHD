@@ -61,9 +61,9 @@
     @media(max-width:700px){ .game-container { flex-direction:column; align-items:center; } }
     
     /* Grid 5x5 */
-    .grid-view { display:flex; flex-direction:column; align-items:center; gap:8px; }
-    .grid-board { display:grid; grid-template-columns: repeat(5, 52px); grid-template-rows: repeat(5, 52px); gap:4px; background:#0f172a; padding:6px; border-radius:12px; border:2px solid #475569; }
-    .cell { width:52px; height:52px; background:#1e293b; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; transition:0.2s; position:relative; }
+    .grid-view { display:flex; flex-direction:column; align-items:center; gap:8px; width:100%; max-width:300px; }
+    .grid-board { display:grid; grid-template-columns: repeat(5, minmax(40px, 52px)); gap:4px; background:#0f172a; padding:6px; border-radius:12px; border:2px solid #475569; width:100%; max-width:292px; }
+    .cell { width:100%; aspect-ratio:1 / 1; background:#1e293b; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1.35rem; transition:0.2s; position:relative; }
     .cell.rock { background:#475569; }
     .cell.goal { background:rgba(16,185,129,0.2); border:2px dashed #10b981; }
     
@@ -121,9 +121,10 @@
     const btnRun = document.getElementById('btn-run');
 
     // Web Audio Sound FX
-    const aCtx = new (window.AudioContext || window.webkitAudioContext)();
+    let aCtx = null;
     function beep(f, dur) {
       try {
+        if(!aCtx) aCtx = new (window.AudioContext || window.webkitAudioContext)();
         if(aCtx.state === 'suspended') aCtx.resume();
         const o = aCtx.createOscillator();
         const g = aCtx.createGain();
@@ -192,7 +193,7 @@
         const item = document.createElement('div');
         item.className = 'code-item';
         item.id = `cmd-${idx}`;
-        let name = cmd === 'FORWARD' ? 'Bước 1: Tiến 1 ô' : (cmd === 'LEFT' ? 'Xoay Trái 90°' : 'Xoay Phải 90°');
+        let name = cmd === 'FORWARD' ? 'Tiến 1 ô' : (cmd === 'LEFT' ? 'Xoay Trái 90°' : 'Xoay Phải 90°');
         item.innerHTML = `&lt;span&gt;${idx+1}. ${name}&lt;/span&gt;&lt;span style=&quot;cursor:pointer; color:#ef4444;&quot; onclick=&quot;removeCmd(${idx})&quot;&gt;✖&lt;/span&gt;`;
         queueEl.appendChild(item);
       });
@@ -434,11 +435,11 @@
         &lt;div class=&quot;cat-avatar&quot; id=&quot;cat-icon&quot;&gt;🐱&lt;/div&gt;
         
         &lt;div class=&quot;interactive-input-box hidden&quot; id=&quot;input-wrap&quot;&gt;
-          &lt;input type=&quot;number&quot; class=&quot;num-input&quot; id=&quot;user-val&quot; placeholder=&quot;Nhập số tiền...&quot;&gt;
+          &lt;input type=&quot;number&quot; class=&quot;num-input&quot; id=&quot;user-val&quot; placeholder=&quot;Nhập số tiền...&quot; onkeydown=&quot;if(event.key==='Enter') processUserInput()&quot;&gt;
           &lt;button class=&quot;submit-btn&quot; onclick=&quot;processUserInput()&quot;&gt;Gửi ✔&lt;/button&gt;
         &lt;/div&gt;
       &lt;/div&gt;
-      &lt;div style=&quot;display:flex; justify-content:space-between; align-items:center; margin-top:12px;&quot;&gt;
+      &lt;div style=&quot;display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:12px;&quot;&gt;
         &lt;button style=&quot;background:#10b981; color:#fff; border:none; border-radius:8px; padding:10px 18px; font-weight:800; cursor:pointer;&quot; onclick=&quot;startScratchExecution()&quot;&gt;🏳️ NHẤN LÁ CỜ XANH ĐỂ CHẠY&lt;/button&gt;
         &lt;span style=&quot;color:#94a3b8; font-size:0.85rem; font-weight:700;&quot;&gt;Biến: a = &lt;span id=&quot;var-a&quot; style=&quot;color:#38bdf8;&quot;&gt;0&lt;/span&gt;đ | b = &lt;span id=&quot;var-b&quot; style=&quot;color:#38bdf8;&quot;&gt;0&lt;/span&gt;đ&lt;/span&gt;
       &lt;/div&gt;
@@ -446,9 +447,10 @@
   &lt;/div&gt;
 
   &lt;script&gt;
-    const aCtx = new (window.AudioContext || window.webkitAudioContext)();
+    let aCtx = null;
     function sfx(f, dur) {
       try {
+        if(!aCtx) aCtx = new (window.AudioContext || window.webkitAudioContext)();
         if(aCtx.state === 'suspended') aCtx.resume();
         const o = aCtx.createOscillator(); const g = aCtx.createGain();
         o.frequency.value = f;
@@ -595,7 +597,7 @@
 
       <!-- ĐIỀU HƯỚNG BÀI HỌC -->
       <nav class="lesson-pagination" aria-label="Chuyển bài học">
-        <a href="bai-16-cac-cau-truc-dieu-khien.html" class="btn">← Bài 16: Các cấu trúc điều khiển</a>
+        <a href="bai-16-cac-cau-truc-dieu-khien.html" class="btn">← Bài 16. Các cấu trúc điều khiển</a>
         <a href="index.html" class="btn btn--primary">Danh sách bài học →</a>
       </nav>
     </main>

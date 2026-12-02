@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bài 15: Thuật toán</title>  
+  <title>Bài 15. Thuật toán</title>  
   <link rel="stylesheet" href="assets/css/style.css?v=20261105b" />
   <link rel="icon" type="image/png" href="assets/images/Logo Tu Tin.png" />
 </head>
@@ -63,13 +63,16 @@
             Em hãy bấm các nút bên dưới theo đúng thứ tự từ Bước 1 đến Bước 4 để giúp chú Robot hoàn thành ly nước chanh ngon lành nhé:
           </p>
           <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.85rem;" id="lemon-btn-group">
-            <button type="button" class="btn btn--outline btn-lemon" data-step="1">Rót nước lọc vào cốc</button>
-            <button type="button" class="btn btn--outline btn-lemon" data-step="2">Cho 2 thìa đường vào khuấy tan</button>
-            <button type="button" class="btn btn--outline btn-lemon" data-step="3">Vắt nửa quả chanh bỏ hạt</button>
-            <button type="button" class="btn btn--outline btn-lemon" data-step="4">Thêm vài viên đá và thưởng thức</button>
+            <button type="button" class="btn btn-outline btn-lemon" data-step="3">Vắt nửa quả chanh bỏ hạt</button>
+            <button type="button" class="btn btn-outline btn-lemon" data-step="1">Rót nước lọc vào cốc</button>
+            <button type="button" class="btn btn-outline btn-lemon" data-step="4">Thêm vài viên đá và thưởng thức</button>
+            <button type="button" class="btn btn-outline btn-lemon" data-step="2">Cho 2 thìa đường vào khuấy tan</button>
           </div>
           <div id="lemon-status" style="background: #f8fafc; border: 2px dashed #38bdf8; border-radius: 8px; padding: 0.85rem; font-weight: 700; color: #0284c7; text-align: center; min-height: 48px; display: flex; align-items: center; justify-content: center;">
-            Bấm nút theo đúng thứ tự logic để tạo thuật toán nhé!
+            <span>Bấm nút theo đúng thứ tự logic để tạo thuật toán nhé!</span>
+          </div>
+          <div style="text-align: center; margin-top: 0.75rem;">
+            <button type="button" class="btn btn-outline" id="btn-lemon-reset" style="display: none;">🔄 Làm lại</button>
           </div>
         </div>
       </section>
@@ -181,18 +184,18 @@
         <div class="sgk-activity-box">
           <span class="sgk-activity-box__label">Câu 1 (SGK trang 72): Xác định Input và Output</span>
           <p>
-            Cho bài toán: <em>"Tính diện tích của một hình tam giác khi biết độ dài đáy $a$ và chiều cao tương ứng $h$."</em>
+            Cho bài toán: <em>"Tính diện tích của một hình tam giác khi biết độ dài đáy a và chiều cao tương ứng h."</em>
           </p>
           <div style="background: #f0fdf4; border-left: 3px solid #16a34a; padding: 0.65rem 0.9rem; margin-top: 0.5rem; border-radius: 4px;">
             <strong>Trả lời:</strong><br>
-            &bull; <strong>Đầu vào (Input):</strong> Độ dài đáy $a$ và chiều cao $h$ của tam giác.<br>
-            &bull; <strong>Đầu ra (Output):</strong> Diện tích $S$ của tam giác ($S = (a \times h) / 2$).
+            &bull; <strong>Đầu vào (Input):</strong> Độ dài đáy <em>a</em> và chiều cao <em>h</em> của tam giác.<br>
+            &bull; <strong>Đầu ra (Output):</strong> Diện tích <em>S</em> của tam giác (<em>S</em> = (<em>a</em> &times; <em>h</em>) / 2).
           </div>
         </div>
 
         <div class="sgk-activity-box" style="margin-top: 1rem;">
           <span class="sgk-activity-box__label">Câu 2 (SGK trang 72): Nhận diện hình khối</span>
-          <p>Hình khối nào trong sơ đồ khối được dùng để kiểm tra điều kiện (ví dụ: điểm $TB \ge 8.0$)?</p>
+          <p>Hình khối nào trong sơ đồ khối được dùng để kiểm tra điều kiện (ví dụ: điểm <em>TB</em> &ge; 8.0)?</p>
           <div style="background: #f8fafc; border-left: 3px solid #0284c7; padding: 0.65rem 0.9rem; margin-top: 0.5rem; border-radius: 4px;">
             <strong>Đáp án:</strong> <strong>Hình thoi</strong> được sử dụng để kiểm tra điều kiện. Từ hình thoi sẽ có hai nhánh rẽ: nhánh <em>Đúng (Yes)</em> và nhánh <em>Sai (No)</em>.
           </div>
@@ -220,8 +223,8 @@
 
       <!-- Điều hướng chuyển bài -->
       <nav class="lesson-pagination" aria-label="Chuyển bài học">
-        <a href="bai-14-thuc-hanh-tong-hop-hoan-thien-so-luu-niem.html" class="btn">← Bài 14: Thực hành tổng hợp</a>
-        <a href="bai-16-cac-cau-truc-dieu-khien.html" class="btn btn--primary">Bài 16: Các cấu trúc điều khiển →</a>
+        <a href="bai-14-thuc-hanh-tong-hop-hoan-thien-so-luu-niem.html" class="btn">← Bài 14. Thực hành tổng hợp</a>
+        <a href="bai-16-cac-cau-truc-dieu-khien.html" class="btn btn--primary">Bài 16. Các cấu trúc điều khiển →</a>
       </nav>
     </main>
   </div>
@@ -232,24 +235,39 @@
     document.addEventListener('DOMContentLoaded', () => {
       const btns = document.querySelectorAll('.btn-lemon');
       const status = document.getElementById('lemon-status');
+      const resetBtn = document.getElementById('btn-lemon-reset');
       if (!btns.length || !status) return;
 
       let currentStep = 1;
+      const resetLemon = () => {
+        currentStep = 1;
+        btns.forEach(btn => {
+          btn.disabled = false;
+          btn.classList.remove('btn-primary');
+          btn.classList.add('btn-outline');
+        });
+        status.innerHTML = '<span>Bấm nút theo đúng thứ tự logic để tạo thuật toán nhé!</span>';
+        if (resetBtn) resetBtn.style.display = 'none';
+      };
+
+      if (resetBtn) resetBtn.onclick = resetLemon;
+
       btns.forEach(btn => {
         btn.onclick = () => {
           const step = Number(btn.getAttribute('data-step'));
           if (step === currentStep) {
-            btn.classList.remove('btn--outline');
-            btn.classList.add('btn--primary');
+            btn.classList.remove('btn-outline');
+            btn.classList.add('btn-primary');
             btn.disabled = true;
             if (currentStep === 4) {
-              status.innerHTML = '🎉 <strong style="color: #16a34a;">Xuất sắc! Em đã hoàn thành thuật toán 4 bước để pha một ly nước chanh thơm ngon!</strong>';
+              status.innerHTML = '<span>🎉 <strong style="color: #16a34a;">Xuất sắc! Em đã hoàn thành thuật toán 4 bước để pha một ly nước chanh thơm ngon!</strong></span>';
+              if (resetBtn) resetBtn.style.display = 'inline-flex';
             } else {
-              status.innerHTML = `✅ Đúng rồi! Đã xong Bước ${currentStep}. Hãy bấm tiếp bước tiếp theo!`;
+              status.innerHTML = `<span>✅ Đúng rồi! Đã xong Bước ${currentStep}. Hãy bấm tiếp bước tiếp theo!</span>`;
               currentStep++;
             }
           } else if (step > currentStep) {
-            status.innerHTML = `⚠️ Chưa đúng bước! Em cần thực hiện xong <strong>Bước ${currentStep}</strong> trước nhé!`;
+            status.innerHTML = `<span>⚠️ Chưa đúng bước! Em cần thực hiện xong <strong>Bước ${currentStep}</strong> trước nhé!</span>`;
           }
         };
       });

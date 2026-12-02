@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bài 5: Internet | Học liệu số Tin học 6 - HCMUE</title>
+  <title>Bài 5. Internet</title>
   <link rel="stylesheet" href="assets/css/style.css?v=20261105b" />
   <link rel="icon" type="image/png" href="assets/images/Logo Tu Tin.png" />
 </head>
@@ -62,13 +62,13 @@
             Bấm chọn các hoạt động bên dưới để xem mạng Internet giúp ích gì cho học tập của em nhé:
           </p>
           <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
-            <button type="button" class="btn btn--outline" id="btn-use-study">📚 Tra cứu bài tập học tập</button>
-            <button type="button" class="btn btn--outline" id="btn-use-video">🎬 Xem video khoa học</button>
-            <button type="button" class="btn btn--outline" id="btn-use-mail">✉️ Gửi thư điện tử & nhắn tin</button>
-            <button type="button" class="btn btn--outline" id="btn-use-game">🎮 Chơi trò chơi rèn luyện trí tuệ</button>
+            <button type="button" class="btn btn-outline" id="btn-use-study">📚 Tra cứu bài tập học tập</button>
+            <button type="button" class="btn btn-outline" id="btn-use-video">🎬 Xem video khoa học</button>
+            <button type="button" class="btn btn-outline" id="btn-use-mail">✉️ Gửi thư điện tử & nhắn tin</button>
+            <button type="button" class="btn btn-outline" id="btn-use-game">🎮 Chơi trò chơi rèn luyện trí tuệ</button>
           </div>
           <div id="internet-use-output" style="background: #f0fdf4; border: 2px dashed #86efac; border-radius: 10px; padding: 0.85rem 1.25rem; text-align: center; font-weight: 700; color: #166534; min-height: 50px; display: flex; align-items: center; justify-content: center;">
-            Chọn một hoạt động ở trên để khám phá điều kỳ diệu của Internet!
+            <span>Chọn một hoạt động ở trên để khám phá điều kỳ diệu của Internet!</span>
           </div>
         </div>
       </section>
@@ -254,8 +254,8 @@
 
       <!-- Điều hướng chuyển bài -->
       <nav class="lesson-pagination" aria-label="Chuyển bài học">
-        <a href="bai-4-mang-may-tinh.html" class="btn">← Bài 4: Mạng máy tính</a>
-        <a href="bai-6-mang-thong-tin-toan-cau.html" class="btn btn--primary">Bài 6: Mạng thông tin toàn cầu →</a>
+        <a href="bai-4-mang-may-tinh.html" class="btn">← Bài 4. Mạng máy tính</a>
+        <a href="bai-6-mang-thong-tin-toan-cau.html" class="btn btn--primary">Bài 6. Mạng thông tin toàn cầu →</a>
       </nav>
     </main>
   </div>
@@ -272,22 +272,22 @@
       if (!studyBtn || !videoBtn || !mailBtn || !gameBtn || !output) return;
 
       studyBtn.onclick = () => {
-        output.innerHTML = '📚 <strong>Học tập:</strong> Internet giúp em tra cứu từ điển, đọc sách điện tử và làm bài tập trắc nghiệm trực tuyến mọi lúc mọi nơi!';
+        output.innerHTML = '<span>📚 <strong>Học tập:</strong> Internet giúp em tra cứu từ điển, đọc sách điện tử và làm bài tập trắc nghiệm trực tuyến mọi lúc mọi nơi!</span>';
         output.style.borderColor = '#93c5fd';
         output.style.color = '#1e40af';
       };
       videoBtn.onclick = () => {
-        output.innerHTML = '🎬 <strong>Khám phá khoa học:</strong> Xem các thước phim tài liệu sắc nét về vũ trụ, động vật đại dương và các thí nghiệm vui!';
+        output.innerHTML = '<span>🎬 <strong>Khám phá khoa học:</strong> Xem các thước phim tài liệu sắc nét về vũ trụ, động vật đại dương và các thí nghiệm vui!</span>';
         output.style.borderColor = '#fde68a';
         output.style.color = '#92400e';
       };
       mailBtn.onclick = () => {
-        output.innerHTML = '✉️ <strong>Giao tiếp:</strong> Gửi thư điện tử kèm tệp bài tập cho giáo viên chỉ mất vài giây, hoàn toàn miễn phí!';
+        output.innerHTML = '<span>✉️ <strong>Giao tiếp:</strong> Gửi thư điện tử kèm tệp bài tập cho giáo viên chỉ mất vài giây, hoàn toàn miễn phí!</span>';
         output.style.borderColor = '#86efac';
         output.style.color = '#166534';
       };
       gameBtn.onclick = () => {
-        output.innerHTML = '🎮 <strong>Giải trí trí tuệ:</strong> Trò chơi giải ô chữ, luyện gõ phím nhanh giúp rèn luyện tư duy và sự nhanh nhạy!';
+        output.innerHTML = '<span>🎮 <strong>Giải trí trí tuệ:</strong> Trò chơi giải ô chữ, luyện gõ phím nhanh giúp rèn luyện tư duy và sự nhanh nhạy!</span>';
         output.style.borderColor = '#f0abfc';
         output.style.color = '#86198f';
       };

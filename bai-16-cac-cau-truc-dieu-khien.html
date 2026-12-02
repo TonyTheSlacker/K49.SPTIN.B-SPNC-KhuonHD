@@ -238,12 +238,16 @@
       }, 1000);
     }
 
+    let isTransitioning = false;
     function showQuestion() {
+      isTransitioning = false;
       if (qIdx &gt;= qList.length) { qList = [...questionsDB[curTopic]].sort(() =&gt; Math.random() - 0.5); qIdx = 0; }
       document.getElementById('question-display').textContent = qList[qIdx].q;
     }
 
     function handleAnswer(userChoice) {
+      if (isTransitioning) return;
+      isTransitioning = true;
       const avatar = document.getElementById('avatar-robot');
       const mouth = document.getElementById('mouth');
       avatar.classList.remove('nod-anim', 'shake-anim'); void avatar.offsetWidth;
@@ -329,7 +333,9 @@
             <strong>📺 Video bài giảng Bài 16</strong>
             <div>Nhúng video ngắn giới thiệu rẽ nhánh và lặp trong thuật toán.</div>
             <small>Placeholder tối cho chế độ dark mode.</small>
-        </div>"
+        </div>
+    </body>
+</html>"
 >  
           </iframe>
           </div>
@@ -354,8 +360,9 @@
 &lt;html lang=&quot;vi&quot;&gt;
 &lt;head&gt;
   &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
   &lt;title&gt;Luyện Tập - Phân Loại Cấu Trúc&lt;/title&gt;
-  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
   &lt;style&gt;
     * { box-sizing: border-box; font-family: 'Nunito', sans-serif; margin: 0; padding: 0; }
     body { background: #0f172a; color: #f8fafc; padding: 16px; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
@@ -378,12 +385,20 @@
 &lt;/head&gt;
 &lt;body&gt;
   &lt;div class=&quot;card&quot; id=&quot;game&quot;&gt;
-     &lt;h2&gt;🧠 Phân Loại Cấu Trúc&lt;/h2&gt;
-     &lt;div class=&quot;progress&quot; id=&quot;progress&quot;&gt;Câu 1 / 5&lt;/div&gt;
-     &lt;div class=&quot;question&quot; id=&quot;q-text&quot;&gt;Loading...&lt;/div&gt;
-     &lt;div class=&quot;opts&quot; id=&quot;opts&quot;&gt;&lt;/div&gt;
-     &lt;div class=&quot;explanation&quot; id=&quot;exp&quot;&gt;&lt;/div&gt;
-     &lt;button class=&quot;next-btn&quot; id=&quot;next&quot; onclick=&quot;nextQ()&quot;&gt;Tiếp tục ➡️&lt;/button&gt;
+     &lt;div id=&quot;quiz-view&quot;&gt;
+       &lt;h2&gt;🧠 Phân Loại Cấu Trúc&lt;/h2&gt;
+       &lt;div class=&quot;progress&quot; id=&quot;progress&quot;&gt;Câu 1 / 5&lt;/div&gt;
+       &lt;div class=&quot;question&quot; id=&quot;q-text&quot;&gt;Loading...&lt;/div&gt;
+       &lt;div class=&quot;opts&quot; id=&quot;opts&quot;&gt;&lt;/div&gt;
+       &lt;div class=&quot;explanation&quot; id=&quot;exp&quot;&gt;&lt;/div&gt;
+       &lt;button class=&quot;next-btn&quot; id=&quot;next&quot; onclick=&quot;nextQ()&quot;&gt;Tiếp tục ➡️&lt;/button&gt;
+     &lt;/div&gt;
+     &lt;div id=&quot;result-view&quot; style=&quot;display:none;&quot;&gt;
+       &lt;h2 style=&quot;font-size:2rem;&quot;&gt;🎉 Hoàn thành!&lt;/h2&gt;
+       &lt;div class=&quot;score-board&quot; id=&quot;final-score-board&quot;&gt;&lt;/div&gt;
+       &lt;p style=&quot;color:#cbd5e1;margin-bottom:30px;font-size:1.1rem;&quot;&gt;Bạn đã phân biệt rất tốt 3 cấu trúc điều khiển cơ bản!&lt;/p&gt;
+       &lt;button class=&quot;next-btn&quot; style=&quot;display:inline-block;&quot; onclick=&quot;restartQuiz()&quot;&gt;🔄 Chơi lại&lt;/button&gt;
+     &lt;/div&gt;
   &lt;/div&gt;
   
   &lt;script&gt;
@@ -466,7 +481,16 @@
      }
 
      function end() {
-       gameEl.innerHTML = '&lt;h2 style=&quot;font-size:2rem;&quot;&gt;🎉 Hoàn thành!&lt;/h2&gt;&lt;div class=&quot;score-board&quot;&gt;' + score + ' / ' + data.length + '&lt;/div&gt;&lt;p style=&quot;color:#cbd5e1;margin-bottom:30px;font-size:1.1rem;&quot;&gt;Bạn đã phân biệt rất tốt 3 cấu trúc điều khiển cơ bản!&lt;/p&gt;&lt;button class=&quot;next-btn&quot; style=&quot;display:inline-block;&quot; onclick=&quot;location.reload()&quot;&gt;🔄 Chơi lại&lt;/button&gt;';
+       document.getElementById('quiz-view').style.display = 'none';
+       document.getElementById('result-view').style.display = 'block';
+       document.getElementById('final-score-board').textContent = score + ' / ' + data.length;
+     }
+
+     function restartQuiz() {
+       cur = 0; score = 0;
+       document.getElementById('result-view').style.display = 'none';
+       document.getElementById('quiz-view').style.display = 'block';
+       loadQ();
      }
 
      // Start game
@@ -478,8 +502,8 @@
       </section>
 
       <nav class="lesson-pagination" aria-label="Chuyển bài học">
-        <a href="bai-15-thuat-toan.html" class="btn">← Bài 15: Thuật toán</a>
-        <a href="bai-17-chuong-trinh-may-tinh.html" class="btn btn--primary">Bài 17: Chương trình máy tính →</a>
+        <a href="bai-15-thuat-toan.html" class="btn">← Bài 15. Thuật toán</a>
+        <a href="bai-17-chuong-trinh-may-tinh.html" class="btn btn--primary">Bài 17. Chương trình máy tính →</a>
       </nav>      
     </main>
   </div>

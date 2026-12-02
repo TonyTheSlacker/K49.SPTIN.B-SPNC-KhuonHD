@@ -10,6 +10,7 @@ let state = {
 
 const dictionaryGrid = document.getElementById('dictionaryGrid');
 const emptyState = document.getElementById('emptyState');
+const resultCount = document.getElementById('resultCount');
 const searchInput = document.getElementById('searchInput');
 const lessonDropdown = document.getElementById('lessonDropdown');
 const lessonFilterTrigger = document.getElementById('lessonFilterTrigger');
@@ -216,7 +217,12 @@ function renderGlossary() {
   dictionaryGrid.replaceChildren(fragment);
   dictionaryGrid.setAttribute('aria-busy', 'false');
 
-  if (emptyState) emptyState.hidden = filtered.length > 0;  
+  if (resultCount) {
+    resultCount.textContent = filtered.length > 0
+      ? `Hiển thị ${filtered.length} thuật ngữ`
+      : 'Không tìm thấy thuật ngữ nào';
+  }
+  if (emptyState) emptyState.hidden = filtered.length > 0;
 }
 
 searchInput?.addEventListener('input', (event) => {

@@ -150,38 +150,47 @@ function createRow(word, index) {
   cells.className = 'word-row__cells';
 
   const inputs = [];
+  const wordParts = word.answer.split(' ');
 
-  Array.from(word.answer).forEach((letter) => {
-    if (letter === ' ') {
+  wordParts.forEach((part, partIndex) => {
+    if (partIndex > 0) {
       const gap = document.createElement('span');
       gap.className = 'cell cell--gap';
       gap.setAttribute('aria-hidden', 'true');
       cells.append(gap);
-      return;
     }
 
-    const cell = document.createElement('div');
-    cell.className = 'cell cell--active';
+    const group = document.createElement('span');
+    group.className = 'word-group';
 
-    const input = document.createElement('input');
-    input.type = 'text';
-    input.maxLength = 1;
-    input.inputMode = 'text';
-    input.autocomplete = 'off';
-    input.autocapitalize = 'characters';
-    input.spellcheck = false;
-    input.dataset.row = String(index);
-    input.dataset.index = String(inputs.length);
-    input.setAttribute('aria-label', `Từ hàng ${index + 1}, chữ cái ${inputs.length + 1}`);
-    input.setAttribute('aria-describedby', text.id);
+    Array.from(part).forEach(() => {
+      const cell = document.createElement('div');
+      cell.className = 'cell cell--active';
 
-    input.addEventListener('input', handleInput);
-    input.addEventListener('keydown', handleKeydown);
-    input.addEventListener('focus', () => cell.classList.remove('cell--wrong', 'cell--correct'));
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.inputMode = 'text';
+      input.autocomplete = 'off';
+      input.autocapitalize = 'characters';
+      input.spellcheck = false;
+      input.dataset.row = String(index);
+      input.dataset.index = String(inputs.length);
+      input.setAttribute('aria-label', `Từ hàng ${index + 1}, chữ cái ${inputs.length + 1}`);
+      input.setAttribute('aria-describedby', text.id);
 
-    cell.append(input);
-    cells.append(cell);
-    inputs.push(input);
+      input.addEventListener('input', handleInput);
+      input.addEventListener('keydown', handleKeydown);
+      input.addEventListener('focus', () => {
+        cell.classList.remove('cell--wrong', 'cell--correct');
+        input.select();
+      });
+
+      cell.append(input);
+      group.append(cell);
+      inputs.push(input);
+    });
+
+    cells.append(group);
   });
 
   row.append(clue, cells);
@@ -207,7 +216,12 @@ function focusInput(rowIndex, index) {
 
 function handleInput(event) {
   const input = event.target;
-  const value = input.value.replace(/[^a-zA-Z]/g, '').toUpperCase().slice(-1);
+  input.parentElement?.classList.remove('cell--wrong', 'cell--correct');
+  const normalized = input.value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[đĐ]/g, 'D');
+  const value = normalized.replace(/[^a-zA-Z]/g, '').toUpperCase().slice(-1);
   input.value = value;
 
   const rowIndex = Number(input.dataset.row);
@@ -238,13 +252,15 @@ function handleKeydown(event) {
 
   if (event.key === 'ArrowUp') {
     event.preventDefault();
-    focusInput(Math.max(0, rowIndex - 1), 0);
+    const prevRow = Math.max(0, rowIndex - 1);
+    focusInput(prevRow, Math.min(index, rows[prevRow].inputs.length - 1));
     return;
   }
 
   if (event.key === 'ArrowDown') {
     event.preventDefault();
-    focusInput(Math.min(rows.length - 1, rowIndex + 1), 0);
+    const nextRow = Math.min(rows.length - 1, rowIndex + 1);
+    focusInput(nextRow, Math.min(index, rows[nextRow].inputs.length - 1));
     return;
   }
 
@@ -309,16 +325,66 @@ function createConfetti() {
   window.setTimeout(() => confettiLayer.replaceChildren(), 1400);
 }
 
+let remoteScores = null;
+
 function getScoreKey(lesson) {
   return `${STORAGE_PREFIX}:lesson-${lesson.number}`;
 }
 
+function getAuthHelper() {
+  return window.TinHoc6Auth || null;
+}
+
+async function syncRemoteScores() {
+  const auth = getAuthHelper();
+  if (!auth || !auth.getUser()) {
+    remoteScores = null;
+    loadScore();
+    return;
+  }
+  const scores = await auth.fetchCrosswordScores();
+  if (scores) {
+    remoteScores = scores;
+  }
+  loadScore();
+}
+
 function loadScore() {
+  const auth = getAuthHelper();
+  if (auth && auth.getUser()) {
+    const score = Number(remoteScores?.[String(currentLesson.number)] ?? 0);
+    savedScore.textContent = Number.isFinite(score) && score > 0 ? String(score) : '0';
+    return;
+  }
   const score = Number(storage.get(getScoreKey(currentLesson)));
   savedScore.textContent = Number.isFinite(score) && score > 0 ? String(score) : '0';
 }
 
 function saveScore(score) {
+  const auth = getAuthHelper();
+  if (auth && auth.getUser()) {
+    const key = String(currentLesson.number);
+    const currentBest = Number(remoteScores?.[key] ?? 0);
+    const optimisticBest = Math.max(score, currentBest);
+    if (!remoteScores) remoteScores = {};
+    remoteScores[key] = optimisticBest;
+    savedScore.textContent = String(optimisticBest);
+
+    auth.saveCrosswordScore(currentLesson.number, score)
+      .then((res) => {
+        if (res && typeof res.bestScore === 'number') {
+          remoteScores[key] = res.bestScore;
+          if (currentLesson.number === res.lessonId) {
+            savedScore.textContent = String(res.bestScore);
+          }
+        }
+      })
+      .catch((err) => {
+        console.warn('Không thể lưu điểm ô chữ lên máy chủ:', err.message);
+      });
+    return;
+  }
+
   const best = Math.max(score, Number(storage.get(getScoreKey(currentLesson))) || 0);
   storage.set(getScoreKey(currentLesson), String(best));
   savedScore.textContent = String(best);
@@ -423,4 +489,15 @@ if (topicPicker && board && boardTitle && checkButton && resetButton && statusMe
 
   renderLessonPicker();
   startLesson(currentLesson);
+
+  window.addEventListener('tinhoc6:auth-changed', () => {
+    remoteScores = null;
+    syncRemoteScores();
+  });
+
+  if (window.TinHoc6Auth?.ready) {
+    window.TinHoc6Auth.ready().then(() => {
+      syncRemoteScores();
+    });
+  }
 }

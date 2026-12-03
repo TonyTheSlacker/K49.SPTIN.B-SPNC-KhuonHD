@@ -18,7 +18,8 @@ function createTursoRepository(client) {
             claimed_at TEXT,
             created_at TEXT NOT NULL DEFAULT (datetime('now')),
             updated_at TEXT NOT NULL DEFAULT (datetime('now'))
-          )`
+          )`,
+          args: []
         },
         {
           sql: `CREATE TABLE IF NOT EXISTS lesson_progress (
@@ -27,7 +28,8 @@ function createTursoRepository(client) {
             completed_at TEXT NOT NULL DEFAULT (datetime('now')),
             PRIMARY KEY (user_id, lesson_id),
             FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-          )`
+          )`,
+          args: []
         },
         {
           sql: `CREATE TABLE IF NOT EXISTS crossword_scores (
@@ -38,10 +40,11 @@ function createTursoRepository(client) {
             updated_at TEXT NOT NULL DEFAULT (datetime('now')),
             PRIMARY KEY (user_id, lesson_id),
             FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-          )`
+          )`,
+          args: []
         },
-        { sql: `CREATE INDEX IF NOT EXISTS idx_users_role ON users(role)` },
-        { sql: `CREATE INDEX IF NOT EXISTS idx_users_class ON users(class_name)` }
+        { sql: `CREATE INDEX IF NOT EXISTS idx_users_role ON users(role)`, args: [] },
+        { sql: `CREATE INDEX IF NOT EXISTS idx_users_class ON users(class_name)`, args: [] }
       ]);
     },
 
@@ -303,9 +306,14 @@ function createTursoRepository(client) {
   };
 }
 
+const DEFAULT_TURSO_URL = 'libsql://hotrotinhoc6-spnc-tutink49-hoaianh162.aws-ap-southeast-1.turso.io';
+
 function createDatabase(options = {}) {
-  const tursoUrl = (options.tursoUrl ?? process.env.TURSO_DATABASE_URL ?? '').trim();
   const tursoToken = (options.tursoToken ?? process.env.TURSO_AUTH_TOKEN ?? '').trim();
+  const explicitUrl = options.tursoUrl !== undefined
+    ? String(options.tursoUrl).trim()
+    : (process.env.TURSO_DATABASE_URL ?? '').trim();
+  const tursoUrl = explicitUrl || (options.tursoUrl === undefined && tursoToken ? DEFAULT_TURSO_URL : '');
   const adminCode = (options.adminCode ?? process.env.ADMIN_CODE ?? 'GV-TINHOC6').trim().toUpperCase();
   const adminName = (options.adminName ?? process.env.ADMIN_NAME ?? 'Giáo viên Tin học').trim();
 

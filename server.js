@@ -96,8 +96,8 @@ async function startServer() {
 
   await db.ensureReady();
   console.log(`[DB] Chế độ dữ liệu: ${db.repo.mode}`);
-  if (!process.env.TURSO_DATABASE_URL) {
-    console.warn('[DB] Chưa cấu hình TURSO_DATABASE_URL trong .env — đang dùng .local-db.json để chạy thử cục bộ.');
+  if (db.repo.mode === 'local-json') {
+    console.warn('[DB] Chưa cấu hình TURSO_AUTH_TOKEN trong .env — đang dùng .local-db.json để chạy thử cục bộ.');
   }
   console.log(`[AUTH] Mã giáo viên mặc định (ADMIN_CODE): ${db.adminCode}`);
 

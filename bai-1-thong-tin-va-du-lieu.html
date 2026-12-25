@@ -7,7 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css?v=20261105b">
   <link rel="icon" type="image/png" href="assets/images/Logo Tu Tin.png">
-  <link rel="stylesheet" href="assets/games/mission.css?v=3">
+  <link rel="stylesheet" href="assets/games/mission.css?v=4">
 </head>
 <body>
   <header class="site-header"></header>
@@ -34,82 +34,48 @@
       <div class="lab-alert" role="status" hidden></div>
       <noscript>Em cần bật JavaScript để chơi và lưu tiến độ.</noscript>
 
-      <section id="khoi-dong" class="lesson-section">
+      <section id="khoi-dong" class="lesson-section" data-games="street">
         <div class="lesson-section__header">
-          <span class="section-pill">Khởi động</span>
-          <h2 class="lesson-section__title">Đèn đổi màu</h2>
+          <span class="section-pill">Hoạt động 1</span>
+          <h2 class="lesson-section__title">Khởi động</h2>
         </div>
-        <div class="mission" data-game="light">
-          <p class="ms-guide">Mắt em thấy gì? Điều đó giúp em biết gì?</p>
-          <div class="ms-board">Đang mở trò chơi…</div>
-          <div class="ms-recap" hidden>
-            <strong>Em nhớ nhé</strong>
-            <p>Dữ liệu có thể là màu sắc, chữ, số hoặc âm thanh. Thông tin là điều em hiểu được từ dữ liệu.</p>
+        <p>Quan sát tín hiệu và dòng xe để chọn lúc Minh có thể qua đường.</p>
+        <div class="interactive-embed">
+          <div class="interactive-embed__bar">
+            <span>Khởi động · Ngã tư trước cổng trường</span>
+            <button type="button" class="lab-expand">Mở toàn màn hình ↗</button>
           </div>
-        </div>
-        <a class="ms-extra" href="assets/games/bai-1-khoi-dong.html" target="_blank" rel="noopener">Chơi thêm · Vòng quay tình huống ↗</a>
-      </section>
-
-      <section id="kham-pha-1" class="lesson-section is-hidden-step">
-        <div class="lesson-section__header">
-          <span class="section-pill">Khám phá 1</span>
-          <h2 class="lesson-section__title">Ghép ba vai</h2>
-        </div>
-        <div class="mission" data-game="match">
-          <p class="ms-guide">Ghép từng thẻ với vai trò của nó.</p>
-          <div class="ms-board">Đang mở trò chơi…</div>
-          <div class="ms-recap" hidden>
-            <strong>Em nhớ nhé</strong>
-            <p>Vật mang tin là phương tiện lưu trữ và truyền tải thông tin, chẳng hạn một tờ giấy hoặc thẻ nhớ.</p>
-          </div>
-        </div>
-        <a class="ms-extra" href="assets/games/bai-1-ghep-noi.html" target="_blank" rel="noopener">Chơi thêm · Ghép ba cặp khái niệm ↗</a>
-      </section>
-
-      <section id="kham-pha-2" class="lesson-section is-hidden-step">
-        <div class="lesson-section__header">
-          <span class="section-pill">Khám phá 2</span>
-          <h2 class="lesson-section__title">Ba lô dã ngoại</h2>
-        </div>
-        <div class="mission" data-game="bag">
-          <p class="ms-guide">Xem dự báo rồi chọn một món bỏ vào ba lô.</p>
-          <div class="ms-board">Đang mở trò chơi…</div>
-          <div class="ms-recap" hidden>
-            <strong>Em nhớ nhé</strong>
-            <p>Thông tin giúp em quyết định. Khi có thông tin mới, em có thể thay đổi lựa chọn.</p>
-          </div>
+          <iframe title="Ngã tư trước cổng trường" data-max-height="3200" allowfullscreen></iframe>
         </div>
       </section>
 
-      <section id="luyen-tap" class="lesson-section is-hidden-step">
+      <section id="kham-pha" class="lesson-section is-hidden-step" data-games="pier sail">
         <div class="lesson-section__header">
-          <span class="section-pill">Luyện tập</span>
-          <h2 class="lesson-section__title">Thám tử mùa mưa</h2>
+          <span class="section-pill">Hoạt động 2</span>
+          <h2 class="lesson-section__title">Khám phá kiến thức</h2>
         </div>
-        <div class="mission" data-game="rain">
-          <p class="ms-guide">Tìm số nhỏ nhất trong cột được tô sáng.</p>
-          <div class="ms-board">Đang mở trò chơi…</div>
-          <div class="ms-recap" hidden>
-            <strong>Em nhớ nhé</strong>
-            <p>Các số đo là dữ liệu. So sánh các số đo giúp em rút ra thông tin. Bảng bên trên dùng số liệu minh hoạ.</p>
+        <p>Đọc biển ở bến xuồng và tính xem lớp mình nên đi chuyến nào.</p>
+        <div class="interactive-embed">
+          <div class="interactive-embed__bar">
+            <span>Khám phá kiến thức · Chuyến đi Đảo Cò</span>
+            <button type="button" class="lab-expand">Mở toàn màn hình ↗</button>
           </div>
+          <iframe title="Chuyến đi Đảo Cò" data-max-height="3200" allowfullscreen></iframe>
         </div>
-        <a class="ms-extra" href="assets/games/bai-1-luyen-tap.html" target="_blank" rel="noopener">Chơi thêm · Phân loại 12 thẻ theo ba lượt ↗</a>
       </section>
 
-      <section id="van-dung" class="lesson-section is-hidden-step">
+      <section id="luyen-tap" class="lesson-section is-hidden-step" data-games="rain pack">
         <div class="lesson-section__header">
-          <span class="section-pill">Vận dụng</span>
-          <h2 class="lesson-section__title">Dẫn đường</h2>
+          <span class="section-pill">Hoạt động 3</span>
+          <h2 class="lesson-section__title">Luyện tập &amp; Vận dụng</h2>
         </div>
-        <div class="mission" data-game="sign">
-          <p class="ms-guide">Đọc biển và giúp Minh đến đúng nơi.</p>
-          <div class="ms-board">Đang mở trò chơi…</div>
-          <div class="ms-recap" hidden>
-            <strong>Em nhớ nhé</strong>
-            <p>Trên biển chỉ dẫn, tấm biển là vật mang tin. Chữ và mũi tên là dữ liệu. Từ đó em biết đường cần đi.</p>
-            <p><strong>Đổi vai với bạn</strong> · Chỉ vào một biển ở trường. Em nhìn thấy gì và sẽ đi theo hướng nào?</p>
+        <p>So sánh lượng mưa, rồi soạn lại ba lô khi dự báo thay đổi.</p>
+        <div class="interactive-embed">
+          <div class="interactive-embed__bar">
+            <span>Luyện tập &amp; Vận dụng · Bản tin thời tiết và ba lô dã ngoại</span>
+            <button type="button" class="lab-expand">Mở toàn màn hình ↗</button>
           </div>
+          <iframe title="Bản tin thời tiết và ba lô dã ngoại" data-max-height="3200" allowfullscreen></iframe>
         </div>
         <div class="ms-report" aria-live="polite"></div>
       </section>
@@ -121,10 +87,10 @@
     </main>
   </div>
 
-  <script src="assets/games/mission-data.js?v=3"></script>
-  <script src="assets/games/mission-scenes.js?v=3"></script>
-  <script src="assets/games/mission.js?v=3"></script>
-  <script src="assets/js/main.js?v=20261105b-lab3"></script>
+  <script src="assets/games/mission-data.js?v=4"></script>
+  <script src="assets/games/mission-scenes.js?v=4"></script>
+  <script src="assets/games/mission.js?v=4"></script>
+  <script src="assets/js/main.js?v=20261105b-lab4"></script>
   <footer class="site-footer">
     <div class="footer-inner">
       <div>

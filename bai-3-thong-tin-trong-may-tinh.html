@@ -7,7 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css?v=20261105b">
   <link rel="icon" type="image/png" href="assets/images/Logo Tu Tin.png">
-  <link rel="stylesheet" href="assets/games/mission.css?v=3">
+  <link rel="stylesheet" href="assets/games/mission.css?v=4">
 </head>
 <body>
   <header class="site-header"></header>
@@ -25,7 +25,7 @@
         <div class="objectives-box">
           <div class="objectives-box__title">Sau bài học này em sẽ</div>
           <ul>
-            <li>Dùng hai kí hiệu 0 và 1 để biểu diễn số và hình ảnh.</li>
+            <li>Dùng hai kí hiệu 0 và 1 để biểu diễn số, kí tự và hình ảnh.</li>
             <li>So sánh đơn vị và ước lượng số ảnh lưu được.</li>
           </ul>
         </div>
@@ -34,79 +34,48 @@
       <div class="lab-alert" role="status" hidden></div>
       <noscript>Em cần bật JavaScript để chơi và lưu tiến độ.</noscript>
 
-      <section id="khoi-dong" class="lesson-section">
+      <section id="khoi-dong" class="lesson-section" data-games="lamp">
         <div class="lesson-section__header">
-          <span class="section-pill">Khởi động</span>
-          <h2 class="lesson-section__title">Một bóng đèn</h2>
+          <span class="section-pill">Hoạt động 1</span>
+          <h2 class="lesson-section__title">Khởi động</h2>
         </div>
-        <div class="mission" data-game="lamp">
-          <p class="ms-guide">Chạm vào bóng để bật hoặc tắt.</p>
-          <div class="ms-board">Đang mở trò chơi…</div>
-          <div class="ms-recap" hidden>
-            <strong>Em nhớ nhé</strong>
-            <p>Mỗi bit nhận một trong hai giá trị 0 hoặc 1. Máy tính dùng các dãy bit để biểu diễn số, chữ, hình ảnh và âm thanh.</p>
+        <p>Gửi một thông điệp chỉ bằng hai trạng thái sáng và tắt.</p>
+        <div class="interactive-embed">
+          <div class="interactive-embed__bar">
+            <span>Khởi động · Mật hiệu đèn</span>
+            <button type="button" class="lab-expand">Mở toàn màn hình ↗</button>
           </div>
+          <iframe title="Mật hiệu đèn" data-max-height="3200" allowfullscreen></iframe>
         </div>
       </section>
 
-      <section id="kham-pha-1" class="lesson-section is-hidden-step">
+      <section id="kham-pha" class="lesson-section is-hidden-step" data-games="halves code">
         <div class="lesson-section__header">
-          <span class="section-pill">Khám phá 1</span>
-          <h2 class="lesson-section__title">Tìm số bí mật</h2>
+          <span class="section-pill">Hoạt động 2</span>
+          <h2 class="lesson-section__title">Khám phá kiến thức</h2>
         </div>
-        <div class="mission" data-game="bits">
-          <p class="ms-guide">Mỗi lần chọn nửa chứa số cần tìm, em nhận một bit.</p>
-          <div class="ms-board">Đang mở trò chơi…</div>
-          <div class="ms-recap" hidden>
-            <strong>Em nhớ nhé</strong>
-            <p>Nửa trái nhận 0, nửa phải nhận 1. Cần 3 lần chọn cho các số 0–7, còn 0–15 cần 4 lần.</p>
+        <p>Chia đôi dãy số để tìm mã, sau đó ghép các dãy bit thành một lời nhắn.</p>
+        <div class="interactive-embed">
+          <div class="interactive-embed__bar">
+            <span>Khám phá kiến thức · Từ con số đến kí tự</span>
+            <button type="button" class="lab-expand">Mở toàn màn hình ↗</button>
           </div>
+          <iframe title="Từ con số đến kí tự" data-max-height="3200" allowfullscreen></iframe>
         </div>
       </section>
 
-      <section id="kham-pha-2" class="lesson-section is-hidden-step">
+      <section id="luyen-tap" class="lesson-section is-hidden-step" data-games="pixels disk">
         <div class="lesson-section__header">
-          <span class="section-pill">Khám phá 2</span>
-          <h2 class="lesson-section__title">Xếp ngăn bộ nhớ</h2>
+          <span class="section-pill">Hoạt động 3</span>
+          <h2 class="lesson-section__title">Luyện tập &amp; Vận dụng</h2>
         </div>
-        <div class="mission" data-game="units">
-          <p class="ms-guide">Ghép tám bit thành một byte rồi xếp các đơn vị.</p>
-          <div class="ms-board">Đang mở trò chơi…</div>
-          <div class="ms-recap" hidden>
-            <strong>Em nhớ nhé</strong>
-            <p>1 byte (B) gồm 8 bit. Từ nhỏ đến lớn là B, KB, MB, GB, TB. Khi ước lượng, mỗi bậc lớn gấp khoảng 1 000 lần bậc trước.</p>
+        <p>Khôi phục ảnh đen trắng và tính số ảnh còn có thể lưu trên thẻ.</p>
+        <div class="interactive-embed">
+          <div class="interactive-embed__bar">
+            <span>Luyện tập &amp; Vận dụng · Bức hình bí mật và thẻ nhớ</span>
+            <button type="button" class="lab-expand">Mở toàn màn hình ↗</button>
           </div>
-        </div>
-      </section>
-
-      <section id="luyen-tap" class="lesson-section is-hidden-step">
-        <div class="lesson-section__header">
-          <span class="section-pill">Luyện tập</span>
-          <h2 class="lesson-section__title">Bưu thiếp bit</h2>
-        </div>
-        <div class="mission" data-game="pixels">
-          <p class="ms-guide">Đọc từ trái sang phải. Đen là 1, trắng là 0.</p>
-          <div class="ms-board">Đang mở trò chơi…</div>
-          <div class="ms-recap" hidden>
-            <strong>Em nhớ nhé</strong>
-            <p>Nối mã từng hàng từ trên xuống để có mã cả ảnh. Một ảnh đen trắng 8 × 8, mỗi ô một bit, cần 64 bit cho phần điểm ảnh.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="van-dung" class="lesson-section is-hidden-step">
-        <div class="lesson-section__header">
-          <span class="section-pill">Vận dụng</span>
-          <h2 class="lesson-section__title">Thẻ nhớ đi chơi</h2>
-        </div>
-        <div class="mission" data-game="storage">
-          <p class="ms-guide">Dùng 1 GB xấp xỉ 1 000 MB để tính nhẩm.</p>
-          <div class="ms-board">Đang mở trò chơi…</div>
-          <div class="ms-recap" hidden>
-            <strong>Em nhớ nhé</strong>
-            <p>Đưa về cùng đơn vị rồi lấy dung lượng trống chia cho dung lượng một ảnh. Kết quả chỉ là ước lượng.</p>
-            <p><strong>Đổi vai với bạn</strong> · Mở This PC trên máy tính. Em đọc thấy ổ đĩa nào còn nhiều chỗ trống nhất?</p>
-          </div>
+          <iframe title="Bức hình bí mật và thẻ nhớ" data-max-height="3200" allowfullscreen></iframe>
         </div>
         <div class="ms-report" aria-live="polite"></div>
       </section>
@@ -118,10 +87,10 @@
     </main>
   </div>
 
-  <script src="assets/games/mission-data.js?v=3"></script>
-  <script src="assets/games/mission-scenes.js?v=3"></script>
-  <script src="assets/games/mission.js?v=3"></script>
-  <script src="assets/js/main.js?v=20261105b-lab3"></script>
+  <script src="assets/games/mission-data.js?v=4"></script>
+  <script src="assets/games/mission-scenes.js?v=4"></script>
+  <script src="assets/games/mission.js?v=4"></script>
+  <script src="assets/js/main.js?v=20261105b-lab4"></script>
   <footer class="site-footer">
     <div class="footer-inner">
       <div>

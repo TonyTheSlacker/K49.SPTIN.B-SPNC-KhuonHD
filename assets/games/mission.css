@@ -1,138 +1,35 @@
-/* Scoped to lessons 1–5. Keep the shared rail and navigation. */
-[data-lab] { min-width:0; --ms-ink:#193654; --ms-blue:#08689e; --ms-line:#bfdced }
-[data-lab] [hidden] { display:none !important }
-[data-lab] .lesson-section__header { flex-wrap:wrap; gap:.65rem }
-[data-lab] .lesson-section__header h2 { margin:0 }
-.ms-state { display:block; color:#456578; font-weight:700; font-size:.8rem; line-height:1.4 }
-.kid-step-pill.is-done .ms-state { color:#07664b }
-.mission,.ms-report,.lab-alert { color:var(--ms-ink); font-size:1.08rem; line-height:1.5; overflow-wrap:anywhere }
-.mission .ms-guide { margin:.5rem 0 .75rem; color:#405875 }
-.ms-board,.ms-stage,.ms-report { display:grid; gap:.85rem; grid-template-columns:minmax(0,1fr) }
-.ms-tools,.ms-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.55rem }
-.ms-tools { justify-content:space-between; color:var(--ms-blue); font-size:1rem }
-.ms-actions { justify-content:center }
-.ms-actions:empty,.ms-outcome:empty { display:none }
-[data-lab] :is(.ms-board,.ms-report,.lab-alert,.ms-probe) button {
-  min-height:46px; padding:.55rem .9rem; background:white; color:var(--ms-ink);
-  border:2px solid var(--ms-line); border-radius:14px; box-shadow:0 3px 0 var(--ms-line);
-  font:inherit; font-weight:800; line-height:1.35; cursor:pointer; max-width:100%;
-  touch-action:manipulation; overflow-wrap:anywhere
+/* Lesson shell. Game styles live in the individual frames. */
+[data-lab] {min-width:0}
+[data-lab] [hidden] {display:none!important}
+[data-lab] .lesson-section__header {flex-wrap:wrap;gap:.65rem}
+[data-lab] .lesson-section__header h2 {margin:0}
+[data-lab] .interactive-embed__bar {gap:.35rem .8rem}
+.lab-expand,.ms-report button,.lab-alert button {
+  font:inherit;font-weight:800;background:transparent;color:#076eac;cursor:pointer;
+  padding:.35rem 0;border:0;min-height:44px
 }
-[data-lab] .ms-board .ms-tools button { color:var(--ms-blue); font-size:.96rem }
-[data-lab] .ms-board button.ms-primary {
-  background:var(--ms-blue); color:white; border-color:#09588a; box-shadow:0 3px #084e7a
+.lab-expand:hover,.ms-report button:hover {text-decoration:underline}
+.ms-state {display:block;color:#44617c;font-size:.82rem;line-height:1.5}
+.kid-step-pill.is-done .ms-state {color:#076345}
+.ms-report,.lab-alert {border-radius:16px;padding:1rem;background:#eff8fe;line-height:1.55;overflow-wrap:anywhere}
+.lab-alert,[data-lab] [role=alert] {color:#8b331d;background:#fff1e4}
+.ms-report summary {cursor:pointer;font-weight:800;color:#165a85}
+.ms-report button {display:block}
+[data-lab] #btn-finish-lesson-kid:disabled {opacity:.65;cursor:default}
+[data-lab] .interactive-embed:is(:fullscreen,.expanded) {
+  position:fixed;inset:0;z-index:10000;overflow:auto;background:white;margin:0;
+  width:100%;height:100%;overscroll-behavior:contain
 }
-[data-lab] .ms-board button:is(.ms-right,[aria-pressed=true]) {
-  color:#075441; border-color:#128867; background:#ddf9ef; box-shadow:0 3px #128867
-}
-[data-lab] button:disabled { cursor:default; box-shadow:none }
-[data-lab] #btn-finish-lesson-kid:disabled { background:#e3ebef; color:#435b69; border-color:#c3d2db }
-[data-lab] :is(button,a,summary):focus-visible { outline:3px solid #9b5100; outline-offset:4px }
-@media (hover:hover) {
-  [data-lab] .ms-board button:enabled:hover { border-color:#137cb6; box-shadow:0 3px #137cb6 }
-}
-.ms-prompt { font-size:clamp(1.15rem,2.2vw,1.4rem); font-weight:800; line-height:1.35; scroll-margin-top:10rem }
-.ms-prompt:focus,.ms-outcome:focus { outline:none }
-.ms-stage,.ms-map {
-  position:relative; border-radius:20px; border:2px solid #c6e6f6;
-  background:radial-gradient(#cce9f6 1px,transparent 1.4px) 0 0/20px 20px,#f0faff;
-  text-align:center; place-items:center; padding:1rem; gap:.6rem; font-weight:700
-}
-.ms-stage strong { font-size:1.3rem }
-.ms-stage small { font-size:.95rem }
-.ms-illustration { width:min(100%,220px); background:#173f66; border-radius:14px }
-.ms-icon { font-size:3rem; line-height:1.25 }
-.ms-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; width:100% }
-.ms-options button:last-child:nth-child(odd) { grid-column:1/-1 }
-.ms-options span { font-size:1.3em }
-.ms-hint,.ms-ok,.ms-recap,.ms-report,.lab-alert,.ms-bonus {
-  padding:.85rem 1rem; border-radius:14px; background:#fff5d6; color:#764408; font-weight:700
-}
-.ms-ok { background:#def7eb; color:#075743 }
-.ms-recap,.ms-report,.ms-bonus { margin-top:1rem; background:#eef8ff; color:var(--ms-ink) }
-.mission .ms-recap p { margin:.25rem 0; font-weight:600 }
-.ms-extra { display:inline-block; margin-top:1rem; color:var(--ms-blue); font-weight:800; text-decoration:underline }
-.ms-report summary { cursor:pointer; padding:.5rem 0 }
-.ms-report ul { padding:0; list-style:none }
-.ms-report [role=alert] { color:#9d3500 }
-.ms-sign { border:4px double white; padding:1rem; border-radius:10px; color:white; background:#0c657c }
-.ms-ticket { background:#fff9ed; border:2px dashed #cb8e3d; border-radius:12px; padding:1rem 1.5rem }
-.ms-rain { width:min(100%,30rem); border-collapse:collapse; background:#fff; color:var(--ms-ink) }
-.ms-rain caption { padding-bottom:.55rem }
-.ms-rain .lit { background:#ffefbd }
-.ms-rain th,.ms-rain td { text-align:center; padding:.35rem .2rem; border:1px solid #c6d9e8 }
-[data-lab] .ms-rain button { width:90%; padding:.4rem }
-.ms-pitch {
-  width:min(100%,25rem); min-height:150px; border-radius:8px; display:grid; grid-template-columns:1fr 1fr;
-  padding:.5rem .25rem 3rem; background:linear-gradient(90deg,transparent 49%,white 49% 51%,transparent 51%),
-  repeating-linear-gradient(0deg,#e4f9fb 0 15px,#c1e1e8 15px 17px);
-  border:5px solid #235572; border-bottom:10px solid #328763; position:relative
-}
-.ms-pitch div { align-self:center }
-.ms-pitch span { display:block; font-size:clamp(1.12rem,4vw,1.7rem) }
-.ms-pitch b { position:absolute; bottom:0; left:45%; font-size:1.6rem }
-.ms-pitch b.ms-shot { bottom:40%; left:70%; animation:ms-shot .6s ease-out }
-@keyframes ms-shot { from { bottom:0; left:45% } }
-.ms-path {
-  width:min(100%,32rem); display:grid; grid-template-columns:1fr .75fr 1.3fr .75fr 1fr;
-  position:relative; align-items:start; padding-top:1.5rem
-}
-.ms-path div span { display:block; font-size:2rem }
-.ms-path div small { font-size:.9rem; display:block }
-.ms-path b { border-bottom:4px solid #248463; padding-bottom:2px; white-space:nowrap }
-.ms-path.broken b:last-of-type { border-bottom:4px dashed #a7441a; color:#932f16 }
-.ms-path>span { position:absolute; top:0; left:87%; font-size:1.55rem; animation:ms-file 1.2s ease-out }
-.ms-path.broken>span { left:65% }
-@keyframes ms-file { from { left:4% } }
-.ms-map { width:min(100%,25rem); height:236px; margin:auto; padding:0 }
-.ms-map svg { width:100%; height:100%; stroke:#087aa6; stroke-width:1.25 }
-[data-lab] .ms-map button { position:absolute; transform:translate(-50%,-50%); width:58px; padding:.25rem; border-radius:18px }
-.ms-bits { display:flex; gap:4px; justify-content:center; width:100%; max-width:420px; margin:0 auto }
-[data-lab] .ms-bits .ms-bit {
-  display:grid; place-items:center; min-width:0; flex:1; max-width:58px; padding:0;
-  min-height:44px; background:#fff; color:#193654; border:2px solid #8ca8b8; border-radius:8px; box-shadow:none
-}
-[data-lab] .ms-bits .ms-bit.on { background:#182938; color:white; border-color:#17233a }
-[data-lab] .ms-bits .ms-bit.lit { outline:3px solid #da7600; outline-offset:1px }
-[data-lab] .ms-bits.bulbs { gap:1rem }
-[data-lab] .ms-bits.bulbs .ms-bit { max-width:100px; min-height:90px }
-.bulbs span { font-size:2rem }
-.ms-bonus { text-align:center }
-.ms-bonus .ms-bits { margin:.35rem auto }
+[data-lab] .interactive-embed:is(:fullscreen,.expanded) .interactive-embed__bar {position:sticky;top:0;z-index:1;border-radius:0}
+[data-lab] .interactive-embed:is(:fullscreen,.expanded) iframe {border-radius:0;min-height:calc(100% - 4rem)}
+body:has(.interactive-embed.expanded) {overflow:hidden}
+body:has(.interactive-embed.expanded) [data-lab] .lesson-section {transform:none;animation:none;overflow:visible}
 @media(max-width:640px) {
-  [data-lab] .lesson-section { padding:1rem .75rem }
-  [data-lab] .lesson-section__header { padding-bottom:.75rem; margin-bottom:.75rem }
-  .ms-stage,.ms-bonus { padding:.75rem .4rem }
-  .ms-tools,.ms-actions { gap:.5rem }
-  [data-lab] .ms-board button { padding:.55rem .65rem }
-  .ms-options { grid-template-columns:1fr; gap:.6rem }
-  [data-game=goal] .ms-options { grid-template-columns:1fr 1fr }
-  .ms-bits { gap:3px }
-  .ms-stage strong { font-size:1.12rem }
-  .ms-path div small { font-size:.8rem }
-  .ms-report { padding:.65rem }
-  .ms-tools strong { display:block }
+  [data-lab] .interactive-embed {margin-inline:-.6rem}
+  [data-lab] .interactive-embed__bar {padding:.55rem .7rem}
+  [data-lab] .interactive-embed:is(:fullscreen,.expanded) {margin:0}
+  [data-lab] .interactive-embed:is(:fullscreen,.expanded) .interactive-embed__bar span {display:none}
 }
 @media(prefers-reduced-motion:reduce) {
-  .ms-path>span,.ms-pitch b.ms-shot { animation:none }
-}
-.ms-probe { margin:1rem 0; padding:.8rem; border:2px solid var(--ms-line); border-radius:14px }
-.ms-probe summary { color:var(--ms-blue); font-weight:800; cursor:pointer }
-.ms-probe div { margin-top:.8rem }
-.ms-report small { font-size:.96rem; font-weight:600 }
-.ms-map+div { text-align:center }
-[data-lab] .ms-board button:disabled:not(.ms-right) { box-shadow:none }
-[data-lab] .ms-tools strong { white-space:normal }
-@media(max-width:420px) {
-  .ms-actions { gap:.5rem }
-  [data-lab] .ms-board .ms-tools button { padding:.45rem .6rem }
-  [data-lab] .ms-map button { width:52px }
-}
-.ms-byte { display:grid; width:min(100%,22rem); grid-template-columns:repeat(4,minmax(0,1fr)); gap:.7rem }
-[data-lab] .ms-board .ms-byte button { padding:.4rem .1rem }
-.ms-world { display:flex; justify-content:center; align-items:center; color:#08799a; width:100%; font-size:clamp(.7rem,2vw,1.2rem) }
-.ms-world .ms-illustration { width:min(39%,180px) }
-.ms-world span { font-size:1.8em }
-@media (prefers-reduced-motion:reduce) {
-  [data-lab] .lesson-section { animation:none }
+  [data-lab] .lesson-section {animation:none}
 }

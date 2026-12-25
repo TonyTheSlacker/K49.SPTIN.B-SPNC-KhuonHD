@@ -7,7 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css?v=20261105b">
   <link rel="icon" type="image/png" href="assets/images/Logo Tu Tin.png">
-  <link rel="stylesheet" href="assets/games/mission.css?v=3">
+  <link rel="stylesheet" href="assets/games/mission.css?v=4">
 </head>
 <body>
   <header class="site-header"></header>
@@ -34,79 +34,48 @@
       <div class="lab-alert" role="status" hidden></div>
       <noscript>Em cần bật JavaScript để chơi và lưu tiến độ.</noscript>
 
-      <section id="khoi-dong" class="lesson-section">
+      <section id="khoi-dong" class="lesson-section" data-games="roads">
         <div class="lesson-section__header">
-          <span class="section-pill">Khởi động</span>
-          <h2 class="lesson-section__title">Máy in im lặng</h2>
+          <span class="section-pill">Hoạt động 1</span>
+          <h2 class="lesson-section__title">Khởi động</h2>
         </div>
-        <div class="mission" data-game="repair">
-          <p class="ms-guide">Theo dõi đường đi của tệp và nối lại chỗ bị đứt.</p>
-          <div class="ms-board">Đang mở trò chơi…</div>
-          <div class="ms-recap" hidden>
-            <strong>Em nhớ nhé</strong>
-            <p>Muốn in qua mạng, máy tính phải liên lạc được với máy in đã chia sẻ.</p>
+        <p>Tìm đường đưa sách đến trường khi một đoạn đường đang sửa.</p>
+        <div class="interactive-embed">
+          <div class="interactive-embed__bar">
+            <span>Khởi động · Đường đến trường</span>
+            <button type="button" class="lab-expand">Mở toàn màn hình ↗</button>
           </div>
+          <iframe title="Đường đến trường" data-max-height="3200" allowfullscreen></iframe>
         </div>
       </section>
 
-      <section id="kham-pha-1" class="lesson-section is-hidden-step">
+      <section id="kham-pha" class="lesson-section is-hidden-step" data-games="printer devices">
         <div class="lesson-section__header">
-          <span class="section-pill">Khám phá 1</span>
-          <h2 class="lesson-section__title">Một máy in cho cả lớp</h2>
+          <span class="section-pill">Hoạt động 2</span>
+          <h2 class="lesson-section__title">Khám phá kiến thức</h2>
         </div>
-        <div class="mission" data-game="printer">
-          <p class="ms-guide">Giúp các bạn dùng chung máy in và gửi bài cho nhau.</p>
-          <div class="ms-board">Đang mở trò chơi…</div>
-          <div class="ms-recap" hidden>
-            <strong>Em nhớ nhé</strong>
-            <p>Mạng máy tính kết nối các máy tính và thiết bị để trao đổi dữ liệu, dùng chung tài nguyên.</p>
+        <p>Thử in qua mạng và tìm vai trò của từng thành phần trong mạng.</p>
+        <div class="interactive-embed">
+          <div class="interactive-embed__bar">
+            <span>Khám phá kiến thức · Phòng máy dùng chung</span>
+            <button type="button" class="lab-expand">Mở toàn màn hình ↗</button>
           </div>
+          <iframe title="Phòng máy dùng chung" data-max-height="3200" allowfullscreen></iframe>
         </div>
       </section>
 
-      <section id="kham-pha-2" class="lesson-section is-hidden-step">
+      <section id="luyen-tap" class="lesson-section is-hidden-step" data-games="wifi network">
         <div class="lesson-section__header">
-          <span class="section-pill">Khám phá 2</span>
-          <h2 class="lesson-section__title">Kho thiết bị</h2>
+          <span class="section-pill">Hoạt động 3</span>
+          <h2 class="lesson-section__title">Luyện tập &amp; Vận dụng</h2>
         </div>
-        <div class="mission" data-game="devices">
-          <p class="ms-guide">Đưa từng món về đúng nhóm.</p>
-          <div class="ms-board">Đang mở trò chơi…</div>
-          <div class="ms-recap" hidden>
-            <strong>Em nhớ nhé</strong>
-            <p>Mạng gồm thiết bị đầu cuối, thiết bị kết nối (kể cả đường truyền) và phần mềm mạng.</p>
+        <p>Chọn cách kết nối phù hợp rồi tự thiết kế mạng cho năm máy tính.</p>
+        <div class="interactive-embed">
+          <div class="interactive-embed__bar">
+            <span>Luyện tập &amp; Vận dụng · Kĩ sư mạng của lớp</span>
+            <button type="button" class="lab-expand">Mở toàn màn hình ↗</button>
           </div>
-        </div>
-      </section>
-
-      <section id="luyen-tap" class="lesson-section is-hidden-step">
-        <div class="lesson-section__header">
-          <span class="section-pill">Luyện tập</span>
-          <h2 class="lesson-section__title">Tìm đường cho tệp</h2>
-        </div>
-        <div class="mission" data-game="route">
-          <p class="ms-guide">Chọn cách kết nối phù hợp với nơi em làm việc.</p>
-          <div class="ms-board">Đang mở trò chơi…</div>
-          <div class="ms-recap" hidden>
-            <strong>Em nhớ nhé</strong>
-            <p>Tuỳ thiết bị và điều kiện, em có thể dùng cáp hoặc Wi-Fi. Không dây thuận tiện khi di chuyển trong vùng phủ sóng.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="van-dung" class="lesson-section is-hidden-step">
-        <div class="lesson-section__header">
-          <span class="section-pill">Vận dụng</span>
-          <h2 class="lesson-section__title">Nối năm máy</h2>
-        </div>
-        <div class="mission" data-game="network">
-          <p class="ms-guide">Nối các máy rồi thử gửi tin từ A.</p>
-          <div class="ms-board">Đang mở trò chơi…</div>
-          <div class="ms-recap" hidden>
-            <strong>Em nhớ nhé</strong>
-            <p>Đây là mô hình đường liên lạc. Có nhiều sơ đồ đúng nếu mọi máy đều liên lạc được. Ngoài thực tế, mạng thường có thiết bị kết nối trung gian.</p>
-            <p><strong>Đổi vai với bạn</strong> · Thử tháo một đường nối. Máy nào mất liên lạc? Em có thể nối lại theo cách khác không?</p>
-          </div>
+          <iframe title="Kĩ sư mạng của lớp" data-max-height="3200" allowfullscreen></iframe>
         </div>
         <div class="ms-report" aria-live="polite"></div>
       </section>
@@ -118,10 +87,10 @@
     </main>
   </div>
 
-  <script src="assets/games/mission-data.js?v=3"></script>
-  <script src="assets/games/mission-scenes.js?v=3"></script>
-  <script src="assets/games/mission.js?v=3"></script>
-  <script src="assets/js/main.js?v=20261105b-lab3"></script>
+  <script src="assets/games/mission-data.js?v=4"></script>
+  <script src="assets/games/mission-scenes.js?v=4"></script>
+  <script src="assets/games/mission.js?v=4"></script>
+  <script src="assets/js/main.js?v=20261105b-lab4"></script>
   <footer class="site-footer">
     <div class="footer-inner">
       <div>

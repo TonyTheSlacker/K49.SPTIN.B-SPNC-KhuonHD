@@ -504,7 +504,7 @@ function upgradeKidFriendlyLayout() {
   let lab;
   if (labId) {
     document.getElementById('btn-finish-lesson-kid').disabled = true;
-    if (window.createTinHocLab && window.TinHocScenes && window.TinHocMissions && window.TinHocChecks) {
+    if (window.createTinHocLab && window.TinHocScenes && window.TinHocMissions) {
       const id = currentLesson.id;
       lab = window.createTinHocLab({
         root: mainEl, sections, pills: pillButtons,
@@ -631,7 +631,7 @@ function upgradeKidFriendlyLayout() {
     if (authModalEl && !authModalEl.hidden) return;
     const activeEl = document.activeElement;
     if (['INPUT', 'TEXTAREA', 'SELECT', 'VIDEO', 'AUDIO'].includes(activeEl?.tagName) || activeEl?.isContentEditable) return;
-    if (showAllMode) return;
+    if (showAllMode || (labId && (document.fullscreenElement || mainEl.querySelector('.interactive-embed.expanded')))) return;
     if (e.key === 'ArrowRight' && activeStepIndex < sections.length - 1) {
       updateStepView(activeStepIndex + 1, true);
     } else if (e.key === 'ArrowLeft' && activeStepIndex > 0) {

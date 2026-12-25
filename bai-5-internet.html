@@ -7,7 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css?v=20261105b">
   <link rel="icon" type="image/png" href="assets/images/Logo Tu Tin.png">
-  <link rel="stylesheet" href="assets/games/mission.css?v=3">
+  <link rel="stylesheet" href="assets/games/mission.css?v=4">
 </head>
 <body>
   <header class="site-header"></header>
@@ -34,79 +34,48 @@
       <div class="lab-alert" role="status" hidden></div>
       <noscript>Em cần bật JavaScript để chơi và lưu tiến độ.</noscript>
 
-      <section id="khoi-dong" class="lesson-section">
+      <section id="khoi-dong" class="lesson-section" data-games="ticket">
         <div class="lesson-section__header">
-          <span class="section-pill">Khởi động</span>
-          <h2 class="lesson-section__title">Chuyến tàu của An</h2>
+          <span class="section-pill">Hoạt động 1</span>
+          <h2 class="lesson-section__title">Khởi động</h2>
         </div>
-        <div class="mission" data-game="ticket">
-          <p class="ms-guide">Giúp mẹ An xem giờ tàu ngay tại nhà.</p>
-          <div class="ms-board">Đang mở trò chơi…</div>
-          <div class="ms-recap" hidden>
-            <strong>Em nhớ nhé</strong>
-            <p>Internet liên kết các mạng máy tính trên toàn thế giới. Web là một dịch vụ trên Internet.</p>
+        <p>Giúp mẹ An tìm chuyến tàu và chọn hai ghế cạnh nhau trên sơ đồ đặt vé mô phỏng.</p>
+        <div class="interactive-embed">
+          <div class="interactive-embed__bar">
+            <span>Khởi động · Hai vé về quê</span>
+            <button type="button" class="lab-expand">Mở toàn màn hình ↗</button>
           </div>
+          <iframe title="Hai vé về quê" data-max-height="3200" allowfullscreen></iframe>
         </div>
       </section>
 
-      <section id="kham-pha-1" class="lesson-section is-hidden-step">
+      <section id="kham-pha" class="lesson-section is-hidden-step" data-games="world traits">
         <div class="lesson-section__header">
-          <span class="section-pill">Khám phá 1</span>
-          <h2 class="lesson-section__title">Nối các mạng</h2>
+          <span class="section-pill">Hoạt động 2</span>
+          <h2 class="lesson-section__title">Khám phá kiến thức</h2>
         </div>
-        <div class="mission" data-game="world">
-          <p class="ms-guide">Kết nối các mạng trên bản đồ rồi khám phá từng đặc điểm.</p>
-          <div class="ms-board">Đang mở trò chơi…</div>
-          <div class="ms-recap" hidden>
-            <strong>Em nhớ nhé</strong>
-            <p>Internet có tính toàn cầu, tính tương tác, tính dễ tiếp cận và không có chủ sở hữu duy nhất.</p>
+        <p>Tìm đường đi của tin nhắn giữa hai mạng và khám phá bốn đặc điểm của Internet.</p>
+        <div class="interactive-embed">
+          <div class="interactive-embed__bar">
+            <span>Khám phá kiến thức · Lớp học xuyên biên giới</span>
+            <button type="button" class="lab-expand">Mở toàn màn hình ↗</button>
           </div>
+          <iframe title="Lớp học xuyên biên giới" data-max-height="3200" allowfullscreen></iframe>
         </div>
       </section>
 
-      <section id="kham-pha-2" class="lesson-section is-hidden-step">
+      <section id="luyen-tap" class="lesson-section is-hidden-step" data-games="services mail">
         <div class="lesson-section__header">
-          <span class="section-pill">Khám phá 2</span>
-          <h2 class="lesson-section__title">Bưu cục Internet</h2>
+          <span class="section-pill">Hoạt động 3</span>
+          <h2 class="lesson-section__title">Luyện tập &amp; Vận dụng</h2>
         </div>
-        <div class="mission" data-game="services">
-          <p class="ms-guide">Đưa từng hoạt động về đúng nhóm theo mục đích chính.</p>
-          <div class="ms-board">Đang mở trò chơi…</div>
-          <div class="ms-recap" hidden>
-            <strong>Em nhớ nhé</strong>
-            <p>Internet giúp học tập, làm việc, giải trí, mua sắm và giao tiếp. Nhiều hoạt động vẫn cần thực hiện trực tiếp.</p>
+        <p>Chọn dịch vụ phù hợp rồi gửi một bài tập qua hộp thư mô phỏng.</p>
+        <div class="interactive-embed">
+          <div class="interactive-embed__bar">
+            <span>Luyện tập &amp; Vận dụng · Hộp thư lớp 6A</span>
+            <button type="button" class="lab-expand">Mở toàn màn hình ↗</button>
           </div>
-        </div>
-      </section>
-
-      <section id="luyen-tap" class="lesson-section is-hidden-step">
-        <div class="lesson-section__header">
-          <span class="section-pill">Luyện tập</span>
-          <h2 class="lesson-section__title">Ai hiểu Internet hơn?</h2>
-        </div>
-        <div class="mission" data-game="internet">
-          <p class="ms-guide">Chọn đặc điểm nổi bật trong từng tình huống.</p>
-          <div class="ms-board">Đang mở trò chơi…</div>
-          <div class="ms-recap" hidden>
-            <strong>Em nhớ nhé</strong>
-            <p>Wi-Fi có thể chỉ kết nối các thiết bị trong mạng nội bộ. Muốn truy cập Internet, mạng cần có đường kết nối đến nhà cung cấp dịch vụ.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="van-dung" class="lesson-section is-hidden-step">
-        <div class="lesson-section__header">
-          <span class="section-pill">Vận dụng</span>
-          <h2 class="lesson-section__title">Gửi vé cho bà</h2>
-        </div>
-        <div class="mission" data-game="send">
-          <p class="ms-guide">Chọn cách gửi vé giả lập an toàn cho bà.</p>
-          <div class="ms-board">Đang mở trò chơi…</div>
-          <div class="ms-recap" hidden>
-            <strong>Em nhớ nhé</strong>
-            <p>Kiểm tra nguồn, chọn đúng người nhận và giữ kín mã vé. Không nhập thông tin thật vào trò chơi.</p>
-            <p><strong>Đổi vai với bạn</strong> · Khi em học trực tuyến với bạn ở nước khác, chi tiết nào thể hiện tính toàn cầu? Chi tiết nào thể hiện tính tương tác?</p>
-          </div>
+          <iframe title="Hộp thư lớp 6A" data-max-height="3200" allowfullscreen></iframe>
         </div>
         <div class="ms-report" aria-live="polite"></div>
       </section>
@@ -118,10 +87,10 @@
     </main>
   </div>
 
-  <script src="assets/games/mission-data.js?v=3"></script>
-  <script src="assets/games/mission-scenes.js?v=3"></script>
-  <script src="assets/games/mission.js?v=3"></script>
-  <script src="assets/js/main.js?v=20261105b-lab3"></script>
+  <script src="assets/games/mission-data.js?v=4"></script>
+  <script src="assets/games/mission-scenes.js?v=4"></script>
+  <script src="assets/games/mission.js?v=4"></script>
+  <script src="assets/js/main.js?v=20261105b-lab4"></script>
   <footer class="site-footer">
     <div class="footer-inner">
       <div>

@@ -10,7 +10,7 @@ const settle = ()=>new Promise(resolve=>setImmediate(resolve));
 const paths = readdirSync('.').filter(f=>/^bai-[1-5]-.*\.html$/.test(f)).sort();
 assert.equal(paths.length,5);
 const ids = new Set();
-let total=0;
+
 
 async function load(file,user=null,storage=new Map()) {
   const {document,Event,CustomEvent,EventTarget}=parseHTML(read(file));
@@ -35,7 +35,7 @@ async function load(file,user=null,storage=new Map()) {
     return {ok,status:ok?200:503,headers:{get:()=>'application/json'},json:async()=>data};
   }
   const context=vm.createContext({window,document,Event,CustomEvent,localStorage,fetch,
-    console,setTimeout,clearTimeout,requestAnimationFrame:fn=>fn()});
+    console,setTimeout,clearTimeout,innerHeight:900,requestAnimationFrame:fn=>fn()});
   const scripts=[...document.querySelectorAll('script[src]')].map(t=>t.getAttribute('src').split('?')[0]);
   assert.equal(scripts.filter(x=>x.endsWith('/mission.js')).length,1);
   assert.equal(document.querySelectorAll('link[href*="mission.css"]').length,1);
@@ -44,119 +44,148 @@ async function load(file,user=null,storage=new Map()) {
   await settle();
   const find=selector=>document.querySelector(selector);
   const steps=[...document.querySelectorAll('.lesson-section')];
-  assert.equal(steps.length,5);
-  for(const a of document.querySelectorAll('a[href]')) {
-    const href=a.getAttribute('href');
-    if(href.startsWith('#')) assert.ok(document.getElementById(href.slice(1)),href);
-    if(href.startsWith('assets/games/') || href.startsWith('bai-')) assert.ok(existsSync(href),href);
-  }
+  assert.equal(steps.length,3);
+  assert.equal(document.querySelectorAll('iframe').length,3);
+  assert.equal(document.querySelectorAll('.lab-expand').length,3);
+  assert.doesNotMatch(document.body.textContent,/Chơi thêm|Nghe đọc/i);
+  const frames=steps.map(sec=>{
+    const frame=sec.querySelector('iframe');
+    const doc=parseHTML(frame.srcdoc).document;
+    doc.defaultView.HTMLElement.prototype.scrollIntoView=()=>{};
+    assert.ok(existsSync(doc.querySelector('link').getAttribute('href').split('?')[0]));
+    Object.defineProperty(frame,'contentDocument',{value:doc});
+    frame.dispatchEvent(new Event('load'));
+    return doc;
+  });
   const go=i=>find(`[data-step-idx="${i}"]`).click();
-  const button=(i,action)=>steps[i].querySelector(`[data-do="${action}"]`);
-  const click=(i,action)=>{
-    const b=button(i,action);
-    assert.ok(b && !b.disabled,`${file} step ${i+1} ${action}`);
-    b.click();
-  };
   const finish=find('#btn-finish-lesson-kid');
-  return {window,steps,go,button,click,finish,find,api,storage,context};
+  return {window,steps,go,frames,finish,find,api,storage,context,Event};
 }
 
+// Solve by operating rendered controls, including input, reloading and switching tabs.
+const solutions={
+  street:'0-2',
+  sail:'0-2 n1=160',
+  rain:'0-1 1-2',
+  pack:'toggle-0 toggle-2 check toggle-2 toggle-1',
+  goal:'move-0 check move-1',
+  computer:'tool-0 tool-1 tool-2 tool-3',
+  score:'n0=3 n1=1 n2=2 n3=4 calc-0 save-0',
+  lamp:'bit-0 bit-2',
+  halves:'half-1 half-0 half-1 check half-1 half-1 half-0 half-1',
+  code:'bit-2 bit-7',
+  pixels:'bit-0 bit-3 bit-4 bit-7 bit-9 bit-14 bit-19 bit-20',
+  disk:'n0=1333 check n0=1000',
+  roads:'node-2 node-4 node-3',
+  printer:'node-0 node-3 node-1 node-3 node-2 node-3',
+  wifi:'0-0 1-1 2-1 3-0',
+  network:'node-0 node-5 node-1 node-6 node-2 node-6 node-3 node-5 node-4 node-6 node-5 node-6',
+  ticket:'0-1 seat-6 seat-7',
+  world:'node-1 node-2 node-3 node-4',
+  mail:'0-1 1-0 toggle-0 toggle-2'
+};
 for(const [l,file] of paths.entries()) {
   const user=l===1?{id:7,role:'student',fullName:'Test'}:null;
-  const {window,steps,go,button,click,finish,find,api,storage,context}=await load(file,user);
-  const before=find('.ms-probe');
-  assert.ok(!before.hidden);
-  before.querySelector('button').click();
-  assert.ok(before.querySelector('button').disabled);
-  go(4);
+  const {window,steps,go,frames,finish,find,api,storage,context,Event}=await load(file,user);
+  go(2);
   assert.ok(finish.disabled);
-  for(const j of [1,2,3]) assert.equal(find(`[data-step-idx="${j}"] .ms-state`).textContent,'Chưa xem');
   assert.ok(!find('.kid-step-pill.is-done'));
-  go(0);
-  api.blocked=true;
-  click(0,'hint');
-  assert.equal(find('.lab-alert').hidden,false);
-  api.blocked=false;
-  find('[data-do="retry"]').click();
-  assert.equal(find('.lab-alert').hidden,true);
-
-  for(const [i,section] of steps.entries()) {
+  find('[data-resume]').click();
+  assert.ok(!steps[0].classList.contains('is-hidden-step'));
+  find('.lab-expand').click();
+  await settle();
+  assert.ok(find('.expanded'));
+  find('.lab-expand').click();
+  assert.ok(!find('.expanded'));
+  for(const [i,section] of steps.entries()){
     go(i);
     assert.equal(steps.filter(s=>!s.classList.contains('is-hidden-step')).length,1);
-    assert.ok(!section.classList.contains('is-hidden-step'));
-    const id=section.querySelector('.mission').dataset.game;
-    assert.ok(!ids.has(id));
-    ids.add(id);
-    const items=window.TinHocMissions[id];
-    assert.ok(items?.length && section.querySelector('.ms-prompt')?.textContent);
-    const act=a=>click(i,a);
-    for(const [j,q] of items.entries()) {
-      if(j>0) act('next');
-      total++;
-      if(id==='world') act('open');
-      if(q.options) {
-        const right=q.options.indexOf(q.answer);
-        if(j===0) {
-          act('pick-'+((right+1)%q.options.length));
-          assert.ok(section.querySelector('.ms-hint')?.textContent);
-          assert.ok(!button(i,'next'));
-        }
-        act('pick-'+right);
-      } else if(q.kind==='network') {
-        act('node-A');act('node-B');act('check');
-        assert.ok(!button(i,'next'));
-        act('undo');
-        for(const edge of j===0?['AB','BC']:['AB','BC','CD','DE','EA']) {
-          for(const node of edge) act('node-'+node);
-        }
-        act('check');
-      } else if(q.kind==='bits') {
-        for(const bit of q.answer) act('half-'+bit);
-      } else if(q.kind==='order') {
-        act('unit-2');
-        q.answer.forEach((_,n)=>act('unit-'+n));
-      } else {
-        const answer=q.kind==='byte'?'11111111':q.answer;
-        for(const [n,v] of [...answer].entries()) {
-          if((button(i,'bit-'+n).getAttribute('aria-pressed')==='true')!==(v==='1')) act('bit-'+n);
-        }
-        if(q.kind==='pixels' && j===1) {
-          const resumed=await load(file,user,storage);
-          assert.ok(!resumed.steps[i].classList.contains('is-hidden-step'));
-          resumed.click(i,'check');
-          assert.ok(resumed.button(i,'next'));
-        }
-        act('check');
+    const doc=frames[i];
+    const act=action=>{
+      if(action.includes('=')) {
+        const [key,value]=action.slice(1).split('=');
+        const field=doc.querySelector(`[data-num="${key}"]`);
+        field.valueAsNumber=Number(value);
+        field.setCustomValidity=()=>{};
+        field.dispatchEvent(new Event('input',{bubbles:true}));
+        return;
       }
-      assert.ok(section.querySelector('.ms-ok')?.textContent,`${id} ${j}`);
+      const button=doc.querySelector(`[data-act="${action}"]`);
+      assert.ok(button && !button.disabled,file+' '+action);
+      button.click();
+    };
+    for(const [tab,id] of section.dataset.games.split(' ').entries()){
+      if(tab)act('tab-1');
+      assert.ok(!ids.has(id));
+      ids.add(id);
+      const game=window.TinHocMissions[id];
+      assert.equal(doc.querySelector('h1').textContent,game.title);
+      assert.ok(finish.disabled);
+      act('check');
+      assert.ok(doc.querySelector('.feedback.error')?.textContent,id);
+      api.blocked=true;
+      act('hint');
+      assert.ok(!find('.lab-alert').hidden);
+      api.blocked=false;
+      find('.lab-alert button').click();
+      assert.ok(find('.lab-alert').hidden);
+      act('reset');
+      if(game.groups) {
+        let n=0;
+        for(const [g,row] of game.rows.entries())for(const item of row){
+          if(!n){
+            const drag=new Event('dragstart',{bubbles:true});
+            drag.dataTransfer={setData(){}};
+            doc.querySelector('[data-act=card-0]').dispatchEvent(drag);
+            doc.querySelector('[data-drop="0"]').dispatchEvent(new Event('drop',{bubbles:true}));
+          } else {
+            act('card-'+n);act('group-'+g);
+          }
+          n++;
+        }
+      } else {
+        const actions=solutions[id].split(' ');
+        if(id==='network') {
+          act('node-0');act('node-1');
+          assert.match(doc.querySelector('.feedback').textContent,/chuyển mạch/);
+          act('node-1');act('node-5');act('undo-0');
+        }
+        for(const a of actions)act(a);
+      }
+      if(id==='score'){
+        act('n0=2');
+        act('check');
+        assert.ok(doc.querySelector('.feedback.error'));
+        for(const action of ['n0=3','calc-0','save-0'])act(action);
+      }
+      if(id==='pixels'||id==='score'){
+        const resumed=await load(file,user,storage);
+        assert.equal(resumed.frames[i].querySelector('h1').textContent,game.title);
+        resumed.frames[i].querySelector('[data-act=check]').click();
+        assert.ok(resumed.frames[i].querySelector('.feedback.ok'));
+      }
+      act('check');
+      assert.equal(doc.querySelector('.feedback.ok')?.textContent,'✓ '+game.lesson,id);
+      if(!i){
+        act('reset');
+        assert.ok(find('[data-step-idx="0"].is-done'));
+      }
     }
-    assert.equal(section.querySelector('.ms-recap').hidden,false);
     assert.ok(find(`[data-step-idx="${i}"]`).classList.contains('is-done'));
-    if(i<4) assert.ok(finish.disabled);
-    if(id==='pixels'||id==='lamp') act('expand');
   }
   assert.ok(!finish.disabled);
-  const probes=steps[4].querySelectorAll('.ms-probe');
-  assert.equal(probes.length,2);
-  for(const probe of probes) {
-    assert.ok(!probe.hidden);
-    probe.querySelector('button').click();
-    assert.ok(probe.querySelector('button').disabled);
-  }
   if(user) {
     api.fail=true;
     finish.click();finish.click();
     await settle();
     assert.equal(api.calls,1);
-    assert.ok(find('.ms-report [role=alert]') && !finish.disabled);
+    assert.ok(find('.ms-report [role=alert]')&&!finish.disabled);
     api.fail=false;
   }
   finish.click();
   await settle();
   assert.ok(finish.disabled);
   assert.equal(api.calls,user?2:0);
-  click(4,'again');
-  assert.ok(finish.disabled && find('[data-step-idx="4"].is-done'));
   if(user) {
     await vm.runInContext('applySignedInUser({id:8,role:"student"})',context);
     assert.ok(!find('.kid-step-pill.is-done'));
@@ -164,18 +193,5 @@ for(const [l,file] of paths.entries()) {
   } else assert.deepEqual(JSON.parse(storage.get('hcmue_tinhoc6_completed_lessons')),[l+1]);
   console.log('OK',file);
 }
-console.log(ids.size,'activities,',total,'rounds');
-
-const activity=parseHTML(read('assets/games/bai-1-luyen-tap.html')).document;
-vm.runInNewContext(activity.querySelector('script').textContent,{document:activity});
-for(let round=0; round<3; round++) {
-  const cards=activity.querySelectorAll('.card');
-  assert.equal(cards.length,4);
-  for(const card of cards) {
-    card.click();
-    activity.querySelector('.zone[data-bin="'+card.dataset.bin+'"]').click();
-  }
-  assert.equal(activity.querySelector('#score').textContent,String(4*(round+1)));
-  if(round<2) activity.querySelector('#next').click();
-}
-console.log('OK 3 × 4 cards');
+assert.equal(ids.size,25);
+console.log('OK',ids.size,'tasks');

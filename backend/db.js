@@ -22,6 +22,14 @@ function createTursoRepository(client) {
           args: []
         },
         {
+          sql: `CREATE TABLE IF NOT EXISTS student_google_links (
+            user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+            google_sub TEXT NOT NULL UNIQUE,
+            link_id TEXT NOT NULL UNIQUE
+          )`,
+          args: []
+        },
+        {
           sql: `CREATE TABLE IF NOT EXISTS lesson_progress (
             user_id INTEGER NOT NULL,
             lesson_id INTEGER NOT NULL,
@@ -67,11 +75,40 @@ function createTursoRepository(client) {
 
     async getUserById(id) {
       const res = await client.execute({
-        sql: `SELECT id, code, full_name, class_name, role, is_active, claimed_at, created_at, updated_at
-              FROM users WHERE id = ? LIMIT 1`,
+        sql: `SELECT u.*, g.link_id AS google_link_id
+              FROM users u LEFT JOIN student_google_links g ON g.user_id = u.id
+              WHERE u.id = ? LIMIT 1`,
         args: [Number(id)]
       });
       return res.rows[0] || null;
+    },
+
+    async getGoogleStudent(sub) {
+      const res = await client.execute({
+        sql: `SELECT u.*, g.link_id AS google_link_id
+              FROM student_google_links g JOIN users u ON u.id = g.user_id
+              WHERE g.google_sub = ? AND u.role = 'student'`,
+        args: [sub]
+      });
+      return res.rows[0] || null;
+    },
+
+    async linkGoogleStudent(sub, code, linkId) {
+      // Check the code, role and lock in the same statement as the unique insert.
+      const res = await client.execute({
+        sql: `INSERT OR IGNORE INTO student_google_links (user_id, google_sub, link_id)
+              SELECT id, ?, ? FROM users
+              WHERE code = ? AND role = 'student' AND is_active = 1`,
+        args: [sub, linkId, code]
+      });
+      return res.rowsAffected === 1;
+    },
+
+    async unlinkGoogleStudent(userId) {
+      await client.execute({
+        sql: 'DELETE FROM student_google_links WHERE user_id = ?',
+        args: [Number(userId)]
+      });
     },
 
     async createUser({ code, fullName = '', className = '', role = 'student', isActive = 1 }) {
@@ -171,9 +208,10 @@ function createTursoRepository(client) {
       const results = await client.batch([
         { sql: 'DELETE FROM lesson_progress WHERE user_id = ?', args: [id] },
         { sql: 'DELETE FROM crossword_scores WHERE user_id = ?', args: [id] },
+        { sql: 'DELETE FROM student_google_links WHERE user_id = ?', args: [id] },
         { sql: 'DELETE FROM users WHERE id = ?', args: [id] }
       ]);
-      const userDeleteResult = results[2];
+      const userDeleteResult = results[3];
       return (userDeleteResult?.rowsAffected || 0) > 0;
     },
 

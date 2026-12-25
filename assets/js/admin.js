@@ -379,6 +379,10 @@
           Đã học: <strong>${doneSet.size}/${TOTAL_LESSONS} bài</strong> ·
           Ô chữ đã chơi: <strong>${scoreMap.size}/${TOTAL_LESSONS} bài</strong>
         </p>
+        ${res.googleLinked ? `
+          <p style="margin-bottom: 0.75rem">Đã liên kết Google
+            <button type="button" class="admin-btn admin-btn--outline admin-btn--sm" id="unlinkGoogleBtn">Gỡ liên kết</button>
+          </p>` : ''}
         <div class="detail-lessons-grid">${cardsHtml}</div>
         <div style="margin-top: 1rem; display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
           <button type="button" class="admin-btn admin-btn--danger admin-btn--sm" id="resetProgressBtn">Đặt lại tiến độ &amp; điểm của em này</button>
@@ -388,6 +392,19 @@
 
       document.getElementById('closeDetailBottomBtn')?.addEventListener('click', () => {
         detailModal.hidden = true;
+      });
+      document.getElementById('unlinkGoogleBtn')?.addEventListener('click', async (e) => {
+        if (!window.confirm(`Gỡ liên kết Google của "${u.fullName || u.code}"? Em sẽ cần mã học sinh để liên kết lại. Tiến độ và điểm vẫn được giữ nguyên.`)) return;
+        const btn = e.currentTarget;
+        btn.disabled = true;
+        try {
+          await auth().apiRequest(`/api/admin/users/${u.id}/google`, { method: 'DELETE' });
+          detailModal.hidden = true;
+          showFeedback('Đã gỡ liên kết Google.', true);
+        } catch (err) {
+          btn.disabled = false;
+          showFeedback(err.message, false);
+        }
       });
       document.getElementById('resetProgressBtn')?.addEventListener('click', async (e) => {
         if (!window.confirm(`Đặt lại toàn bộ tiến độ bài học và điểm ô chữ của "${u.fullName || u.code}"?`)) return;

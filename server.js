@@ -99,7 +99,6 @@ async function startServer() {
   if (db.repo.mode === 'local-json') {
     console.warn('[DB] Chưa cấu hình TURSO_AUTH_TOKEN trong .env — đang dùng .local-db.json để chạy thử cục bộ.');
   }
-  console.log(`[AUTH] Mã giáo viên mặc định (ADMIN_CODE): ${db.adminCode}`);
 
   const server = http.createServer((req, res) => {
     const reqUrl = req.url || '/';

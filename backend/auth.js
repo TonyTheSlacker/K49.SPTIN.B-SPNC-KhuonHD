@@ -21,13 +21,13 @@ function generateAccessCode(prefix = 'HS') {
   return `${cleanPrefix}-${suffix}`;
 }
 
+// Never use a public default or a login code as the session signing key.
+const localSessionSecret = crypto.randomBytes(32).toString('hex');
+
 function getSessionSecret() {
-  return (
-    process.env.SESSION_SECRET ||
-    process.env.TURSO_AUTH_TOKEN ||
-    process.env.ADMIN_CODE ||
-    'hcmue-tinhoc6-local-session-secret'
-  );
+  const secret = process.env.SESSION_SECRET;
+  if (secret && secret !== 'change-this-to-a-random-secret-string') return secret;
+  return process.env.TURSO_AUTH_TOKEN || localSessionSecret;
 }
 
 function signToken(payload, secret = getSessionSecret()) {
@@ -123,9 +123,10 @@ function buildClearSessionCookie(req) {
   return parts.join('; ');
 }
 
-function createUserSessionToken(user) {
+function createUserSessionToken(user, googleLinkId) {
   return signToken({
     uid: user.id,
+    googleLinkId,
     role: user.role,
     exp: Date.now() + SESSION_TTL_SECONDS * 1000
   });
@@ -147,6 +148,8 @@ function serializeUser(row) {
 
 module.exports = {
   COOKIE_NAME,
+  parseCookies,
+  isHttpsRequest,
   normalizeCode,
   generateAccessCode,
   verifyToken,

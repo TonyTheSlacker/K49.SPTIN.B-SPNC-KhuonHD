@@ -9,7 +9,8 @@
     "test": "node tests/run-tests.js"
   },
   "dependencies": {
-    "@libsql/client": "^0.14.0"
+    "@libsql/client": "^0.14.0",
+    "google-auth-library": "^10.9.1"
   },
   "engines": {
     "node": ">=18.0.0"

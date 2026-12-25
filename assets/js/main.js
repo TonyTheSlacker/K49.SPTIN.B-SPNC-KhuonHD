@@ -827,8 +827,8 @@ function renderAccountBanner() {
   } else {
     banner.classList.remove('is-logged-in');
     banner.innerHTML = `
-      <span>Đăng nhập bằng mã giáo viên cấp để lưu tiến độ &amp; điểm ô chữ!</span>
-      <button type="button" class="account-banner-btn" id="bannerLoginBtn">Đăng nhập bằng mã</button>
+      <span>Đăng nhập để lưu tiến độ học và điểm ô chữ của em!</span>
+      <button type="button" class="account-banner-btn" id="bannerLoginBtn">Đăng nhập</button>
     `;
     const btn = document.getElementById('bannerLoginBtn');
     if (btn) {
@@ -889,7 +889,7 @@ function ensureAuthModal() {
   modal.innerHTML = `
     <div class="auth-modal__dialog">
       <div class="auth-modal__head">
-        <h2 class="auth-modal__title" id="authModalTitle">Đăng nhập bằng mã</h2>
+        <h2 class="auth-modal__title" id="authModalTitle">Đăng nhập</h2>
         <button type="button" class="auth-modal__close" id="authModalCloseBtn" aria-label="Đóng">✕</button>
       </div>
 
@@ -898,16 +898,23 @@ function ensureAuthModal() {
         <button type="button" class="auth-tab" data-login-role="teacher" role="tab" aria-selected="false">Giáo viên</button>
       </div>
 
+      <div id="googleOption" hidden>
+        <div id="googleButton" style="display:flex; justify-content:center"></div>
+        <p class="auth-hint" id="googleHint" style="text-align:center; margin:0.5rem 0 1rem"></p>
+      </div>
+
       <form class="auth-form" id="authLoginForm">
+        <p id="googleLinkInfo" class="auth-hint" style="overflow-wrap:anywhere" hidden></p>
         <div class="auth-field">
           <label for="authLoginCode" id="authLoginLabel">Mã học sinh (do giáo viên cấp)</label>
           <input type="text" id="authLoginCode" placeholder="Ví dụ: 6A1-8F2K9A" autocomplete="off" required>
           <p class="auth-hint" id="authLoginHint">Em nhập mã do thầy/cô giáo phát, không cần mật khẩu.</p>
         </div>
         <button type="submit" class="auth-submit-btn" id="authLoginSubmit">Vào học ngay</button>
+        <button type="button" id="cancelGoogleLink" class="auth-tab" hidden>Quay lại chọn tài khoản</button>
       </form>
 
-      <div class="auth-msg" id="authModalMsg" hidden></div>
+      <div class="auth-msg" id="authModalMsg" role="alert" hidden></div>
     </div>
   `;
 
@@ -921,7 +928,63 @@ function ensureAuthModal() {
   const loginHint = document.getElementById('authLoginHint');
   const submitBtn = document.getElementById('authLoginSubmit');
   const msgBox = document.getElementById('authModalMsg');
+  const googleOption = document.getElementById('googleOption');
+  const googleButton = document.getElementById('googleButton');
+  const googleHint = document.getElementById('googleHint');
+  const linkInfo = document.getElementById('googleLinkInfo');
+  const cancelLink = document.getElementById('cancelGoogleLink');
   let selectedRole = 'student';
+  let pendingCredential = null;
+  let googleReady = false;
+  let googleLoading = false;
+
+  function clearLink() {
+    pendingCredential = null;
+    linkInfo.textContent = '';
+    linkInfo.hidden = cancelLink.hidden = true;
+    loginInput.value = '';
+  }
+
+  async function loadGoogleButton() {
+    if (googleLoading || googleReady) return;
+    googleLoading = true;
+    try {
+      const config = await apiRequest('/api/auth/google/config');
+      if (!config.clientId || modal.hidden || selectedRole !== 'student') return;
+      googleOption.hidden = false;
+      googleHint.textContent = 'Đang tải nút đăng nhập Google…';
+      if (!window.google?.accounts?.id) {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = 'https://accounts.google.com/gsi/client?hl=vi';
+          script.async = true;
+          script.onload = resolve;
+          script.onerror = () => { script.remove(); reject(); };
+          document.head.appendChild(script);
+        });
+      }
+      const googleId = window.google.accounts.id;
+      googleId.initialize({
+        client_id: config.clientId,
+        nonce: config.nonce,
+        auto_select: false,
+        callback: ({ credential }) => {
+          if (modal.hidden || selectedRole !== 'student' || pendingCredential || submitBtn.disabled) return;
+          signIn('/api/auth/google', { credential });
+        }
+      });
+      googleId.renderButton(googleButton, {
+        theme: 'outline', size: 'large', shape: 'pill', locale: 'vi', text: 'signin_with'
+      });
+      googleReady = true;
+      googleHint.textContent = 'Lần đầu dùng Google, em cần mã học sinh để liên kết.';
+    } catch {
+      googleHint.textContent = 'Chưa tải được Google. Em có thể dùng mã bên dưới.';
+    } finally {
+      googleLoading = false;
+      googleOption.hidden = selectedRole !== 'student' || !googleHint.textContent || Boolean(pendingCredential);
+    }
+  }
 
   function setMsg(text, type = 'error') {
     if (!text) {
@@ -936,7 +999,10 @@ function ensureAuthModal() {
   }
 
   function setRole(role) {
+    clearLink();
     selectedRole = role === 'teacher' ? 'teacher' : 'student';
+    googleOption.hidden = selectedRole !== 'student' || !googleReady;
+    if (selectedRole === 'student') loadGoogleButton();
     roleTabs.forEach((tab) => {
       const active = tab.getAttribute('data-login-role') === selectedRole;
       tab.classList.toggle('is-active', active);
@@ -946,7 +1012,7 @@ function ensureAuthModal() {
 
     if (selectedRole === 'teacher') {
       loginLabel.textContent = 'Mã giáo viên / Quản trị';
-      loginInput.placeholder = 'Ví dụ: GV-TINHOC6';
+      loginInput.placeholder = 'Nhập mã giáo viên';
       loginHint.textContent = 'Nhập mã giáo viên để vào trang Quản trị (tạo mã học sinh, xem tiến độ & điểm).';
       submitBtn.textContent = 'Đăng nhập Giáo viên';
       submitBtn.classList.add('auth-submit-btn--teacher');
@@ -970,7 +1036,15 @@ function ensureAuthModal() {
     });
   });
 
+  cancelLink.addEventListener('click', () => {
+    setMsg('');
+    setRole('student');
+    loginInput.focus();
+  });
+
   const closeModal = () => {
+    if (submitBtn.disabled) return;
+    clearLink();
     modal.hidden = true;
     document.body.style.overflow = '';
     setMsg('');
@@ -988,22 +1062,43 @@ function ensureAuthModal() {
     if (e.key === 'Escape' && !modal.hidden) closeModal();
   });
 
-  loginForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const code = loginInput.value.trim();
+  async function signIn(endpoint, body) {
+    if (submitBtn.disabled) return;
     setMsg('');
-    submitBtn.disabled = true;
+    submitBtn.disabled = closeBtn.disabled = cancelLink.disabled = true;
+    roleTabs.forEach((tab) => { tab.disabled = true; });
     try {
-      const res = await apiRequest('/api/auth/login', {
-        method: 'POST',
-        body: { code, expectedRole: selectedRole }
-      });
+      const res = await apiRequest(endpoint, { method: 'POST', body });
+      if (res.needsCode) {
+        pendingCredential = body.credential;
+        googleOption.hidden = true;
+        linkInfo.hidden = cancelLink.hidden = false;
+        linkInfo.textContent = 'Liên kết ' + (res.email || 'tài khoản Google đã chọn') + ' với hồ sơ học sinh của em.';
+        loginHint.textContent = 'Nhập mã thầy cô đã cấp. Từ lần sau, em chỉ cần chọn Google.';
+        submitBtn.textContent = 'Liên kết và vào học';
+        loginInput.focus();
+        return;
+      }
       await applySignedInUser(res.user);
+      submitBtn.disabled = false;
       closeModal();
     } catch (err) {
+      if (pendingCredential && err.status === 401) setRole('student');
       setMsg(err.message, 'error');
     } finally {
-      submitBtn.disabled = false;
+      submitBtn.disabled = closeBtn.disabled = cancelLink.disabled = false;
+      roleTabs.forEach((tab) => { tab.disabled = false; });
+    }
+  }
+
+  loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const code = loginInput.value.trim();
+    if (!code) return setMsg('Em hãy nhập mã đăng nhập nhé.');
+    if (pendingCredential) {
+      signIn('/api/auth/google', { credential: pendingCredential, code });
+    } else {
+      signIn('/api/auth/login', { code, expectedRole: selectedRole });
     }
   });
 
@@ -1059,6 +1154,7 @@ async function logoutCurrentUser() {
   } catch {
     // Ignore errors when logging out offline
   }
+  window.google?.accounts?.id?.disableAutoSelect?.();
   await applySignedInUser(null);
 }
 

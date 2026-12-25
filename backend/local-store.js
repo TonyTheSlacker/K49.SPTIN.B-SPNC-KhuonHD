@@ -71,6 +71,29 @@ function createLocalStore(filePath = path.join(process.cwd(), '.local-db.json'))
       return data.users.find((u) => u.id === Number(id)) || null;
     },
 
+    async getGoogleStudent(sub) {
+      return readData().users.find((u) => u.role === 'student' && u.google_sub === sub) || null;
+    },
+
+    async linkGoogleStudent(sub, code, linkId) {
+      const data = readData();
+      const user = data.users.find((u) => u.code === code && u.role === 'student' && u.is_active);
+      if (!user || user.google_sub || data.users.some((u) => u.google_sub === sub)) return false;
+      user.google_sub = sub;
+      user.google_link_id = linkId;
+      writeData(data);
+      return true;
+    },
+
+    async unlinkGoogleStudent(userId) {
+      const data = readData();
+      const user = data.users.find((u) => u.id === Number(userId));
+      if (!user) return;
+      delete user.google_sub;
+      delete user.google_link_id;
+      writeData(data);
+    },
+
     async createUser({ code, fullName = '', className = '', role = 'student', isActive = 1 }) {
       const data = readData();
       if (data.users.some((u) => u.code === code)) {

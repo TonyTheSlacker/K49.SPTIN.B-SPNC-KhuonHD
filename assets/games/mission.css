@@ -1,127 +1,138 @@
-/* Classroom boards — keep the navigation, paper background and summary from the lesson. */
-.lesson-page, .lesson-section, .lesson-page>* { min-width:0 }
-.lesson-page { grid-template-columns:minmax(0,1fr) }
-.lesson-page :is(h1,h2,h3) { font-family:'Baloo 2',Nunito,system-ui,sans-serif }
-.lesson-page :is(h2,h3,.mission) { scroll-margin-top:120px }
-.mission-links,.ms-head,.ms-row,.ms-controls,.ms-keys { display:flex;align-items:center;gap:10px;flex-wrap:wrap }
-.mission-links a { padding:10px 16px;border:1px solid var(--border);background:var(--surface);border-radius:24px;text-decoration:none;font-weight:800;color:var(--ink) }
-.mission-links a:hover { box-shadow:0 0 0 2px #e6ac38 }
-.mission-talk,.mission+.lesson-summary,.mission-legacy+.lesson-summary,.mission+.mission-legacy {
-  margin-top:20px; height:auto
+/* Scoped to lessons 1–5. Keep the shared rail and navigation. */
+[data-lab] { min-width:0; --ms-ink:#193654; --ms-blue:#08689e; --ms-line:#bfdced }
+[data-lab] [hidden] { display:none !important }
+[data-lab] .lesson-section__header { flex-wrap:wrap; gap:.65rem }
+[data-lab] .lesson-section__header h2 { margin:0 }
+.ms-state { display:block; color:#456578; font-weight:700; font-size:.8rem; line-height:1.4 }
+.kid-step-pill.is-done .ms-state { color:#07664b }
+.mission,.ms-report,.lab-alert { color:var(--ms-ink); font-size:1.08rem; line-height:1.5; overflow-wrap:anywhere }
+.mission .ms-guide { margin:.5rem 0 .75rem; color:#405875 }
+.ms-board,.ms-stage,.ms-report { display:grid; gap:.85rem; grid-template-columns:minmax(0,1fr) }
+.ms-tools,.ms-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.55rem }
+.ms-tools { justify-content:space-between; color:var(--ms-blue); font-size:1rem }
+.ms-actions { justify-content:center }
+.ms-actions:empty,.ms-outcome:empty { display:none }
+[data-lab] :is(.ms-board,.ms-report,.lab-alert,.ms-probe) button {
+  min-height:46px; padding:.55rem .9rem; background:white; color:var(--ms-ink);
+  border:2px solid var(--ms-line); border-radius:14px; box-shadow:0 3px 0 var(--ms-line);
+  font:inherit; font-weight:800; line-height:1.35; cursor:pointer; max-width:100%;
+  touch-action:manipulation; overflow-wrap:anywhere
 }
-.mission-talk { padding:16px 22px;background:var(--bg-2);border-radius:18px }
-.mission-talk p { margin:5px 0 0 }
-.lesson-frame.mission-legacy iframe { min-height:0;height:530px;display:block }
-.mission {
-  --sea:#11695f;--mint:#d7f8ee;--deep:#132f50;--line:#c4d8e2;
-  padding:clamp(14px,2.4vw,30px);background:#f3f9fc;color:#163555;
-  border-radius:22px;border:1px solid #d2e4ec;line-height:1.5;
+[data-lab] .ms-board .ms-tools button { color:var(--ms-blue); font-size:.96rem }
+[data-lab] .ms-board button.ms-primary {
+  background:var(--ms-blue); color:white; border-color:#09588a; box-shadow:0 3px #084e7a
 }
-.ms-head h3 { font-size:clamp(1.28rem,3vw,1.85rem);line-height:1.18;margin:0 auto 0 0 }
-.ms-score { font:800 1rem system-ui,sans-serif;border-radius:12px;padding:7px 14px;color:#fff;background:var(--deep) }
-.mission progress { margin:14px 0 21px;display:block;width:100%;height:7px;accent-color:var(--sea);border:0;background:#d8e6ef;border-radius:8px;overflow:hidden }
-.mission progress::-webkit-progress-bar { background:#d8e6ef }
-.mission progress::-webkit-progress-value { background:#17a28e;transition:width .25s }
-.ms-complete .ms-score { background:var(--sea) }
-.mission h4 { font-size:clamp(1.1rem,2vw,1.3rem);margin:8px 0 16px;line-height:1.4 }
-.mission button {
-  cursor:pointer;min-height:45px;background:white;color:var(--deep);
-  font:800 1rem/1.4 Nunito,system-ui,sans-serif;border-radius:14px;
-  padding:11px 16px;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);
-  transition:background .18s,transform .18s,border-color .18s;
+[data-lab] .ms-board button:is(.ms-right,[aria-pressed=true]) {
+  color:#075441; border-color:#128867; background:#ddf9ef; box-shadow:0 3px #128867
 }
-.mission button:focus-visible,.mission-links a:focus-visible { outline:3px solid #145cd7;outline-offset:4px }
-@media(hover:hover) {
-  .mission button:enabled:hover { transform:translateY(-2px);border-color:var(--sea) }
+[data-lab] button:disabled { cursor:default; box-shadow:none }
+[data-lab] #btn-finish-lesson-kid:disabled { background:#e3ebef; color:#435b69; border-color:#c3d2db }
+[data-lab] :is(button,a,summary):focus-visible { outline:3px solid #9b5100; outline-offset:4px }
+@media (hover:hover) {
+  [data-lab] .ms-board button:enabled:hover { border-color:#137cb6; box-shadow:0 3px #137cb6 }
 }
-.mission button:active:enabled { transform:translateY(2px);box-shadow:none }
-.mission button:disabled { cursor:default;opacity:.62;box-shadow:none }
-.mission button.ms-reset { background:transparent;border:0;box-shadow:none;color:#36557b;padding:6px;min-height:40px }
-.mission button.ms-next,.mission button[aria-pressed=true] { background:var(--sea);color:white;border-color:var(--sea);box-shadow:0 3px 0 #0b4945 }
-.mission button.ms-right { opacity:1;background:var(--mint);border-color:var(--sea);color:#09594a }
-.ms-right::before { content:'✓  ' }
-.mission button.ms-incorrect { opacity:1;color:#953b26;background:#ffe9e3;border-color:#efa796 }
-.ms-incorrect::before { content:'✕  ' }
-.ms-controls { justify-content:flex-end }
-.ms-controls:not(:empty) { margin-top:12px }
-.ms-note:not(:empty) { margin-top:20px;background:#e1edff;padding:13px 16px;border-radius:12px;font-weight:700 }
-.ms-note.ms-retry { color:#80310e;background:#ffebd4 }
-.ms-note.ms-good { background:var(--mint);color:#074f45 }
-.ms-kicker { font-weight:800;color:var(--sea);margin:0 }
-.ms-guide { margin:0 0 16px }
-.ms-split,.ms-paint { display:grid;align-items:center;gap:clamp(16px,3vw,36px);grid-template-columns:minmax(260px,2fr) minmax(0,3fr) }
-.ms-art,.ms-net,.ms-code {
-  border-radius:18px;background:radial-gradient(ellipse at 60% 30%,#275582,#122e4e);color:#fff;text-align:center;overflow:hidden
+.ms-prompt { font-size:clamp(1.15rem,2.2vw,1.4rem); font-weight:800; line-height:1.35; scroll-margin-top:10rem }
+.ms-prompt:focus,.ms-outcome:focus { outline:none }
+.ms-stage,.ms-map {
+  position:relative; border-radius:20px; border:2px solid #c6e6f6;
+  background:radial-gradient(#cce9f6 1px,transparent 1.4px) 0 0/20px 20px,#f0faff;
+  text-align:center; place-items:center; padding:1rem; gap:.6rem; font-weight:700
 }
-.ms-art { padding:12px 8px 19px }
-.ms-art svg { display:block;margin:0 auto;width:95%;max-width:345px }
-.ms-art table { width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse }
-.ms-art caption { font-weight:800;color:#ffda7c;margin:6px 0 }
-.ms-art :is(td,th) { padding:9px 4px;border-bottom:1px solid #486987 }
-.ms-choices { display:grid;gap:10px }
-.ms-choices button { text-align:left }
-.ms-pool,.ms-bins,.ms-book { display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr)) }
-.ms-pool button { cursor:grab;padding:12px 9px }
-.ms-bins { grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));margin-top:20px }
-.ms-bin { background:#e0edf5;border-radius:18px;border:2px dashed #aecbd9;padding:8px }
-.ms-bin button { width:100%;background:#1c4567;color:white;box-shadow:none;border-color:#1c4567;min-height:68px }
-.ms-bin span { display:block;margin-top:8px;padding:8px;border-radius:8px;background:white;color:#135e51;font-size:.95rem;font-weight:700 }
-.ms-row button { flex:1 }
-.ms-field {
-  margin:14px 0;border-radius:18px;overflow:hidden;position:relative;height:clamp(168px,25vw,260px);
-  background:linear-gradient(#132e51 0 18%,transparent 18%),repeating-linear-gradient(90deg,#147764 0 10%,#1a856d 10% 20%)
+.ms-stage strong { font-size:1.3rem }
+.ms-stage small { font-size:.95rem }
+.ms-illustration { width:min(100%,220px); background:#173f66; border-radius:14px }
+.ms-icon { font-size:3rem; line-height:1.25 }
+.ms-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; width:100% }
+.ms-options button:last-child:nth-child(odd) { grid-column:1/-1 }
+.ms-options span { font-size:1.3em }
+.ms-hint,.ms-ok,.ms-recap,.ms-report,.lab-alert,.ms-bonus {
+  padding:.85rem 1rem; border-radius:14px; background:#fff5d6; color:#764408; font-weight:700
 }
-.ms-field::before,.ms-field::after { content:'';position:absolute;left:8%;width:84%;top:10%;height:45%;border:4px solid #fff;border-radius:6px;
-  background:repeating-linear-gradient(0deg,#ffffff50 0 1px,transparent 1px 14px),repeating-linear-gradient(90deg,#ffffff50 0 1px,transparent 1px 16px) }
-.ms-field::after { top:55%;height:20%;border-width:2px;background:none;transform:perspective(120px) rotateX(22deg) }
-.ms-ball,.ms-keeper { position:absolute;left:50%;top:85%;font-size:2rem;line-height:1;transform:translate(-50%,-50%);z-index:1;transition:all .48s ease-out }
-.ms-keeper { top:38%;font-size:2.6rem;background:#ffcf59;padding:6px;border-radius:50% }
-.ms-ball.ms-fly { top:37%;transform:translate(-50%,-50%) rotate(480deg) scale(.85) }
-.ms-code { padding:16px;font:bold 2rem monospace;letter-spacing:.1em;color:#ffcf59 }
-.ms-halves { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0 }
-.ms-halves button { color:var(--sea);font-size:1.25rem }
-.ms-halves span { display:block;color:var(--deep);font-size:1.05rem;word-spacing:6px;margin:4px 0 }
-.ms-book { gap:6px;grid-template-columns:repeat(auto-fit,minmax(99px,1fr)) }
-.ms-book span { font:700 .95rem monospace;background:#deecf3;color:#486077;padding:9px 4px;text-align:center;border-radius:9px }
-.ms-book .ms-found { background:var(--mint);color:var(--sea) }
-.ms-paint { margin-bottom:20px }
-.ms-grid { width:min(100%,280px);margin:auto;padding:9px;background:#d3e1eb;border-radius:14px }
-.ms-grid>div { display:grid;grid-template-columns:repeat(var(--size),1fr);gap:2px;margin:2px;position:relative }
-.ms-grid i { aspect-ratio:1;background:white;border-radius:3px }
-.ms-grid .ms-black { background:#101727 }
-.ms-grid .ms-sent .ms-black { background:var(--sea) }
-.ms-current { outline:3px solid #de7000;z-index:1 }
-.ms-keys { flex-wrap:nowrap;gap:4px;margin:16px 0 }
-.ms-keys button { flex:1;min-width:0;max-width:52px;padding:8px 0;border-radius:8px }
-.ms-stream { display:block;min-height:42px;word-break:break-all;padding:10px;background:white;border-radius:9px;letter-spacing:.07em }
-.ms-net { position:relative;width:min(100%,420px);aspect-ratio:1.25;margin:auto }
-.ms-net svg { width:100%;height:100%;position:absolute;inset:0 }
-.ms-net line { stroke:#92acc9;stroke-width:1.2 }
-.ms-net .ms-live { stroke:#64f6cc;stroke-dasharray:3 2;animation:ms-cable 1.2s linear infinite }
-@keyframes ms-cable { to { stroke-dashoffset:-10 } }
-.mission button.ms-pc { position:absolute;border-radius:9px;width:48px;min-height:40px;padding:5px;margin:-20px 0 0 -24px;box-shadow:0 4px 0 #a4b3c4 }
-.mission button.ms-online { background:#69efc4;border-color:#a5fbdc;color:#143651;opacity:1 }
-.mission button.ms-pc[aria-pressed=true] { outline:4px solid #ffce55;outline-offset:2px }
-@media(max-width:800px){
-  .ms-split,.ms-paint { grid-template-columns:minmax(0,1fr) }
-  .ms-art svg { max-width:204px }
-  .ms-pool,.ms-bins { grid-template-columns:repeat(2,minmax(0,1fr));gap:8px }
-  .ms-bin { padding:4px }
-  .ms-bin button,.ms-pool button { padding:9px 5px;font-size:.93rem }
+.ms-ok { background:#def7eb; color:#075743 }
+.ms-recap,.ms-report,.ms-bonus { margin-top:1rem; background:#eef8ff; color:var(--ms-ink) }
+.mission .ms-recap p { margin:.25rem 0; font-weight:600 }
+.ms-extra { display:inline-block; margin-top:1rem; color:var(--ms-blue); font-weight:800; text-decoration:underline }
+.ms-report summary { cursor:pointer; padding:.5rem 0 }
+.ms-report ul { padding:0; list-style:none }
+.ms-report [role=alert] { color:#9d3500 }
+.ms-sign { border:4px double white; padding:1rem; border-radius:10px; color:white; background:#0c657c }
+.ms-ticket { background:#fff9ed; border:2px dashed #cb8e3d; border-radius:12px; padding:1rem 1.5rem }
+.ms-rain { width:min(100%,30rem); border-collapse:collapse; background:#fff; color:var(--ms-ink) }
+.ms-rain caption { padding-bottom:.55rem }
+.ms-rain .lit { background:#ffefbd }
+.ms-rain th,.ms-rain td { text-align:center; padding:.35rem .2rem; border:1px solid #c6d9e8 }
+[data-lab] .ms-rain button { width:90%; padding:.4rem }
+.ms-pitch {
+  width:min(100%,25rem); min-height:150px; border-radius:8px; display:grid; grid-template-columns:1fr 1fr;
+  padding:.5rem .25rem 3rem; background:linear-gradient(90deg,transparent 49%,white 49% 51%,transparent 51%),
+  repeating-linear-gradient(0deg,#e4f9fb 0 15px,#c1e1e8 15px 17px);
+  border:5px solid #235572; border-bottom:10px solid #328763; position:relative
 }
-@media(max-width:580px){
-  .lesson-page .lesson-section { padding:12px }
-  .lesson-page .lesson-section__icon { display:none }
-  .lesson-page .lesson-page__intro { padding:18px }
-  .ms-head h3 { width:100% }
-  .ms-score { margin-right:auto }
-  .mission-links { gap:5px }
-  .mission-links a { padding:8px 9px;font-size:.88rem }
-  .ms-row button { padding:10px 5px }
-  .ms-art table { font-size:.88rem }
-  .ms-keys { gap:2px }
-  .ms-halves button { padding:8px }
+.ms-pitch div { align-self:center }
+.ms-pitch span { display:block; font-size:clamp(1.12rem,4vw,1.7rem) }
+.ms-pitch b { position:absolute; bottom:0; left:45%; font-size:1.6rem }
+.ms-pitch b.ms-shot { bottom:40%; left:70%; animation:ms-shot .6s ease-out }
+@keyframes ms-shot { from { bottom:0; left:45% } }
+.ms-path {
+  width:min(100%,32rem); display:grid; grid-template-columns:1fr .75fr 1.3fr .75fr 1fr;
+  position:relative; align-items:start; padding-top:1.5rem
 }
-@media(prefers-reduced-motion:reduce){
-  .mission * { animation:none!important;transition:none!important }
+.ms-path div span { display:block; font-size:2rem }
+.ms-path div small { font-size:.9rem; display:block }
+.ms-path b { border-bottom:4px solid #248463; padding-bottom:2px; white-space:nowrap }
+.ms-path.broken b:last-of-type { border-bottom:4px dashed #a7441a; color:#932f16 }
+.ms-path>span { position:absolute; top:0; left:87%; font-size:1.55rem; animation:ms-file 1.2s ease-out }
+.ms-path.broken>span { left:65% }
+@keyframes ms-file { from { left:4% } }
+.ms-map { width:min(100%,25rem); height:236px; margin:auto; padding:0 }
+.ms-map svg { width:100%; height:100%; stroke:#087aa6; stroke-width:1.25 }
+[data-lab] .ms-map button { position:absolute; transform:translate(-50%,-50%); width:58px; padding:.25rem; border-radius:18px }
+.ms-bits { display:flex; gap:4px; justify-content:center; width:100%; max-width:420px; margin:0 auto }
+[data-lab] .ms-bits .ms-bit {
+  display:grid; place-items:center; min-width:0; flex:1; max-width:58px; padding:0;
+  min-height:44px; background:#fff; color:#193654; border:2px solid #8ca8b8; border-radius:8px; box-shadow:none
+}
+[data-lab] .ms-bits .ms-bit.on { background:#182938; color:white; border-color:#17233a }
+[data-lab] .ms-bits .ms-bit.lit { outline:3px solid #da7600; outline-offset:1px }
+[data-lab] .ms-bits.bulbs { gap:1rem }
+[data-lab] .ms-bits.bulbs .ms-bit { max-width:100px; min-height:90px }
+.bulbs span { font-size:2rem }
+.ms-bonus { text-align:center }
+.ms-bonus .ms-bits { margin:.35rem auto }
+@media(max-width:640px) {
+  [data-lab] .lesson-section { padding:1rem .75rem }
+  [data-lab] .lesson-section__header { padding-bottom:.75rem; margin-bottom:.75rem }
+  .ms-stage,.ms-bonus { padding:.75rem .4rem }
+  .ms-tools,.ms-actions { gap:.5rem }
+  [data-lab] .ms-board button { padding:.55rem .65rem }
+  .ms-options { grid-template-columns:1fr; gap:.6rem }
+  [data-game=goal] .ms-options { grid-template-columns:1fr 1fr }
+  .ms-bits { gap:3px }
+  .ms-stage strong { font-size:1.12rem }
+  .ms-path div small { font-size:.8rem }
+  .ms-report { padding:.65rem }
+  .ms-tools strong { display:block }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ms-path>span,.ms-pitch b.ms-shot { animation:none }
+}
+.ms-probe { margin:1rem 0; padding:.8rem; border:2px solid var(--ms-line); border-radius:14px }
+.ms-probe summary { color:var(--ms-blue); font-weight:800; cursor:pointer }
+.ms-probe div { margin-top:.8rem }
+.ms-report small { font-size:.96rem; font-weight:600 }
+.ms-map+div { text-align:center }
+[data-lab] .ms-board button:disabled:not(.ms-right) { box-shadow:none }
+[data-lab] .ms-tools strong { white-space:normal }
+@media(max-width:420px) {
+  .ms-actions { gap:.5rem }
+  [data-lab] .ms-board .ms-tools button { padding:.45rem .6rem }
+  [data-lab] .ms-map button { width:52px }
+}
+.ms-byte { display:grid; width:min(100%,22rem); grid-template-columns:repeat(4,minmax(0,1fr)); gap:.7rem }
+[data-lab] .ms-board .ms-byte button { padding:.4rem .1rem }
+.ms-world { display:flex; justify-content:center; align-items:center; color:#08799a; width:100%; font-size:clamp(.7rem,2vw,1.2rem) }
+.ms-world .ms-illustration { width:min(39%,180px) }
+.ms-world span { font-size:1.8em }
+@media (prefers-reduced-motion:reduce) {
+  [data-lab] .lesson-section { animation:none }
 }

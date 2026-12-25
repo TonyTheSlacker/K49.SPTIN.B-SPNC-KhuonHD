@@ -6,11 +6,11 @@ window.createTinHocLab = ({root,sections,pills,jump,completed,saveLesson}) => {
   const report=root.querySelector('.ms-report');
   const notice=root.querySelector('.lab-alert');
   const lesson=root.dataset.lab;
-  const groups=sections.map((section,i)=>({
-    section,i,frame:section.querySelector('iframe'),title:section.querySelector('h2').textContent,
-    ids:section.dataset.games.split(' '),tab:0
+  const games=sections.map((section,i)=>({
+    i,frame:section.querySelector('iframe'),id:section.dataset.games,
+    title:section.querySelector('h2').textContent.replace(/^\d+\.\s*/, '')
   }));
-  const ids=groups.flatMap(g=>g.ids);
+  const ids=games.map(g=>g.id);
   let key,steps,active=0,saving=false,failed=false;
 
   const fresh=id=>({v:[...scenes[id].initial],mistakes:0,hint:false,done:false,first:null,tried:false});
@@ -27,7 +27,7 @@ window.createTinHocLab = ({root,sections,pills,jump,completed,saveLesson}) => {
   }
   function persist() {
     try {
-      localStorage.setItem(key,JSON.stringify({active,tabs:groups.map(g=>g.tab),steps}));
+      localStorage.setItem(key,JSON.stringify({activeId:ids[active],steps}));
       notice.hidden=true;
     } catch {
       notice.hidden=false;
@@ -37,20 +37,20 @@ window.createTinHocLab = ({root,sections,pills,jump,completed,saveLesson}) => {
   notice.addEventListener('click',persist);
   function summary() {
     const count=ids.filter(id=>steps[id].first).length;
-    const missing=groups.find(g=>g.ids.some(id=>!steps[id].first));
-    groups.forEach(({i,ids})=>{
-      const n=ids.filter(id=>steps[id].first).length;
-      pills[i].classList.toggle('is-done',n===ids.length);
+    const missing=games.find(g=>!steps[g.id].first);
+    games.forEach(({i,id})=>{
+      const {first,tried}=steps[id];
+      pills[i].classList.toggle('is-done',!!first);
       if(i===active)pills[i].setAttribute('aria-current','step');
       else pills[i].removeAttribute('aria-current');
-      pills[i].querySelector('.ms-state').textContent=n===ids.length?'✓ Đã xong':n+'/'+ids.length+' nhiệm vụ';
+      pills[i].querySelector('.ms-state').textContent=first?'✓ Đã xong':tried?'Đang làm':'Chưa làm';
     });
     const saved=completed();
     finishBtn.disabled=!!missing||saved||saving;
     finishBtn.textContent=saving?'Đang lưu…':saved?'Bài đã được ghi nhận':failed?'Thử lưu lại':'Hoàn thành bài học';
     const open=report.querySelector('details')?.open;
     report.innerHTML=`<strong>Đã hoàn thành ${count}/${ids.length} nhiệm vụ trên thiết bị này.</strong>
-      ${missing?`<button type="button" data-go-step="${missing.i}" data-resume>Làm tiếp · ${scenes[missing.ids.find(id=>!steps[id].first)].title} →</button>`:''}
+      ${missing?`<button type="button" data-go-step="${missing.i}" data-resume>Làm tiếp · ${scenes[missing.id].title} →</button>`:''}
       ${failed?'<p role="alert">Chưa lưu được bài học. Em hãy kiểm tra kết nối rồi thử lưu lại.</p>':''}
       <details ${open?'open':''}><summary>Kết quả lần đầu</summary><ul>${ids.map(id=>{
         const {first,tried}=steps[id];
@@ -62,9 +62,7 @@ window.createTinHocLab = ({root,sections,pills,jump,completed,saveLesson}) => {
   report.addEventListener('click',e=>{
     const b=e.target.closest('[data-resume]');
     if(!b)return;
-    const g=groups[Number(b.dataset.goStep)];
-    g.tab=g.ids.findIndex(id=>!steps[id].first);
-    render(g);
+    const g=games[Number(b.dataset.goStep)];
     if(g.i===active)g.frame.scrollIntoView({block:'center'});
   });
   function visit(index) {
@@ -72,7 +70,7 @@ window.createTinHocLab = ({root,sections,pills,jump,completed,saveLesson}) => {
     active=index;
     persist();
     summary();
-    fit(groups[index]);
+    fit(games[index]);
   }
   function start(user) {
     const next='tinhoc6:lab4:'+lesson+':'+(user?.id??'guest');
@@ -82,11 +80,13 @@ window.createTinHocLab = ({root,sections,pills,jump,completed,saveLesson}) => {
     let saved;
     try {saved=JSON.parse(localStorage.getItem(key));} catch {}
     steps=Object.fromEntries(ids.map(id=>[id,restore(id,saved?.steps?.[id])]));
-    active=[0,1,2].includes(saved?.active)?saved.active:0;
-    groups.forEach(g=>{
-      g.tab=saved?.tabs?.[g.i]===1&&g.ids.length>1?1:0;
-      render(g);
-    });
+    // The previous layout grouped steps 2–3 and 4–5 into two tab pairs.
+    // Keep drafts and first results keyed by game, including old sessions.
+    const oldGroup=saved?.active;
+    const oldTab=saved?.tabs?.[oldGroup]===1?1:0;
+    const oldIndex=oldGroup===1?1+oldTab:oldGroup===2?3+oldTab:0;
+    active=ids.includes(saved?.activeId)?ids.indexOf(saved.activeId):oldIndex;
+    games.forEach(g=>render(g));
     jump(active);
   }
   async function finish(){
@@ -105,20 +105,16 @@ window.createTinHocLab = ({root,sections,pills,jump,completed,saveLesson}) => {
   }
   function render(g,msg='',kind='',focus='') {
     if(!g.doc||!steps)return;
-    const id=g.ids[g.tab],q=scenes[id],s=steps[id];
-    const labels=g.i===2?['Luyện tập','Vận dụng']:g.ids.map(x=>scenes[x].title);
-    const tabs=g.ids.length===1?'':`<nav aria-label="Các phần">${g.ids.map((x,i)=>
-      `<button type="button" data-act="tab-${i}" aria-pressed="${i===g.tab}">${i+1}. ${labels[i]}${steps[x].first?' ✓':''}</button>`).join('')}</nav>`;
+    const id=g.id,q=scenes[id],s=steps[id];
     const doc=g.doc;
-    doc.querySelector('header').innerHTML='<strong>Bài '+lesson+' · '+g.title+'</strong>'+tabs;
+    doc.querySelector('header').innerHTML='<strong>Bài '+lesson+' · '+g.title+'</strong>';
     const app=doc.querySelector('main');
-    app.innerHTML=`<div class="headline"><span>${g.i===2?labels[g.tab]:'Nhiệm vụ '+(g.tab+1)+'/'+g.ids.length}</span><h1>${q.title}</h1></div>
+    app.innerHTML=`<div class="headline"><span>Bước ${g.i+1}/${games.length}</span><h1>${q.title}</h1></div>
       <article><p class="intro">${q.intro}</p>
         <fieldset ${s.done?'disabled':''} aria-label="${q.title}">${q.view(s.v,s.done)}</fieldset>
         <div class="feedback ${s.done?'ok':kind}" role="status">${s.done?'✓ '+q.lesson:msg}</div>
         <footer><button data-act="reset">${s.done?'Chơi lại':'Làm lại'}</button>
-        ${s.done?(g.ids.length>1&&!steps[g.ids[1-g.tab]].first?
-          '<button class="primary" data-act="tab-'+(1-g.tab)+'">Sang '+labels[1-g.tab]+' →</button>':'<b>✓ Đã hoàn thành</b>'):
+        ${s.done?'<b>✓ Đã hoàn thành</b>':
           '<button data-act="hint">Gợi ý</button><button class="primary" data-act="check">'+q.submit+'</button>'}
         </footer></article>`;
     if(focus) {
@@ -129,11 +125,10 @@ window.createTinHocLab = ({root,sections,pills,jump,completed,saveLesson}) => {
   }
   function act(g,action,dragged) {
     if(!steps)return;
-    const id=g.ids[g.tab],s=steps[id],q=scenes[id];
+    const id=g.id,s=steps[id],q=scenes[id];
     const [k,index]=action.split('-'),i=Number(index);
     let msg='',kind='';
-    if(k==='tab')g.tab=i;
-    else if(k==='reset') {
+    if(k==='reset') {
       steps[id]={...fresh(id),first:s.first,hint:s.hint,mistakes:s.mistakes,tried:s.tried};
     } else if(s.done)return;
     else if(k==='hint'){s.hint=true;msg=q.hint;}
@@ -154,9 +149,9 @@ window.createTinHocLab = ({root,sections,pills,jump,completed,saveLesson}) => {
     render(g,msg,kind,action);
     persist();
     summary();
-    if(['tab','reset'].includes(k)||msg||s.done){
+    if(k==='reset'||msg||s.done){
       requestAnimationFrame(()=>{
-        const dest=g.doc.querySelector(k==='tab'||k==='reset'?'.headline':'.feedback');
+        const dest=g.doc.querySelector(k==='reset'?'.headline':'.feedback');
         const r=dest.getBoundingClientRect(),y=g.frame.getBoundingClientRect().top;
         if(y+r.top<100||y+r.bottom>innerHeight-10)dest.scrollIntoView({block:'center'});
       });
@@ -196,7 +191,7 @@ window.createTinHocLab = ({root,sections,pills,jump,completed,saveLesson}) => {
     doc.addEventListener('input',e=>{
       const field=e.target;
       if(!steps||!field.matches('[data-num]'))return;
-      const id=g.ids[g.tab],s=steps[id];
+      const id=g.id,s=steps[id];
       if(s.done)return;
       const n=field.valueAsNumber;
       const val=Number.isInteger(n)&&n>=0&&n<=Number(field.getAttribute('max'))?n:-1;
@@ -230,7 +225,7 @@ window.createTinHocLab = ({root,sections,pills,jump,completed,saveLesson}) => {
     if(window.ResizeObserver)new ResizeObserver(()=>fit(g)).observe(doc.body);
     render(g);
   }
-  groups.forEach(g=>{
+  games.forEach(g=>{
     const tag=document.createElement('small');
     tag.className='ms-state';
     pills[g.i].querySelector('.kid-step-text').append(tag);

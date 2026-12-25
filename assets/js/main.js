@@ -534,10 +534,6 @@ function upgradeKidFriendlyLayout() {
   const toggleStepsBtn = document.getElementById('btn-toggle-steps-list');
 
   if (toggleStepsBtn) {
-    if (labId && window.innerWidth > 1100) {
-      stepperBar.classList.add('is-steps-open');
-      toggleStepsBtn.setAttribute('aria-expanded', 'true');
-    }
     toggleStepsBtn.addEventListener('click', () => {
       const nextOpen = !stepperBar.classList.contains('is-steps-open');
       stepperBar.classList.toggle('is-steps-open', nextOpen);

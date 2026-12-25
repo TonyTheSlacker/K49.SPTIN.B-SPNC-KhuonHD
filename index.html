@@ -3,166 +3,191 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Công cụ hỗ trợ học sinh lớp 6 tiếp thu môn Tin học với giao diện thân thiện và nội dung dễ hiểu.">
-  <title>Hỗ trợ tin học</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20260804">
+  <title>Hỗ trợ Tin học 6</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261105b">
+  <link rel="icon" type="image/png" href="assets/images/Logo Tu Tin.png">
+  <style>
+    @media (max-width: 640px) {
+      .hero-mascot-svg {
+        display: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
-  <div class="page-shell">
-    <div class="placeholder-banner" aria-hidden="true"></div>
 
-    <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-controls="leftSidebar" aria-expanded="false">
-      ☰ Menu chủ đề
-    </button>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-identity">
+        <img src="assets/images/Logo Tu Tin.png" alt="Logo Tứ Tin" width="110" height="44">
+        <span class="brand-name">Hỗ trợ Tin học 6</span>
+      </a>
+      <button type="button" class="nav-toggle-btn" id="navToggleBtn" aria-label="Mở menu điều hướng" aria-expanded="false">
+        <span class="nav-toggle-icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="Điều hướng chính">
+        <a href="dictionary.html" class="nav-link">Tra cứu thuật ngữ</a>
+        <a href="crossword.html" class="nav-link">Trò chơi ô chữ</a>
+        <!-- <a href="algorithm.html" class="nav-link">Mô phỏng thuật toán</a> -->
+      </nav>
+    </div>
+  </header>
 
-    <div class="home-layout">
-      <aside class="left-sidebar" id="leftSidebar" aria-label="Thanh điều hướng bên trái">
-        <div class="left-sidebar__header">
-          <strong>Menu học tập</strong>
-          <button class="left-sidebar__close" id="sidebarClose" type="button" aria-label="Đóng menu">×</button>
+  <section class="hero-banner">
+    <div class="hero-container">
+      <div>
+        <h1 class="hero-title">Học Tin học 6 thật vui và dễ hiểu!</h1>
+        <!-- Nền trong suốt trang bìa-->
+          <svg class="hero-mascot-svg"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 844 576"
+              width="295"
+              height="202">
+
+            <!-- Ngôi sao bên trái -->
+            <path d="M125 177 L140 210 L174 215 L149 239 L155 273 L125 257 L95 273 L101 239 L75 215 L110 210 Z"
+                  fill="#FFB020" stroke="#F08A00" stroke-width="6"
+                  stroke-linejoin="round"/>
+
+            <!-- Ngôi sao bên phải -->
+            <path d="M769 155 L781 183 L807 187 L788 207 L792 227 L769 216 L747 227 L751 207 L732 187 L758 183 Z"
+                  fill="#FFB020" stroke="#F08A00" stroke-width="6"
+                  stroke-linejoin="round"/>
+
+            <!-- Ngôi sao xanh -->
+            <path d="M801 371 L811 394 L834 398 L817 415 L821 438 L801 427 L780 438 L784 415 L769 398 L791 394 Z"
+                  fill="#7ED321" stroke="#4FA800" stroke-width="5"
+                  stroke-linejoin="round"/>
+
+            <!-- Dấu cộng trang trí -->
+            <g stroke="#4DB8F0" stroke-width="9" stroke-linecap="round">
+              <path d="M77 348 V385 M59 366 H96"/>
+              <path d="M715 273 V301 M702 287 H730"/>
+            </g>
+
+            <!-- Màn hình máy tính -->
+            <rect x="211" y="114" width="477" height="326"
+                  rx="52" fill="#FFFFFF"
+                  stroke="#2B2F5A" stroke-width="13"/>
+
+            <!-- Mặt màn hình -->
+            <rect x="245" y="148" width="404" height="258"
+                  rx="30" fill="#BDE8FA"/>
+
+            <!-- Mắt trái -->
+            <ellipse cx="361" cy="253" rx="19" ry="26" fill="#2B2F5A"/>
+            <circle cx="367" cy="242" r="7" fill="#FFFFFF"/>
+
+            <!-- Mắt phải -->
+            <ellipse cx="532" cy="253" rx="19" ry="26" fill="#2B2F5A"/>
+            <circle cx="539" cy="242" r="7" fill="#FFFFFF"/>
+
+            <!-- Má hồng -->
+            <ellipse cx="307" cy="307" rx="28" ry="17"
+                    fill="#FF8FA3" opacity="0.75"/>
+            <ellipse cx="587" cy="307" rx="28" ry="17"
+                    fill="#FF8FA3" opacity="0.75"/>
+
+            <!-- Miệng cười -->
+            <path d="M403 302 Q447 325 491 302 Q447 359 403 302 Z"
+                  fill="#FF6B81"
+                  stroke="#2B2F5A"
+                  stroke-width="7"
+                  stroke-linejoin="round"/>
+
+            <!-- Chân đế màn hình -->
+            <path d="M383 440 V475 H516 V440"
+                  fill="#E8EEF5"
+                  stroke="#2B2F5A"
+                  stroke-width="12"
+                  stroke-linejoin="round"/>
+
+            <rect x="295" y="475" width="307" height="42"
+                  rx="21" fill="#E8EEF5"
+                  stroke="#2B2F5A" stroke-width="11"/>
+
+            <!-- Dây chuột -->
+            <path d="M664 484 Q699 463 727 434"
+                  fill="none"
+                  stroke="#2B2F5A"
+                  stroke-width="7"
+                  stroke-dasharray="1 17"
+                  stroke-linecap="round"/>
+
+            <!-- Chuột máy tính -->
+            <rect x="614" y="487" width="90" height="69"
+                  rx="34" fill="#FFE3A3"
+                  stroke="#2B2F5A" stroke-width="9"/>
+
+            <path d="M659 489 V521 M616 521 H702"
+                  fill="none"
+                  stroke="#2B2F5A"
+                  stroke-width="7"
+                  stroke-linecap="round"/>
+
+            <!-- Con trỏ chuột -->
+            <path d="M124 423 L124 489 L143 472 L157 505 L173 497 L159 465 L182 466 Z"
+                  fill="#FFFFFF"
+                  stroke="#2B2F5A"
+                  stroke-width="8"
+                  stroke-linejoin="round"/>
+
+            <!-- Chấm trang trí -->
+            <circle cx="200" cy="489" r="11" fill="#FF8FA3"/>
+            <circle cx="704" cy="511" r="9" fill="#4DB8F0"/>
+
+          </svg>
+
+      </div>
+
+      <aside class="progress-summary-card" aria-label="Tiến độ học tập">
+        <div class="progress-header">
+          <span class="progress-label">Tiến độ học tập</span>
+          <span class="progress-count" id="progress-count-text">0/17 bài (0%)</span>
         </div>
-        
-        <div class="sidebar-banner">
-          <div class="sidebar-banner__badge">Danh mục bài học</div>
-          <h2>Chọn nhanh từng bài trong chương trình</h2>
-          <p>Danh mục dưới đây đang được tạo dần để mở rộng nội dung cho từng bài học.</p>
-          <a href="index.html">Trang chủ</a>
-          <a href="#sidebarAccordion">Xem toàn bộ</a>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-bar-fill"></div>
         </div>
-
-        <div class="sidebar-accordion" id="sidebarAccordion">
-          <section class="sidebar-group">
-            <button class="sidebar-group__toggle" type="button" aria-expanded="false" aria-controls="sidebar-topic-1" data-accordion-trigger>
-              Chủ đề 1. Máy tính và cộng đồng
-            </button>
-            <div class="sidebar-group__panel" id="sidebar-topic-1" hidden>
-              <a href="bai-1-thong-tin-va-du-lieu.html">Bài 1. Thông tin và dữ liệu</a>
-              <a href="bai-2-xu-li-thong-tin.html">Bài 2. Xử lí thông tin</a>
-              <a href="bai-3-thong-tin-trong-may-tinh.html">Bài 3. Thông tin trong máy tính</a>
-            </div>
-          </section>
-
-          <section class="sidebar-group">
-            <button class="sidebar-group__toggle" type="button" aria-expanded="false" aria-controls="sidebar-topic-2" data-accordion-trigger>
-              Chủ đề 2. Mạng máy tính và Internet
-            </button>
-            <div class="sidebar-group__panel" id="sidebar-topic-2" hidden>
-              <a href="bai-4-mang-may-tinh.html">Bài 4. Mạng máy tính</a>
-              <a href="bai-5-internet.html">Bài 5. Internet</a>
-            </div>
-          </section>
-
-          <section class="sidebar-group">
-            <button class="sidebar-group__toggle" type="button" aria-expanded="false" aria-controls="sidebar-topic-3" data-accordion-trigger>
-              Chủ đề 3. Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin
-            </button>
-            <div class="sidebar-group__panel" id="sidebar-topic-3" hidden>
-              <a href="bai-6-mang-thong-tin-toan-cau.html">Bài 6. Mạng thông tin toàn cầu</a>
-              <a href="bai-7-tim-kiem-thong-tin-tren-internet.html">Bài 7. Tìm kiếm thông tin trên Internet</a>
-              <a href="bai-8-thu-dien-tu.html">Bài 8. Thư điện tử</a>
-            </div>
-          </section>
-
-          <section class="sidebar-group">
-            <button class="sidebar-group__toggle" type="button" aria-expanded="false" aria-controls="sidebar-topic-4" data-accordion-trigger>
-              Chủ đề 4. Đạo đức, pháp luật và văn hoá trong môi trường số
-            </button>
-            <div class="sidebar-group__panel" id="sidebar-topic-4" hidden>
-              <a href="bai-9-an-toan-thong-tin-tren-internet.html">Bài 9. An toàn thông tin trên Internet</a>
-            </div>
-          </section>
-
-          <section class="sidebar-group">
-            <button class="sidebar-group__toggle" type="button" aria-expanded="false" aria-controls="sidebar-topic-5" data-accordion-trigger>
-              Chủ đề 5. Ứng dụng tin học
-            </button>
-            <div class="sidebar-group__panel" id="sidebar-topic-5" hidden>
-              <a href="bai-10-so-do-tu-duy.html">Bài 10. Sơ đồ tư duy</a>
-              <a href="bai-11-dinh-dang-van-ban.html">Bài 11. Định dạng văn bản</a>
-              <a href="bai-12-trinh-bay-thong-tin-o-dang-bang.html">Bài 12. Trình bày thông tin ở dạng bảng</a>
-              <a href="bai-13-tim-kiem-va-thay-the.html">Bài 13. Tìm kiếm và thay thế</a>
-              <a href="bai-14-thuc-hanh-tong-hop-hoan-thien-so-luu-niem.html">Bài 14. Thực hành tổng hợp: Hoàn thiện sổ lưu niệm</a>
-            </div>
-          </section>
-
-          <section class="sidebar-group">
-            <button class="sidebar-group__toggle" type="button" aria-expanded="false" aria-controls="sidebar-topic-6" data-accordion-trigger>
-              Chủ đề 6. Giải quyết vấn đề với sự trợ giúp của máy tính
-            </button>
-            <div class="sidebar-group__panel" id="sidebar-topic-6" hidden>
-              <a href="bai-15-thuat-toan.html">Bài 15. Thuật toán</a>
-              <a href="bai-16-cac-cau-truc-dieu-khien.html">Bài 16. Các cấu trúc điều khiển</a>
-              <a href="bai-17-chuong-trinh-may-tinh.html">Bài 17. Chương trình máy tính</a>
-              <a href="dictionary.html">Bảng giải thích thuật ngữ</a>
-            </div>
-          </section>
-        </div>
+        <p style="font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-body);">
+          Mỗi khi học xong 1 bài, em nhớ bấm nút <strong style="color: #1200da;">"Hoàn thành bài học"</strong> ở bước cuối để tích lũy ngôi sao nhé!
+        </p>
+        <div class="account-progress-banner" id="account-progress-banner"></div>
       </aside>
+    </div>
+  </section>
 
-      <div class="home-content">
-        <header class="hero">
-          <h1>Hỗ trợ tin học</h1>
-        </header>
-
-        <main>
-          <section class="topics" aria-labelledby="topics-title">
-            <div class="section-heading">
-              <h2 id="topics-title">6 chủ đề chính</h2>
-              <p>Chạm vào từng thẻ để bắt đầu hành trình học tập.</p>
-            </div>
-
-            <div class="topic-grid">
-              <article class="topic-card topic-card--blue">
-                <span class="topic-card__icon">1</span>
-                <h3>Làm quen với máy tính</h3>
-                <p>Nhận biết các bộ phận cơ bản và cách sử dụng an toàn.</p>
-                <a href="dictionary.html">Khám phá</a>
-              </article>
-
-              <article class="topic-card topic-card--green">
-                <span class="topic-card__icon">2</span>
-                <h3>Hệ điều hành và thư mục</h3>
-                <p>Biết cách mở, lưu và tìm tệp đúng chỗ.</p>
-                <a href="dictionary.html">Khám phá</a>
-              </article>
-
-              <article class="topic-card topic-card--yellow">
-                <span class="topic-card__icon">3</span>
-                <h3>Soạn thảo văn bản</h3>
-                <p>Gõ chữ, chỉnh sửa và trình bày bài làm gọn gàng.</p>
-                <a href="dictionary.html">Khám phá</a>
-              </article>
-
-              <article class="topic-card topic-card--pink">
-                <span class="topic-card__icon">4</span>
-                <h3>Internet an toàn</h3>
-                <p>Học cách truy cập thông tin đúng, an toàn và có trách nhiệm.</p>
-                <a href="dictionary.html">Khám phá</a>
-              </article>
-
-              <article class="topic-card topic-card--orange">
-                <span class="topic-card__icon">5</span>
-                <h3>Tư duy thuật toán</h3>
-                <p>Rèn luyện cách suy nghĩ theo từng bước để giải quyết vấn đề.</p>
-                <a href="algorithm.html">Mở mô phỏng</a>
-              </article>
-
-              <article class="topic-card topic-card--purple">
-                <span class="topic-card__icon">6</span>
-                <h3>Thực hành dự án nhỏ</h3>
-                <p>Làm quen với nhiệm vụ thú vị để áp dụng kiến thức đã học.</p>
-                <a href="crossword.html">Chơi ô chữ</a>
-              </article>
-            </div>
-          </section>
-        </main>
+  <main class="curriculum-container">
+    <div class="toolbar-filter">
+      <!-- <div class="filter-group" role="group" aria-label="Lọc theo nhóm bài học">
+        <button type="button" class="btn btn-primary" data-strand-filter="ALL">Tất cả 17 bài</button>
+        <button type="button" class="btn btn-outline" data-strand-filter="CS">Máy tính & Thuật toán (CS)</button>
+        <button type="button" class="btn btn-outline" data-strand-filter="ICT">Internet & Phần mềm (ICT)</button>
+        <button type="button" class="btn btn-outline" data-strand-filter="DL">An toàn mạng (DL)</button>
+      </div> -->
+      <div class="search-box">
+        <input type="search" id="lesson-search-input" placeholder="Gõ tên bài học em muốn tìm...">
       </div>
     </div>
-  </div>
 
-  <script src="assets/js/main.js?v=20260804"></script>
+    <div id="curriculum-root"></div>
+  </main>
+
+    <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Sản phẩm Nghiên cứu - Nhóm Tứ Tin - Lớp K49.SPTIN.B</strong><br>
+        <span>Đề tài: Thiết kế công cụ hỗ trợ học sinh lớp 6 gặp khó khăn trong việc tiếp thu kiến thức môn Tin học.</span>
+      </div>
+      <div>
+        <strong>HCMUE</strong>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=20261105b"></script>
 </body>
 </html>

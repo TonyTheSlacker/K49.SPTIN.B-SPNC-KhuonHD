@@ -1,61 +1,108 @@
-# K49.SPTIN.B-SPNC-KhuonHD
+# Học Liệu Số Tương Tác Môn Tin Học Lớp 6
+**Học phần:** Hồ sơ Tốt nghiệp – Ngành Sư phạm Tin học (Khóa 49)  
+**Đơn vị:** Khoa Công nghệ Thông tin – Trường Đại học Sư phạm Thành phố Hồ Chí Minh (HCMUE)
 
-## Giới thiệu dự án
+---
 
-Đây là website hỗ trợ học sinh lớp 6 học môn Tin học theo định hướng trực quan, thân thiện và dễ thao tác. Dự án tập trung vào việc kết hợp nội dung bài học với các thành phần tương tác để tăng hứng thú học tập và khả năng ghi nhớ kiến thức.
+## 1. Đặt vấn đề và Mục tiêu nghiên cứu
+Chương trình Giáo dục phổ thông môn Tin học năm 2018 ở cấp Trung học cơ sở chú trọng phát triển năng lực giải quyết vấn đề, tư duy thuật toán và học vấn số thông qua các hoạt động học tập tích cực. Đối với học sinh lớp 6 (lứa tuổi 11–12), việc chuyển các khái niệm trừu tượng như *biểu diễn dữ liệu nhị phân*, *mạng máy tính*, *cấu trúc điều khiển* hay *sơ đồ khối* thành các hoạt động thao tác trực quan đóng vai trò quyết định đến hiệu quả tiếp thu.
 
-## Mục tiêu
+Dự án này xây dựng bộ học liệu web tĩnh (Static Educational Web Platform) bám sát sách giáo khoa **Tin học 6 – Bộ sách Kết nối tri thức với cuộc sống**, phục vụ hai mục đích:
+1. **Hỗ trợ giáo viên trên lớp:** Cung cấp các phiếu hoạt động khởi động, mô phỏng sơ đồ khối và trò chơi củng cố kiến thức để trình chiếu trực tiếp trên bảng tương tác hoặc máy chiếu phòng máy.
+2. **Hỗ trợ học sinh tự học:** Cung cấp hệ thống lý thuyết cô đọng theo 4 bước sư phạm (*Khởi động – Khám phá – Luyện tập – Vận dụng*), từ điển thuật ngữ chuẩn hóa và hệ thống lưu tiến độ học tập cá nhân trên trình duyệt.
 
-- Xây dựng trang học tập trực tuyến rõ ràng, dễ sử dụng cho học sinh THCS.
-- Cung cấp nội dung học Tin học lớp 6 theo cách tiếp cận trực quan.
-- Tăng mức độ tương tác thông qua từ điển thuật ngữ, trò chơi ô chữ và mô phỏng thuật toán.
-- Hỗ trợ giáo viên và học sinh trong hoạt động dạy - học và tự ôn tập.
+---
 
-## Tính năng chính
+## 2. Cấu trúc Chương trình và Phân bổ Mạch kiến thức
+Toàn bộ 17 bài học được tổ chức theo 6 chủ đề, phản ánh đầy đủ 3 mạch kiến thức cốt lõi của Chương trình GDPT 2018:
+- **CS (Computer Science – Khoa học máy tính):** Tập trung ở Chủ đề 1 (Bài 1–3) và Chủ đề 6 (Bài 15–17).
+- **ICT (Information and Communication Technology – Định hướng ứng dụng):** Tập trung ở Chủ đề 2 (Bài 4–5), Chủ đề 3 (Bài 6–8) và Chủ đề 5 (Bài 10–14).
+- **DL (Digital Literacy – Học vấn số hóa phổ thông):** Trọng tâm ở Chủ đề 4 (Bài 9) và lồng ghép xuyên suốt các bài học về Internet.
 
-- **Trang chủ (`index.html`)**: giới thiệu dự án và điều hướng đến các chuyên mục học tập.
-- **Từ điển thuật ngữ (`dictionary.html`)**: tra cứu nhanh các khái niệm Tin học quan trọng.
-- **Trò chơi ô chữ (`crossword.html`)**: củng cố kiến thức bài “Thư điện tử” theo hình thức tương tác.
-- **Mô phỏng thuật toán (`algorithm.html`)**: minh họa tư duy thuật toán, sơ đồ khối và cấu trúc điều khiển.
-- **Hệ thống bài học**: bộ trang bài học từ Bài 1 đến Bài 17, bám sát nội dung chương trình.
+---
 
-## Cấu trúc thư mục và tệp chính
+## 3. Kiến trúc Thư mục Dự án
 
-### Tệp giao diện
+```text
+K49.SPTIN.B-SPNC-KhuonHD/
+├── index.html                                # Trang chủ: Mục lục 6 chủ đề, lọc bài học & theo dõi tiến độ
+├── dictionary.html                           # Từ điển tra cứu thuật ngữ Tin học 6 theo chủ đề
+├── crossword.html                            # Trò chơi ô chữ ôn tập thuật ngữ theo từng bài học
+├── admin.html                                # Trang Quản trị Giáo viên (tạo mã học sinh, xem tiến độ & điểm)
+├── algorithm.html                            # Công cụ mô phỏng từng bước Sơ đồ khối & Cấu trúc điều khiển
+├── bai-1-thong-tin-va-du-lieu.html           # Hệ thống 17 trang bài học chi tiết (Bài 1 -> Bài 17)
+├── ...
+├── bai-17-chuong-trinh-may-tinh.html
+├── server.js                                 # Máy chủ Node.js phục vụ tệp tĩnh & REST API
+├── api/index.js                              # Entrypoint Serverless (tương thích Vercel)
+├── backend/
+│   ├── app.js                                # Các API Auth, Tiến độ bài học, Điểm ô chữ & Admin
+│   ├── auth.js                               # Xác thực bằng mã (không mật khẩu) & Cookie HMAC
+│   ├── db.js                                 # Khởi tạo schema & truy vấn Turso / Local fallback
+│   ├── turso-client.js                       # Wrapper @libsql/client hoặc HTTP pipeline
+│   └── turso-http.js                         # Client Hrana v2 HTTP thuần Node 20 (zero-dep)
+└── assets/
+    ├── css/
+    │   └── style.css                         # Hệ thống thiết kế chung (Editorial Textbook Design System)
+    ├── js/
+    │   ├── main.js                           # Chương trình học, xác thực bằng mã & đồng bộ tiến độ
+    │   ├── admin.js                          # Logic trang Quản trị Giáo viên
+    │   ├── glossary-data.js                  # Cơ sở dữ liệu thuật ngữ chuẩn SGK Tin học 6
+    │   ├── dictionary.js                     # Logic tìm kiếm & phân nhóm từ điển
+    │   ├── crossword.js                      # Trò chơi ô chữ & đồng bộ điểm cao nhất
+    │   └── algorithm.js                      # Bộ máy thực thi từng bước cho sơ đồ khối
+    ├── games/
+    │   ├── game-shared.css                   # Stylesheet đồng bộ giao diện cho toàn bộ phiếu bài tập nhúng
+    │   └── bai-*.html                        # Các hoạt động tương tác nhúng trong bài học
+    └── images/
+        └── Logo Tu Tin.png                   # Huy hiệu dự án
+```
 
-- `index.html`: trang chủ.
-- `dictionary.html`: trang từ điển thuật ngữ Tin học.
-- `crossword.html`: trang trò chơi ô chữ.
-- `algorithm.html`: trang mô phỏng thuật toán.
-- `bai-*.html`: các trang nội dung bài học.
-- `lesson-template.html`: mẫu bố cục trang bài học.
+---
 
-### Tài nguyên dùng chung
+## 4. Tích hợp Turso Database, Đăng nhập bằng mã & Admin Panel
 
-- `assets/css/style.css`: định dạng giao diện tổng thể.
-- `assets/js/main.js`: hiệu ứng và tương tác trang chủ.
-- `assets/js/dictionary.js`: xử lý logic từ điển.
-- `assets/js/crossword.js`: xử lý logic trò chơi ô chữ.
-- `assets/js/algorithm.js`: xử lý logic mô phỏng thuật toán.
-- `assets/images/`: tài nguyên hình ảnh của dự án.
+Hệ thống hỗ trợ lưu trữ trực tiếp lên **Turso (LibSQL)** cho 2 nhóm dữ liệu chính:
+1. **Tiến độ hoàn thành bài học** (`lesson_progress`: 17 bài học).
+2. **Điểm cao nhất trò chơi ô chữ** (`crossword_scores`: theo từng bài 1–17).
 
-## Hướng dẫn chạy dự án
+Cơ chế xác thực đơn giản, **không cần mật khẩu**:
+- **Giáo viên / Admin:** Đăng nhập bằng mã giáo viên cấu hình ở biến môi trường `ADMIN_CODE` (mặc định `GV-TINHOC6`), sau đó truy cập mục **Quản trị** (`admin.html`) để:
+  - Tạo sẵn tài khoản cho từng học sinh hoặc tạo hàng loạt theo danh sách lớp.
+  - Theo dõi số bài đã hoàn thành, điểm ô chữ từng bài và xuất danh sách CSV.
+  - Khóa/mở khóa, sửa thông tin, đặt lại tiến độ hoặc xóa tài khoản.
+- **Học sinh:** Bắt buộc đăng nhập bằng mã do giáo viên tạo sẵn và cấp phát (không tự đăng ký, không cần mật khẩu).
 
-Vì đây là dự án web tĩnh, bạn có thể chạy nhanh theo một trong hai cách:
+---
 
-1. Mở trực tiếp tệp `index.html` bằng trình duyệt.
-2. Triển khai repository lên **GitHub Pages** để truy cập trực tuyến.
+## 5. Hướng dẫn Cài đặt & Khởi chạy
 
-## Lưu ý khi triển khai GitHub Pages
+1. Tạo tệp `.env` từ mẫu `.env.example` và điền thông tin database Turso của bạn:
 
-- Nếu vừa cập nhật CSS/JS nhưng giao diện chưa thay đổi, hãy thực hiện **hard refresh** trình duyệt.
-- Dự án sử dụng cơ chế cache-busting cho CSS bằng tham số phiên bản để hạn chế lỗi cache.
+```shell
+cp .env.example .env
+```
 
-## Thông tin tác giả
+Nội dung `.env`:
+```env
+TURSO_DATABASE_URL=libsql://your-database-name-your-org.turso.io
+TURSO_AUTH_TOKEN=your-turso-auth-token
+ADMIN_CODE=GV-TINHOC6
+ADMIN_NAME=Giáo viên Tin học
+SESSION_SECRET=mot-chuoi-bi-mat-ngau-nhien
+PORT=3000
+```
 
-Nhóm thực hiện gồm 4 thành viên:
+2. Cài đặt phụ thuộc (tùy chọn, hoặc chạy trực tiếp bằng Node.js >= 18 với Hrana HTTP client tích hợp sẵn) và khởi chạy:
 
-1. **49.01.103.077** - Châu Hoàn Thiện  
-2. **49.01.103.002** - Dương Thị Hoài Anh  
-3. **49.01.103.065** - Đặng Minh Phúc  
-4. **49.01.103.055** - Nguyễn Lê Thanh Nhàn
+```shell
+npm install
+npm start
+```
+
+3. Mở trình duyệt tại `http://localhost:3000`.
+4. Chạy kiểm thử tự động:
+
+```shell
+npm test
+```

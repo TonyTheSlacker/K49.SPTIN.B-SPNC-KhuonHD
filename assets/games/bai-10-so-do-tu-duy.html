@@ -6,7 +6,7 @@
 <title>Giải cứu Sổ lưu niệm 6A</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg1:#fff8eb; --bg2:#fef3d9;
@@ -57,7 +57,9 @@ button{font-family:inherit; cursor:pointer}
   border:2px solid var(--line); background:#fff; font-size:1.25rem;
   display:grid; place-items:center; transition:transform .15s;
 }
-.icon-btn:hover{transform:scale(1.08)}
+.icon-btn{color:var(--muted)}
+.icon-btn svg{width:1.25rem; height:1.25rem; display:block}
+.icon-btn:hover{transform:scale(1.08); color:var(--ink)}
 
 /* ---------- Layout ---------- */
 #app{max-width:1200px; margin:0 auto; padding:1.2rem 1.2rem 3rem; transition:opacity .25s, transform .25s}
@@ -83,7 +85,7 @@ button{font-family:inherit; cursor:pointer}
 @keyframes pulse{0%,100%{transform:scale(1)} 50%{transform:scale(1.05)}}
 
 /* ---------- Home ---------- */
-.home{display:grid; grid-template-columns:1.1fr 1fr; gap:2rem; align-items:center; min-height:calc(100vh - 140px)}
+.home{display:grid; grid-template-columns:1.1fr 1fr; gap:2rem; align-items:center; min-height:min(calc(100vh - 140px), 34rem)}
 .badge{display:inline-block; background:#fff; border:2px solid var(--line); color:var(--muted); font-weight:700; border-radius:999px; padding:.3rem .9rem; font-size:.9rem}
 .home h1{font-family:'Baloo 2',cursive; font-size:2.6rem; line-height:1.1; margin:.6rem 0 1rem; font-weight:800}
 .home h1 span{background:linear-gradient(90deg,var(--primary),var(--kn)); -webkit-background-clip:text; background-clip:text; color:transparent}
@@ -134,8 +136,8 @@ button{font-family:inherit; cursor:pointer}
 .card.locked{cursor:default}
 .card.locked:hover{transform:none}
 .card.placed{border-color:var(--c, var(--ok)); animation:pop .45s}
-.ghost{position:fixed !important; z-index:1000; pointer-events:none; margin:0 !important; transform:rotate(3deg) scale(1.06); box-shadow:0 18px 30px rgba(40,50,110,.3) !important; opacity:.96}
-.ghost.back{transition:left .3s ease, top .3s ease; transform:none}
+.drag-ghost{position:fixed !important; z-index:1000; pointer-events:none; margin:0 !important; transform:rotate(3deg) scale(1.06); box-shadow:0 18px 30px rgba(40,50,110,.3) !important; opacity:.96}
+.drag-ghost.back{transition:left .3s ease, top .3s ease; transform:none}
 
 .pool{
   display:flex; flex-wrap:wrap; gap:.8rem; justify-content:center;
@@ -143,7 +145,7 @@ button{font-family:inherit; cursor:pointer}
   background:rgba(255,255,255,.55); border:3px dashed #cfd3ee; margin-bottom:1.2rem;
 }
 .pool.over{border-color:var(--primary); background:#f2f2ff}
-.pool:empty::after{content:"✨"; font-size:1.6rem; opacity:.5}
+.pool:empty::after{content:"✓"; font-size:1.6rem; opacity:.5}
 .zones{display:grid; grid-template-columns:repeat(4,1fr); gap:1rem}
 .zone{
   background:#fff; border-radius:var(--radius); box-shadow:var(--shadow);
@@ -260,7 +262,7 @@ button{font-family:inherit; cursor:pointer}
   .pieces{flex-direction:row; flex-wrap:wrap; justify-content:center}
   .pieces h3{width:100%}
   .road{grid-template-columns:1fr; max-width:24rem; margin:0 auto}
-  .slot:not(:last-child)::after{content:"⬇"; right:50%; top:auto; bottom:-.9rem; transform:translate(50%,50%)}
+  .slot:not(:last-child)::after{content:"↓"; right:50%; top:auto; bottom:-.9rem; transform:translate(50%,50%)}
   .slot .card{flex-direction:row}
   .learned{grid-template-columns:1fr}
   .steps{margin-left:0}
@@ -271,6 +273,11 @@ button{font-family:inherit; cursor:pointer}
   .ch-head h2{font-size:1.4rem}
   .bar{width:50px}
   .brand{display:none}
+  .mm{padding:.85rem .65rem}
+  .mm-branches{grid-template-columns:1fr; gap:.85rem}
+  .mm-kids{padding-left:.75rem}
+  .drop-slot{min-width:0; width:100%}
+}
   .topbar{justify-content:center}
 }
 </style>
@@ -278,16 +285,18 @@ button{font-family:inherit; cursor:pointer}
 <body>
 
 <header class="topbar">
-  <div class="brand">📖 Giải cứu Sổ lưu niệm 6A</div>
-  <div class="pill">⭐ Điểm: <b id="score">0</b></div>
-  <div class="pill">🏆 Tiến trình: <span id="prog">0/4</span><div class="bar"><i id="progBar"></i></div></div>
-  <button class="icon-btn" id="soundBtn" title="Bật/tắt âm thanh">🔊</button>
-  <button class="icon-btn" id="homeBtn" title="Về trang chủ">🏠</button>
+  <div class="brand">Giải cứu Sổ lưu niệm 6A</div>
+  <div class="pill">Điểm: <b id="score">0</b></div>
+  <div class="pill">Tiến trình: <span id="prog">0/4</span><div class="bar"><i id="progBar"></i></div></div>
+  <button class="icon-btn" id="soundBtn" title="Bật/tắt âm thanh" aria-label="Bật/tắt âm thanh"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg></button>
+  <button class="icon-btn" id="homeBtn" title="Về màn hình đầu" aria-label="Về màn hình đầu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg></button>
 </header>
 
 <main id="app"></main>
+<div id="overlays">
 <div id="toast"></div>
 <canvas id="confetti"></canvas>
+</div>
 
 <script>
 /* =========================================================
@@ -296,11 +305,84 @@ button{font-family:inherit; cursor:pointer}
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const app = $('#app');
+const ICON = {
+  sound: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg>',
+  mute: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M16 10l5 5"/><path d="M21 10l-5 5"/></svg>'
+};
+
+/* ---------- Khi được nhúng vào trang bài học ----------
+   Trang bài học tự đặt chiều cao khung theo nội dung và tắt thanh cuộn bên trong khung.
+   Vì vậy trò chơi báo trang đo lại khi nội dung đổi, và đặt thông báo, hộp thoại
+   vào phần khung đang nằm trong màn hình. Mở trực tiếp thì mọi thứ chạy như cũ. */
+const embed = (() => {
+  let frame = null;
+  try { frame = window.frameElement; } catch (e) {}
+  const fitted = () => { try { return !!frame && frame.getAttribute('scrolling') === 'no'; } catch (e) { return false; } };
+  // Chiều cao phần bị thanh đầu trang (dính ở mép trên) che mất
+  function headerOffset(pw) {
+    const hdr = pw.document.querySelector('.site-header');
+    const pos = hdr ? pw.getComputedStyle(hdr).position : '';
+    return pos === 'sticky' || pos === 'fixed' ? Math.max(0, hdr.getBoundingClientRect().bottom) : 0;
+  }
+  // Phần khung đang nằm trong màn hình, tính theo toạ độ bên trong khung
+  function viewBox() {
+    if (fitted()) {
+      try {
+        const pw = window.parent, r = frame.getBoundingClientRect();
+        const top = Math.max(0, headerOffset(pw) - r.top), bottom = Math.min(r.height, pw.innerHeight - r.top);
+        if (bottom - top > 160) return { top, bottom };
+      } catch (e) {}
+    }
+    return { top: 0, bottom: window.innerHeight };
+  }
+  function refit() {
+    try { if (frame && typeof frame.__updateHeightFn === 'function') frame.__updateHeightFn(); } catch (e) {}
+    try { if (window.parent !== window) window.parent.postMessage({ type: 'RESIZE_GAME_IFRAME', height: document.documentElement.scrollHeight }, '*'); } catch (e) {}
+  }
+  // Sang màn hình mới mà đầu khung đã cuộn khuất thì kéo trang lên cho thấy đầu khung
+  function revealTop() {
+    if (!fitted()) return;
+    try {
+      const pw = window.parent, gap = frame.getBoundingClientRect().top - headerOffset(pw);
+      if (gap < 0) pw.scrollBy({ top: gap - 12, behavior: 'smooth' });
+    } catch (e) {}
+  }
+  const toastBottom = () => Math.max(16, window.innerHeight - viewBox().bottom + 20) + 'px';
+  function fitOverlay(bg, box) {
+    const vb = viewBox();
+    bg.style.top = vb.top + 'px';
+    bg.style.bottom = Math.max(0, window.innerHeight - vb.bottom) + 'px';
+    if (box) box.style.maxHeight = Math.max(200, vb.bottom - vb.top - 32) + 'px';
+  }
+  if ('ResizeObserver' in window) {
+    let t;
+    new ResizeObserver(() => { clearTimeout(t); t = setTimeout(refit, 60); }).observe(document.body);
+  }
+  return { viewBox, refit, revealTop, toastBottom, fitOverlay };
+})();
+
+/* ---------- Các thử thách đang dùng ----------
+   Khởi động chỉ giữ 2 thử thách cho gọn trong 2–3 phút. Thử thách 2 (Tìm kẻ lạc đường) và 3 (Đường đi của ý tưởng)
+   vẫn còn nguyên code bên dưới, chỉ tạm tắt; muốn bật lại thì thêm 'c2', 'c3' vào danh sách theo đúng thứ tự. */
+const ACTIVE = ['c1', 'c4'];
+const QUEST_NAME = { c1: 'Ai về nhà nấy?', c2: 'Tìm kẻ lạc đường', c3: 'Đường đi của ý tưởng', c4: 'Khôi phục sổ' };
+const LEARNED = {
+  c1: 'Biết cách sắp xếp ý tưởng theo nhóm',
+  c2: 'Nhận biết thông tin chưa hợp lý',
+  c3: 'Biết trình tự cơ bản khi tạo sơ đồ tư duy',
+  c4: 'Xác định chủ đề và các nhánh'
+};
+const TOTAL = ACTIVE.length;
+const MAX_SCORE = TOTAL * 15;
+const nextOf = id => ACTIVE[ACTIVE.indexOf(id) + 1] || 'win';
+// Sai quá số lần này trong một thử thách thì phải làm lại thử thách đó từ đầu, để em suy nghĩ trước khi kéo
+const MAX_WRONG = 3;
 
 /* ---------- Trạng thái & lưu trữ ---------- */
 const KEY = 'giaicuu_soluuniem_6a';
 function freshState(sound = true) {
-  return { score: 0, progress: 0, pts: [0, 0, 0, 0], sound };
+  // wrong: tổng số lần sai của từng thử thách, cộng dồn qua các lần làm lại (dùng để tính điểm)
+  return { score: 0, progress: 0, pts: ACTIVE.map(() => 0), wrong: {}, total: TOTAL, sound };
 }
 function loadState() {
   try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { return null; }
@@ -308,7 +390,9 @@ function loadState() {
 function saveState() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
 }
-let state = Object.assign(freshState(), loadState() || {});
+// Bỏ tiến độ đã lưu từ bản cũ có số thử thách khác
+const saved = loadState();
+let state = saved && saved.total === TOTAL ? Object.assign(freshState(), saved) : freshState(saved ? saved.sound !== false : true);
 
 // Điểm mỗi thử thách: làm đúng ngay 15 – sai 1–2 lần 10 – sai nhiều hơn 5
 const pointsFor = mistakes => mistakes === 0 ? 15 : mistakes <= 2 ? 10 : 5;
@@ -317,21 +401,38 @@ function updateHUD(bump) {
   const s = $('#score');
   s.textContent = state.score;
   if (bump) { s.classList.remove('bump'); void s.offsetWidth; s.classList.add('bump'); }
-  $('#prog').textContent = state.progress + '/4';
-  $('#progBar').style.width = (state.progress / 4 * 100) + '%';
-  $('#soundBtn').textContent = state.sound ? '🔊' : '🔇';
+  $('#prog').textContent = state.progress + '/' + TOTAL;
+  $('#progBar').style.width = (state.progress / TOTAL * 100) + '%';
+  $('#soundBtn').innerHTML = state.sound ? ICON.sound : ICON.mute;
 }
 
-function completeChallenge(i, mistakes) {
-  if (state.progress > i) return 0; // đã hoàn thành trước đó
-  const p = pointsFor(mistakes);
+function completeChallenge(id) {
+  const i = ACTIVE.indexOf(id);
+  if (i < 0 || state.progress > i) return 0; // thử thách đang tắt, hoặc đã hoàn thành trước đó
+  const p = pointsFor(state.wrong[id] || 0);
   state.pts[i] = p;
   state.score = state.pts.reduce((a, b) => a + b, 0);
   state.progress = i + 1;
   saveState();
-  flyText('+' + p + ' ⭐', $('#score'));
+  flyText('+' + p, $('#score'));
   updateHUD(true);
   return p;
+}
+
+// Ghi một lần sai. Sai đủ MAX_WRONG lần thì khóa các thẻ, báo cho em rồi mở lại thử thách từ đầu.
+// Trả về true nếu thử thách sẽ được làm lại.
+function wrongMove(id, attempt, cardsSel, hint) {
+  state.wrong[id] = (state.wrong[id] || 0) + 1;
+  saveState();
+  if (attempt < MAX_WRONG) {
+    toast('', `${hint} Em còn được sai ${MAX_WRONG - attempt} lần.`, 'bad');
+    return false;
+  }
+  $$(cardsSel).forEach(c => c.classList.add('locked'));
+  toast(`Em đã sai ${MAX_WRONG} lần`, 'Hãy đọc kĩ rồi làm lại thử thách này từ đầu nhé.', 'bad', 2600);
+  if (restartTimer) clearTimeout(restartTimer);
+  restartTimer = setTimeout(() => { restartTimer = null; go(id); }, 2400);
+  return true;
 }
 
 /* ---------- Âm thanh (Web Audio – không cần file) ---------- */
@@ -362,6 +463,7 @@ const sfx = {
 let toastTimer;
 function toast(title, text = '', type = 'ok', ms = 2600) {
   const t = $('#toast');
+  t.style.bottom = embed.toastBottom();
   t.className = type;
   t.innerHTML = (title ? `<span class="t">${title}</span>` : '') + text;
   void t.offsetWidth;
@@ -375,13 +477,13 @@ function flyText(txt, nearEl) {
   f.className = 'fly'; f.textContent = txt;
   f.style.left = (r.left + r.width / 2) + 'px';
   f.style.top = (r.top + 10) + 'px';
-  document.body.appendChild(f);
+  $('#overlays').appendChild(f);
   setTimeout(() => f.remove(), 1000);
 }
 function shake(el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
 
 function confetti(duration = 3200) {
-  const c = $('#confetti'), ctx = c.getContext('2d');
+  const c = $('#confetti'), ctx = c.getContext('2d'), vb = embed.viewBox();
   const dpr = window.devicePixelRatio || 1;
   c.width = innerWidth * dpr; c.height = innerHeight * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -389,7 +491,7 @@ function confetti(duration = 3200) {
   const parts = Array.from({ length: 180 }, (_, i) => {
     const fromLeft = i % 2 === 0;
     return {
-      x: fromLeft ? -10 : innerWidth + 10, y: innerHeight * (.55 + Math.random() * .3),
+      x: fromLeft ? -10 : innerWidth + 10, y: vb.top + (vb.bottom - vb.top) * (.55 + Math.random() * .3),
       vx: (fromLeft ? 1 : -1) * (4 + Math.random() * 7), vy: -(9 + Math.random() * 9),
       w: 6 + Math.random() * 8, h: 8 + Math.random() * 10,
       rot: Math.random() * 6, vr: (Math.random() - .5) * .3, color: colors[i % colors.length]
@@ -397,7 +499,7 @@ function confetti(duration = 3200) {
   });
   const start = performance.now();
   (function frame(now) {
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    ctx.clearRect(0, 0, c.width / dpr, c.height / dpr);
     parts.forEach(p => {
       p.vy += .25; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
       ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
@@ -405,7 +507,7 @@ function confetti(duration = 3200) {
       ctx.restore();
     });
     if (now - start < duration) requestAnimationFrame(frame);
-    else ctx.clearRect(0, 0, innerWidth, innerHeight);
+    else ctx.clearRect(0, 0, c.width / dpr, c.height / dpr);
   })(start);
 }
 
@@ -418,10 +520,10 @@ function draggable(el, zoneSel, onDrop) {
     const r = el.getBoundingClientRect();
     const g = el.cloneNode(true);
     g.removeAttribute('id');
-    g.classList.add('ghost');
+    g.classList.add('drag-ghost');
     g.classList.remove('drag-me');
     Object.assign(g.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
-    document.body.appendChild(g);
+    $('#overlays').appendChild(g);
     el.classList.add('src');
     sfx.pick();
     const dx = e.clientX - r.left, dy = e.clientY - r.top;
@@ -470,7 +572,7 @@ function mindMapHTML(rootText, branches) {
       ${branches.map(b => `
         <div class="mm-col ${b.hidden ? 'hidden' : ''}" id="col-${b.id}">
           ${b.slot
-            ? `<div class="node branch drop-slot slot-pulse" id="b-${b.id}" data-parent="mm-root">❓</div>`
+            ? `<div class="node branch drop-slot slot-pulse" id="b-${b.id}" data-parent="mm-root">?</div>`
             : `<div class="node branch" id="b-${b.id}" data-parent="mm-root" data-color="${b.id}" style="--c:${COLORS[b.id]}">${b.name}</div>`}
           <div class="mm-kids">
             ${(b.kids || []).map(k => `<div class="node leaf" id="${k.id}" data-parent="b-${b.id}" data-color="${b.id}" style="--c:${COLORS[b.id]}">${k.t}</div>`).join('')}
@@ -514,11 +616,12 @@ function drawLinks() {
 addEventListener('resize', () => requestAnimationFrame(drawLinks));
 
 function relink() { requestAnimationFrame(drawLinks); setTimeout(drawLinks, 560); }
-function chHead(n, title, task) {
+function chHead(id, title, task) {
+  const n = ACTIVE.indexOf(id) + 1;
   return `<div class="ch-head">
-      <div class="ch-tag">Thử thách ${n}/4</div>
+      <div class="ch-tag">Thử thách ${n}/${TOTAL}</div>
       <h2>${title}</h2>
-      <div class="steps">${[1, 2, 3, 4].map(k => `<i class="${k < n ? 'done' : k === n ? 'now' : ''}"></i>`).join('')}</div>
+      <div class="steps">${ACTIVE.map((_, k) => `<i class="${k + 1 < n ? 'done' : k + 1 === n ? 'now' : ''}"></i>`).join('')}</div>
     </div>
     <div class="task" id="task">${task}</div>`;
 }
@@ -527,7 +630,7 @@ function setTask(html, success) {
   t.innerHTML = html;
   t.classList.toggle('success', !!success);
 }
-function showNext(label = 'TIẾP TỤC ➜') {
+function showNext(label = 'TIẾP TỤC →') {
   const b = $('#nextBtn');
   b.innerHTML = label;
   b.classList.remove('hidden');
@@ -569,32 +672,30 @@ const BOOK_SVG = `
     <rect x="232" y="206" width="52" height="30" rx="10" fill="#d9a514"/><text x="258" y="227" text-anchor="middle" font-size="16">🏆</text>
     <rect x="330" y="206" width="52" height="30" rx="10" fill="#e8558c"/><text x="356" y="227" text-anchor="middle" font-size="16">💝</text>
   </g>
-  <text x="30" y="46" font-size="26" class="twinkle">✨</text>
-  <text x="392" y="36" font-size="22" class="twinkle" style="animation-delay:.7s">⭐</text>
-  <text x="404" y="300" font-size="22" class="twinkle" style="animation-delay:1.2s">✨</text>
-  <text x="12" y="300" font-size="30" style="transform-origin:28px 290px" class="floaty">🧩</text>
+  
+  
+  
+  
 </svg>`;
-
-const QUESTS = ['🧩 Ai về nhà nấy?', '🔎 Tìm kẻ lạc đường', '🧠 Đường đi của ý tưởng', '🔐 Khôi phục sổ'];
 
 const SCREENS = {
   /* ---------------- TRANG CHỦ ---------------- */
   home: {
     html() {
-      const cont = state.progress > 0 && state.progress < 4;
+      const cont = state.progress > 0 && state.progress < TOTAL;
       return `<section class="home">
         <div class="home-text">
-          <span class="badge">💻 Tin học 6 · Bài 10: Sơ đồ tư duy</span>
-          <h1>📖 GIẢI CỨU<br><span>SỔ LƯU NIỆM 6A</span></h1>
-          <div class="bubble b1">😱 “Ôi không! Sổ lưu niệm của lớp 6A bị xáo trộn rồi!”</div>
-          <div class="bubble b2">🦸 “Hãy hoàn thành <b>4 thử thách</b> để khôi phục lại cuốn sổ bằng kiến thức về <b>sơ đồ tư duy</b> nhé!”</div>
+          <span class="badge">Tin học 6 · Bài 10: Sơ đồ tư duy</span>
+          <h1>GIẢI CỨU<br><span>SỔ LƯU NIỆM 6A</span></h1>
+          <div class="bubble b1">“Ôi không! Sổ lưu niệm của lớp 6A bị xáo trộn rồi!”</div>
+          <div class="bubble b2">“Hãy hoàn thành <b>${TOTAL} thử thách</b> để khôi phục lại cuốn sổ bằng kiến thức về <b>sơ đồ tư duy</b> nhé!”</div>
           <div class="home-btns">
             ${cont
-              ? `<button class="btn big pulse" data-act="continue">▶️ CHƠI TIẾP (${state.progress}/4)</button>
-                 <button class="btn ghost" data-act="start">🚀 BẮT ĐẦU LẠI</button>`
-              : `<button class="btn big pulse" data-act="start">🚀 BẮT ĐẦU</button>`}
+              ? `<button class="btn big pulse" data-act="continue">CHƠI TIẾP (${state.progress}/${TOTAL}) →</button>
+                 <button class="btn ghost" data-act="start">BẮT ĐẦU LẠI</button>`
+              : `<button class="btn big pulse" data-act="start">BẮT ĐẦU →</button>`}
           </div>
-          <div class="quest">${QUESTS.map((q, i) => `<span class="${i < state.progress ? 'done' : ''}">${i < state.progress ? '✅' : ''} ${q}</span>`).join('')}</div>
+          <div class="quest">${ACTIVE.map((id, i) => `<span class="${i < state.progress ? 'done' : ''}">${i < state.progress ? '✓ ' : ''}${QUEST_NAME[id]}</span>`).join('')}</div>
         </div>
         <div class="home-art">${BOOK_SVG}</div>
       </section>`;
@@ -602,8 +703,8 @@ const SCREENS = {
     init() {
       $$('[data-act]').forEach(b => b.onclick = () => {
         sfx.click();
-        if (b.dataset.act === 'start') { state = freshState(state.sound); saveState(); updateHUD(); go('c1'); }
-        else go(['c1', 'c2', 'c3', 'c4'][state.progress]);
+        if (b.dataset.act === 'start') { state = freshState(state.sound); saveState(); updateHUD(); go(ACTIVE[0]); }
+        else go(ACTIVE[state.progress] || ACTIVE[0]);
       });
     }
   },
@@ -618,16 +719,16 @@ const SCREENS = {
         { id: 'kn', icon: '💝', name: 'KỈ NIỆM' }
       ];
       const cards = shuffle([
-        { t: 'Danh sách lớp', g: 'tv', i: '📋' },
-        { t: 'Các bạn trong lớp', g: 'tv', i: '👫' },
-        { t: 'Hội diễn văn nghệ', g: 'hd', i: '🎤' },
-        { t: 'Chuyến tham quan', g: 'hd', i: '🚌' },
-        { t: 'Giải bóng đá', g: 'tt', i: '⚽' },
-        { t: 'Sinh nhật đáng nhớ', g: 'kn', i: '🎂' }
+        { t: 'Danh sách lớp', g: 'tv' },
+        { t: 'Các bạn trong lớp', g: 'tv' },
+        { t: 'Hội diễn văn nghệ', g: 'hd' },
+        { t: 'Chuyến tham quan', g: 'hd' },
+        { t: 'Giải bóng đá', g: 'tt' },
+        { t: 'Sinh nhật đáng nhớ', g: 'kn' }
       ]);
-      return chHead(1, 'AI VỀ NHÀ NẤY?', '🧩 Hãy kéo mỗi thông tin vào đúng nhóm!') + `
+      return chHead('c1', 'AI VỀ NHÀ NẤY?', `Hãy kéo mỗi thông tin vào đúng nhóm!<small>Sai ${MAX_WRONG} lần sẽ phải làm lại thử thách này từ đầu.</small>`) + `
         <div class="pool" id="pool">
-          ${cards.map(c => `<div class="card" data-g="${c.g}" style="--c:${COLORS[c.g]}"><span class="ic">${c.i}</span>${c.t}</div>`).join('')}
+          ${cards.map(c => `<div class="card" data-g="${c.g}" style="--c:${COLORS[c.g]}">${c.t}</div>`).join('')}
         </div>
         <div class="zones">
           ${groups.map(g => `<div class="zone" data-g="${g.id}" style="--c:${COLORS[g.id]}">
@@ -646,31 +747,31 @@ const SCREENS = {
           card.classList.add('placed', 'locked');
           placed++;
           sfx.ok();
-          flyText('⭐', card);
+          flyText('✓', card);
           if (placed === total) {
-            const p = completeChallenge(0, mistakes);
-            setTask('🎉 Tuyệt vời! Em đã sắp xếp tất cả thông tin vào đúng nhóm!', true);
-            toast('🎉 Hoàn thành!', p ? `Em nhận được <b>+${p} điểm</b>.` : '', 'ok');
+            const p = completeChallenge('c1');
+            setTask('Tuyệt vời! Em đã sắp xếp tất cả thông tin vào đúng nhóm!', true);
+            toast('Hoàn thành!', p ? `Em nhận được <b>+${p} điểm</b>.` : '', 'ok');
             showNext();
           } else {
-            toast('🎉 Chính xác!', 'Em đã phân loại thông tin đúng.', 'ok', 1800);
+            toast('Chính xác!', 'Em đã phân loại thông tin đúng.', 'ok', 1800);
           }
           return true;
         }
         mistakes++;
         sfx.bad();
         shake(zone);
-        toast('', '💡 Hãy suy nghĩ xem thông tin này thuộc nhóm nào nhé!', 'bad');
+        wrongMove('c1', mistakes, '#pool .card', 'Hãy suy nghĩ xem thông tin này thuộc nhóm nào nhé!');
         return false;
       }));
-      $('#nextBtn').onclick = () => { sfx.click(); go('c2'); };
+      $('#nextBtn').onclick = () => { sfx.click(); go(nextOf('c1')); };
     }
   },
 
   /* ---------------- THỬ THÁCH 2 ---------------- */
   c2: {
     html() {
-      return chHead(2, 'TÌM KẺ LẠC ĐƯỜNG', '🔎 Hãy tìm thông tin đang ở nhầm vị trí!<small>👆 Nháy chuột vào một thành phần trong sơ đồ.</small>') +
+      return chHead('c2', 'TÌM KẺ LẠC ĐƯỜNG', 'Hãy tìm thông tin đang ở nhầm vị trí!<small>Nháy chuột vào một thành phần trong sơ đồ.</small>') +
         `<div class="clickable" id="mapWrap">` +
         mindMapHTML('📖 SỔ LƯU NIỆM 6A', [
           { id: 'tv', name: '👩‍🎓 THÀNH VIÊN', kids: [{ id: 'k-ds', t: 'Danh sách lớp' }, { id: 'k-cb', t: 'Các bạn trong lớp' }] },
@@ -684,7 +785,7 @@ const SCREENS = {
       let mistakes = 0, found = false;
       const wrongSeen = new Set();
       const kn = $('#col-kn .mm-kids');
-      kn.innerHTML = `<div class="node leaf drop-slot slot-pulse" id="slot-kn" data-parent="b-kn" data-color="kn" style="--c:var(--kn)">⬇ Thả vào đây</div>`;
+      kn.innerHTML = `<div class="node leaf drop-slot slot-pulse" id="slot-kn" data-parent="b-kn" data-color="kn" style="--c:var(--kn)">Thả vào đây</div>`;
 
       $$('#mm .node').forEach(n => {
         if (n.id === 'mm-root') return;
@@ -695,8 +796,8 @@ const SCREENS = {
             $('#mapWrap').classList.remove('clickable');
             n.classList.add('found');
             sfx.ok();
-            toast('🎯 CHÍNH XÁC!', 'Sinh nhật là một <b>kỉ niệm</b> đáng nhớ.', 'ok', 3200);
-            setTask('🎯 CHÍNH XÁC! Sinh nhật là một kỉ niệm đáng nhớ nên được đưa vào nhánh <b style="color:var(--kn)">Kỉ niệm</b>.<small>✋ Hãy kéo “Sinh nhật” sang nhánh Kỉ niệm!</small>', true);
+            toast('CHÍNH XÁC!', 'Sinh nhật là một <b>kỉ niệm</b> đáng nhớ.', 'ok', 3200);
+            setTask('CHÍNH XÁC! Sinh nhật là một kỉ niệm đáng nhớ nên được đưa vào nhánh <b style="color:var(--kn)">Kỉ niệm</b>.<small>Hãy kéo “Sinh nhật” sang nhánh Kỉ niệm!</small>', true);
             setTimeout(() => {
               const col = $('#col-kn');
               col.classList.remove('hidden');
@@ -713,11 +814,12 @@ const SCREENS = {
               n.style.setProperty('--c', 'var(--kn)');
               n.classList.remove('drag-me');
               n.classList.add('locked', 'found');
-              const p = completeChallenge(1, mistakes);
+              state.wrong.c2 = mistakes;
+              const p = completeChallenge('c2');
               sfx.ok();
               relink();
-              setTask('🎉 Tuyệt vời! “Sinh nhật” đã về đúng nhánh <b style="color:var(--kn)">Kỉ niệm</b>!', true);
-              toast('🎉 Hoàn thành!', p ? `Em nhận được <b>+${p} điểm</b>.` : '', 'ok');
+              setTask('Tuyệt vời! “Sinh nhật” đã về đúng nhánh <b style="color:var(--kn)">Kỉ niệm</b>!', true);
+              toast('Hoàn thành!', p ? `Em nhận được <b>+${p} điểm</b>.` : '', 'ok');
               showNext();
               return true;
             });
@@ -726,7 +828,7 @@ const SCREENS = {
             sfx.bad();
             n.classList.remove('wrong'); void n.offsetWidth; n.classList.add('wrong');
             setTimeout(() => n.classList.remove('wrong'), 600);
-            toast('', '💡 Thông tin này có vẻ đang ở đúng vị trí. Hãy quan sát tiếp nhé!', 'bad');
+            toast('', 'Thông tin này có vẻ đang ở đúng vị trí. Hãy quan sát tiếp nhé!', 'bad');
           }
         });
       });
@@ -734,33 +836,33 @@ const SCREENS = {
       document.addEventListener('pointerup', function hint() {
         if (!$('#slot-kn')) return document.removeEventListener('pointerup', hint);
         if (found && $('#k-sn') && $('#k-sn').classList.contains('src')) {
-          setTimeout(() => { if ($('#slot-kn')) toast('', '💡 Hãy kéo “Sinh nhật” vào ô trống của nhánh Kỉ niệm nhé!', 'bad'); }, 50);
+          setTimeout(() => { if ($('#slot-kn')) toast('', 'Hãy kéo “Sinh nhật” vào ô trống của nhánh Kỉ niệm nhé!', 'bad'); }, 50);
         }
       });
       relink();
-      $('#nextBtn').onclick = () => { sfx.click(); go('c3'); };
+      $('#nextBtn').onclick = () => { sfx.click(); go(nextOf('c2')); };
     }
   },
 
   /* ---------------- THỬ THÁCH 3 ---------------- */
   c3: {
     html() {
-      return chHead(3, 'ĐƯỜNG ĐI CỦA Ý TƯỞNG', '🧠 Hãy sắp xếp các bước theo trình tự hợp lý!<small>✋ Kéo các thẻ vào ô ① → ⑤ khi tạo sơ đồ tư duy bằng phần mềm.</small>') + `
+      return chHead('c3', 'ĐƯỜNG ĐI CỦA Ý TƯỞNG', 'Hãy sắp xếp các bước theo trình tự hợp lý!<small>Kéo các thẻ vào ô ① → ⑤ khi tạo sơ đồ tư duy bằng phần mềm.</small>') + `
         <div class="pool" id="pool"></div>
         <div class="road" id="road"></div>
         <div class="actions">
           <button class="btn ghost" id="resetBtn">↺ Làm lại</button>
-          <button class="btn" id="checkBtn" disabled>✔ KIỂM TRA</button>
+          <button class="btn" id="checkBtn" disabled>KIỂM TRA</button>
           <button class="btn green hidden" id="nextBtn"></button>
         </div>`;
     },
     init() {
       const STEPS = {
-        s1: { i: '🖥️', t: 'Mở phần mềm' },
-        s2: { i: '🌳', t: 'Tạo sơ đồ' },
-        s3: { i: '✏️', t: 'Nhập chủ đề' },
-        s4: { i: '🌿', t: 'Thêm nhánh' },
-        s5: { i: '💾', t: 'Lưu sơ đồ' }
+        s1: { t: 'Mở phần mềm' },
+        s2: { t: 'Tạo sơ đồ' },
+        s3: { t: 'Nhập chủ đề' },
+        s4: { t: 'Thêm nhánh' },
+        s5: { t: 'Lưu sơ đồ' }
       };
       const ANSWER = ['s1', 's2', 's3', 's4', 's5'];
       let pool, slots, mistakes = 0, done = false;
@@ -768,7 +870,7 @@ const SCREENS = {
         do { pool = shuffle(ANSWER); } while (pool.join() === ANSWER.join());
         slots = [null, null, null, null, null];
       };
-      const cardHTML = (id, from) => `<div class="card" data-id="${id}" data-from="${from}"><span class="ic">${STEPS[id].i}</span><span>${STEPS[id].t}</span></div>`;
+      const cardHTML = (id, from) => `<div class="card" data-id="${id}" data-from="${from}"><span>${STEPS[id].t}</span></div>`;
       const nums = ['①', '②', '③', '④', '⑤'];
 
       function render() {
@@ -803,10 +905,11 @@ const SCREENS = {
           done = true;
           slotEls.forEach((s, k) => setTimeout(() => { s.classList.add('right'); tone(520 + k * 90, .12, 'triangle'); }, k * 120));
           setTimeout(() => {
-            const p = completeChallenge(2, mistakes);
+            state.wrong.c3 = mistakes;
+            const p = completeChallenge('c3');
             sfx.ok();
-            setTask('🎉 TUYỆT VỜI! Em đã tìm được đường đi của ý tưởng!', true);
-            toast('🎉 TUYỆT VỜI!', 'Em đã tìm được đường đi của ý tưởng!' + (p ? ` <b>+${p} điểm</b>` : ''), 'ok');
+            setTask('TUYỆT VỜI! Em đã tìm được đường đi của ý tưởng!', true);
+            toast('TUYỆT VỜI!', 'Em đã tìm được đường đi của ý tưởng!' + (p ? ` <b>+${p} điểm</b>` : ''), 'ok');
             render();
             $$('#road .slot').forEach(s => s.classList.add('right'));
             $('#resetBtn').classList.add('hidden');
@@ -818,10 +921,10 @@ const SCREENS = {
           sfx.bad();
           slotEls.forEach((s, k) => { if (slots[k] !== ANSWER[k]) { s.classList.remove('wrongslot'); void s.offsetWidth; s.classList.add('wrongslot'); } });
           setTimeout(() => slotEls.forEach(s => s.classList.remove('wrongslot')), 1200);
-          toast('', '💡 Hãy thử sắp xếp lại nhé!', 'bad');
+          toast('', 'Hãy thử sắp xếp lại nhé!', 'bad');
         }
       };
-      $('#nextBtn').onclick = () => { sfx.click(); go('c4'); };
+      $('#nextBtn').onclick = () => { sfx.click(); go(nextOf('c3')); };
     }
   },
 
@@ -829,7 +932,7 @@ const SCREENS = {
   c4: {
     html() {
       const pieces = shuffle([{ t: 'Kỉ niệm', ok: 1 }, { t: 'Giáo viên' }, { t: 'Phòng học' }]);
-      return chHead(4, 'KHÔI PHỤC SỔ LƯU NIỆM', '🔐 Nhánh nào còn thiếu để hoàn thiện sơ đồ?<small>✋ Kéo mảnh ghép đúng vào ô ❓</small>') + `
+      return chHead('c4', 'KHÔI PHỤC SỔ LƯU NIỆM', `Nhánh nào còn thiếu để hoàn thiện sơ đồ?<small>Kéo mảnh ghép đúng vào ô dấu chấm hỏi. Sai ${MAX_WRONG} lần sẽ phải làm lại thử thách này từ đầu.</small>`) + `
         <div class="c4-grid">
           ${mindMapHTML('💝 SỔ LƯU NIỆM 6A', [
             { id: 'tv', name: '👩‍🎓 Thành viên', kids: [{ id: 'q-ds', t: 'Danh sách lớp' }] },
@@ -839,7 +942,7 @@ const SCREENS = {
           ])}
           <div class="pieces" id="pieces">
             <h3>Mảnh ghép</h3>
-            ${pieces.map(p => `<div class="card" data-ok="${p.ok ? 1 : 0}"><span class="ic">🧩</span>${p.t}</div>`).join('')}
+            ${pieces.map(p => `<div class="card" data-ok="${p.ok ? 1 : 0}">${p.t}</div>`).join('')}
           </div>
         </div>
         <div class="actions"><button class="btn green hidden" id="nextBtn"></button></div>`;
@@ -852,7 +955,7 @@ const SCREENS = {
           mistakes++;
           sfx.bad();
           shake(slot);
-          toast('', '💡 Mảnh ghép này chưa phù hợp với sổ lưu niệm. Hãy thử mảnh khác nhé!', 'bad');
+          wrongMove('c4', mistakes, '#pieces .card', 'Mảnh ghép này chưa phù hợp với sổ lưu niệm. Hãy thử mảnh khác nhé!');
           return false;
         }
         // ghép đúng
@@ -865,15 +968,15 @@ const SCREENS = {
         card.remove();
         $$('#pieces .card').forEach(c => c.classList.add('locked'));
         relink();
-        const p = completeChallenge(3, mistakes);
+        const p = completeChallenge('c4');
         sfx.win();
         confetti();
-        setTask('🎉 SỔ LƯU NIỆM ĐÃ ĐƯỢC KHÔI PHỤC!', true);
-        toast('🎉 SỔ LƯU NIỆM ĐÃ ĐƯỢC KHÔI PHỤC!', p ? `Em nhận được <b>+${p} điểm</b>.` : '', 'ok', 3200);
-        showNext('XEM KẾT QUẢ 🏆');
+        setTask('SỔ LƯU NIỆM ĐÃ ĐƯỢC KHÔI PHỤC!', true);
+        toast('SỔ LƯU NIỆM ĐÃ ĐƯỢC KHÔI PHỤC!', p ? `Em nhận được <b>+${p} điểm</b>.` : '', 'ok', 3200);
+        showNext('XEM KẾT QUẢ →');
         return true;
       }));
-      $('#nextBtn').onclick = () => { sfx.click(); go('win'); };
+      $('#nextBtn').onclick = () => { sfx.click(); go(nextOf('c4')); };
     }
   },
 
@@ -881,20 +984,20 @@ const SCREENS = {
   win: {
     html() {
       const s = state.score;
-      const msg = s >= 50 ? '🏆 Xuất sắc! Em đã giải cứu thành công Sổ lưu niệm 6A!'
-                : s >= 30 ? '⭐ Rất tốt! Em đã nắm khá chắc kiến thức.'
-                : '🌱 Hãy thử lại một lần nữa để củng cố kiến thức nhé!';
-      const learned = ['Biết cách sắp xếp ý tưởng', 'Xác định chủ đề và các nhánh', 'Nhận biết thông tin chưa hợp lý', 'Biết trình tự cơ bản khi tạo sơ đồ tư duy'];
+      const msg = s >= MAX_SCORE * 5 / 6 ? 'Xuất sắc! Em đã giải cứu thành công Sổ lưu niệm 6A!'
+                : s >= MAX_SCORE / 2 ? 'Rất tốt! Em đã nắm khá chắc kiến thức.'
+                : 'Hãy thử lại một lần nữa để củng cố kiến thức nhé!';
+      const learned = ACTIVE.map(id => LEARNED[id]);
       return `<section class="win">
         <div class="trophy">🏆</div>
         <h1>CHÚC MỪNG!</h1>
-        <h2>📖 SỔ LƯU NIỆM 6A ĐÃ ĐƯỢC KHÔI PHỤC!</h2>
-        <div class="scorebox"><div class="lbl">⭐ ĐIỂM CỦA EM</div><div class="val"><span id="finalScore">0</span><small style="font-size:1.4rem;color:var(--muted)"> / 60</small></div></div>
+        <h2>SỔ LƯU NIỆM 6A ĐÃ ĐƯỢC KHÔI PHỤC!</h2>
+        <div class="scorebox"><div class="lbl">ĐIỂM CỦA EM</div><div class="val"><span id="finalScore">0</span><small style="font-size:1.4rem;color:var(--muted)"> / ${MAX_SCORE}</small></div></div>
         <div><div class="msg">${msg}</div></div>
-        <div class="learned">${learned.map((l, i) => `<div style="animation-delay:${.3 + i * .15}s">✅ ${l}</div>`).join('')}</div>
+        <div class="learned">${learned.map((l, i) => `<div style="animation-delay:${.3 + i * .15}s">${l}</div>`).join('')}</div>
         <div class="actions">
-          <button class="btn big" data-act="replay">🔄 CHƠI LẠI</button>
-          <button class="btn ghost big" data-act="home">🏠 VỀ TRANG CHỦ</button>
+          <button class="btn big" data-act="replay">CHƠI LẠI</button>
+          <button class="btn ghost big" data-act="home">VỀ MÀN HÌNH ĐẦU</button>
         </div>
       </section>`;
     },
@@ -907,7 +1010,7 @@ const SCREENS = {
       $$('[data-act]').forEach(b => b.onclick = () => {
         sfx.click();
         state = freshState(state.sound); saveState(); updateHUD();
-        go(b.dataset.act === 'replay' ? 'c1' : 'home');
+        go(b.dataset.act === 'replay' ? ACTIVE[0] : 'home');
       });
     }
   }
@@ -915,16 +1018,22 @@ const SCREENS = {
 
 /* ---------- Chuyển màn hình ---------- */
 let current = null;
+let restartTimer = null;
+let navTimer = null;
 function go(name) {
+  if (restartTimer) { clearTimeout(restartTimer); restartTimer = null; }
+  if (navTimer) { clearTimeout(navTimer); navTimer = null; }
   const delay = current ? 220 : 0;
   current = name;
   app.classList.add('leave');
-  setTimeout(() => {
+  navTimer = setTimeout(() => {
+    navTimer = null;
     app.innerHTML = SCREENS[name].html();
     app.classList.remove('leave', 'enter');
     void app.offsetWidth;
     app.classList.add('enter');
     scrollTo({ top: 0 });
+    embed.revealTop();
     SCREENS[name].init();
   }, delay);
 }

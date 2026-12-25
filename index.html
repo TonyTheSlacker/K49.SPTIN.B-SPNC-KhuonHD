@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hỗ trợ Tin học 6</title>
   <link rel="stylesheet" href="assets/css/style.css?v=20261105b">
+  <link rel="stylesheet" href="assets/css/guide.css">
   <link rel="icon" type="image/png" href="assets/images/Logo Tu Tin.png">
   <style>
     @media (max-width: 640px) {
@@ -48,6 +49,7 @@
               width="295"
               height="202">
 
+            <g id="computer-mascot">
             <!-- Ngôi sao bên trái -->
             <path d="M125 177 L140 210 L174 215 L149 239 L155 273 L125 257 L95 273 L101 239 L75 215 L110 210 Z"
                   fill="#FFB020" stroke="#F08A00" stroke-width="6"
@@ -139,6 +141,7 @@
             <!-- Chấm trang trí -->
             <circle cx="200" cy="489" r="11" fill="#FF8FA3"/>
             <circle cx="704" cy="511" r="9" fill="#4DB8F0"/>
+            </g>
 
           </svg>
 
@@ -171,6 +174,9 @@
       <div class="search-box">
         <input type="search" id="lesson-search-input" placeholder="Gõ tên bài học em muốn tìm...">
       </div>
+      <button type="button" id="open-guide" aria-haspopup="dialog" hidden>
+        <span aria-hidden="true">?</span> Xem hướng dẫn
+      </button>
     </div>
 
     <div id="curriculum-root"></div>
@@ -188,6 +194,66 @@
     </div>
   </footer>
 
+  <dialog class="guide" id="guide" aria-labelledby="guide-title">
+    <div class="guide-head">
+      <h2 id="guide-title">
+        <svg viewBox="0 0 844 576" width="80" aria-hidden="true"><use href="#computer-mascot"/></svg>
+        Hướng dẫn học
+      </h2>
+      <button type="button" id="guide-skip">Bỏ qua</button>
+    </div>
+    <div class="guide-steps" role="group" aria-label="Các bước hướng dẫn"></div>
+    <div class="guide-body" aria-live="polite" aria-atomic="true">
+      <section>
+        <h3>Mở chủ đề</h3>
+        <p>Bấm mũi tên để xem các bài học.</p>
+        <button type="button" class="guide-demo" aria-label="Thử mở chủ đề 1">
+          <span class="guide-card guide-topic">
+            <span><strong>Chủ đề 1</strong>Máy tính và cộng đồng</span>
+            <span class="topic-toggle-arrow guide-target">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </span>
+        </button>
+      </section>
+      <section hidden>
+        <h3>Chọn bài học</h3>
+        <p>Em bấm vào bài mình muốn học.</p>
+        <button type="button" class="guide-demo" aria-label="Thử chọn bài 1">
+          <span class="guide-card guide-lesson">
+            <strong>Bài 1</strong> <span>Thông tin và dữ liệu</span>
+            <span class="lesson-footer guide-target">Bắt đầu học <span>→</span></span>
+          </span>
+        </button>
+      </section>
+      <section hidden>
+        <h3>Học từng bước</h3>
+        <p>Làm xong mỗi phần, em bấm <strong>Tiếp theo</strong>.</p>
+        <button type="button" class="guide-demo" aria-label="Thử sang bước tiếp theo">
+          <span class="btn btn-primary guide-target">Tiếp theo: bước 2 →</span>
+        </button>
+      </section>
+      <section hidden>
+        <h3>Lưu kết quả</h3>
+        <p>Làm xong cả bài, em bấm <strong>Hoàn thành bài học</strong>.</p>
+        <button type="button" class="guide-demo" aria-label="Thử hoàn thành bài học và tới danh sách chủ đề">
+          <span class="btn btn-success guide-target">Hoàn thành bài học</span>
+        </button>
+      </section>
+      <svg class="guide-pointer" viewBox="0 0 60 70" width="58" aria-hidden="true">
+        <path d="M16 10l-4-7M10 18l-8-2M12 27l-7 5M25 9l4-7M32 15l8-4" stroke="#DB7500" stroke-width="4" stroke-linecap="round"/>
+        <path d="M20 19l5 41 10-11 10 17 10-6-11-17 14-3z" fill="white" stroke="#242B54" stroke-width="4" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="guide-actions">
+      <button type="button" id="guide-back">← Quay lại</button>
+      <button type="button" id="guide-next" autofocus>Xem tiếp →</button>
+    </div>
+  </dialog>
+
   <script src="assets/js/main.js?v=20261105b"></script>
+  <script src="assets/js/guide.js"></script>
 </body>
 </html>

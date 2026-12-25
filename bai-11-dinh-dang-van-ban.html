@@ -53,20 +53,21 @@
           <h2 class="lesson-section__title">Khám phá kiến thức</h2>
         </div>
 
-        <p>Xem video tương tác và tìm hiểu các thao tác định dạng cơ bản như phông chữ, cỡ chữ, màu sắc, căn lề.</p>
+        <p>Xem video tương tác và tìm hiểu chức năng của phần mềm soạn thảo, cách căn lề đoạn văn, chọn hướng trang, lề trang và in văn bản.</p>
 
         <div class="interactive-embed">
           <div class="interactive-embed__bar">
-            <span>Video bài giảng · Định dạng văn bản</span>
+            <span>Khám phá · Video tương tác Định dạng văn bản</span>
+            <a href="assets/games/bai-11-kham-pha.html" target="_blank">Mở toàn màn hình ↗</a>
           </div>
-          <iframe title="Video bài giảng - Định dạng văn bản" srcdoc="<!DOCTYPE html><html lang='vi'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><style>html,body{margin:0;min-height:100%;}body{display:grid;place-items:center;background:#0b1220;color:#e5eefc;font-family:Nunito,sans-serif;text-align:center;padding:24px;}div{max-width:420px;line-height:1.6;}strong{display:block;font-size:1.15rem;margin-bottom:8px;}small{display:block;opacity:.8;margin-top:8px;}</style></head><body><div><strong>📺 Video bài giảng Bài 11</strong><div>Nhúng video ngắn hướng dẫn định dạng văn bản cơ bản.</div><small>Placeholder tối cho chế độ dark mode.</small></div></body></html>" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>
+          <iframe title="Khám phá - Định dạng văn bản" src="assets/games/bai-11-kham-pha.html" data-max-height="2400" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>
         </div>
       </section>
 
       <section id="luyen-tap" class="lesson-section">
         <div class="lesson-section__header">
           <span class="section-pill">Hoạt động 3</span>
-          <h2 class="lesson-section__title">Luyện tập &amp; Vận dụng</h2>
+          <h2 id="practice-title" class="lesson-section__title">Luyện tập &amp; Vận dụng</h2>
         </div>
 
         <p>Trình bày thông báo của lớp theo chỉ dẫn, rồi tự làm tấm thiệp chúc mừng thầy cô nhân ngày 20/11.</p>
@@ -88,6 +89,43 @@
   </div>
 
   <script src="assets/js/main.js?v=20261105b"></script>
+  <script>
+    /* Video Khám phá báo đã học xong: chuyển sang mục Luyện tập và làm nổi bật nút Hoàn thành bài học */
+    window.addEventListener('message', function (e) {
+      var d = e.data;
+      var khung = document.querySelector('iframe[src*="bai-11-kham-pha"]');
+      if (!khung || e.source !== khung.contentWindow || !d || d.bai !== 11 || d.phan !== 'khampha' || d.trangThai !== 'xong') return;
+
+      var muc = document.getElementById('practice-title').closest('section');
+      var buoc = Array.prototype.find.call(document.querySelectorAll('.kid-step-pill'), function (b) {
+        return /Luyện tập/.test(b.title);
+      });
+
+      if (buoc && muc.classList.contains('is-hidden-step')) {
+        buoc.click();
+      } else {
+        var dau = document.querySelector('.site-header');
+        window.scrollTo({
+          top: muc.getBoundingClientRect().top + window.scrollY - (dau ? dau.offsetHeight : 0) - 16,
+          behavior: 'smooth'
+        });
+      }
+
+      var nut = document.getElementById('btn-finish-lesson-kid');
+      if (!nut || /đã hoàn thành/i.test(nut.textContent)) return;
+      nut.style.boxShadow = '0 0 0 4px #FF9600';
+      var nhap = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? null
+        : nut.animate(
+            [{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }],
+            { duration: 1200, iterations: Infinity }
+          );
+      nut.addEventListener('click', function () {
+        nut.style.boxShadow = '';
+        if (nhap) nhap.cancel();
+      }, { once: true });
+    });
+  </script>
   <footer class="site-footer">
     <div class="footer-inner">
       <div>

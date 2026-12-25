@@ -5,46 +5,93 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#1f2a44;--muted:#5d6b85;--primary:#d88900;--blue:#4d83d9;--pink:#d95b8a;--ok:#1fa97a;--bad:#e25555;--line:#f1dfb0;--shadow:0 12px 24px rgba(60,49,22,.12)}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:1rem;color:var(--ink);font-family:'Be Vietnam Pro','Segoe UI',Arial,sans-serif;background:radial-gradient(circle at 10% 10%,rgba(255,214,102,.35),transparent 35%),linear-gradient(135deg,#fff8eb,#fef3d9)}button{font-family:inherit}.game{max-width:1000px;margin:auto}.top{display:flex;justify-content:space-between;gap:1rem;align-items:center}.tag{background:var(--ink);color:#fff;border-radius:12px;padding:.3rem .75rem;font-weight:800;font-size:.88rem}.score{background:#fff;border:2px solid var(--line);border-radius:999px;padding:.35rem .9rem;font-weight:800}.score b{color:var(--primary)}h1{font:800 clamp(1.8rem,5vw,2.6rem)/1 'Be Vietnam Pro','Segoe UI',Arial,sans-serif;margin:.9rem 0 .2rem;color:var(--primary)}.lead{color:var(--muted);margin:0 0 1rem;line-height:1.5}.pool{display:flex;flex-wrap:wrap;justify-content:center;gap:.65rem;min-height:78px;padding:.8rem;border:3px dashed #cfd3ee;border-radius:18px;background:rgba(255,255,255,.6);margin-bottom:1rem}.card{border:3px solid #e5e7f5;border-radius:14px;background:#fff;padding:.65rem .9rem;font-weight:800;line-height:1.3;box-shadow:var(--shadow);cursor:pointer;user-select:none;transition:transform .15s,border-color .15s,background .15s}.card:focus-visible{outline:3px solid var(--primary)}.card.selected{border-color:var(--primary);background:#fff8e6;box-shadow:0 0 0 4px rgba(243,169,0,.22);transform:translateY(-2px)}.card.placed{display:none}.zones{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.zone{min-height:180px;border-radius:22px;background:#fff;padding:.9rem;box-shadow:var(--shadow);border-top:8px solid var(--zone);transition:transform .15s,background .2s}.zone.info{--zone:var(--pink)}.zone.data{--zone:var(--blue)}.zone h2{font:800 1.35rem 'Be Vietnam Pro','Segoe UI',Arial,sans-serif;color:var(--zone);margin:0}.zone p{color:var(--muted);font-size:.9rem;margin:.1rem 0 .7rem}.zone.over{transform:scale(1.02);background:#fff8e6}.placed-card{border:2px solid var(--ok);border-radius:12px;background:#eafaf4;color:#15805b;padding:.5rem .7rem;margin:.4rem 0;font-weight:700}.message{min-height:2em;margin:.9rem 0 0;padding:.7rem .9rem;border-radius:14px;background:#fff8e6;font-weight:700;line-height:1.4}.message.ok{background:#eafaf4;color:#15805b}.message.bad{background:#fff1f1;color:#b42323}.reset{margin-top:.7rem;border:0;border-radius:999px;padding:.65rem 1.1rem;background:var(--primary);color:#fff;font-weight:800;box-shadow:0 4px 0 #a86400;cursor:pointer}@media(max-width:620px){body{padding:.75rem}.zones{grid-template-columns:1fr}.zone{min-height:130px}.top{align-items:flex-start}}
+.zone{cursor:pointer}.zone:focus-visible{outline:3px solid #075895}
+.zone.info{--zone:#a32c57}.zone.data{--zone:#255da6}.reset{background:#975406}.card{font-size:1rem;min-height:48px}
 </style></head>
-<body><main class="game" aria-labelledby="title"><div class="top"><span class="tag">LUYỆN TẬP &amp; VẬN DỤNG</span><span class="score">Đúng: <b id="score">0</b>/6</span></div><h1 id="title">Nhà phân loại tài ba</h1><p class="lead">Kéo thẻ vào giỏ hoặc chọn thẻ rồi chọn giỏ. Kéo sai, thẻ sẽ quay lại để em thử lần nữa.</p><section class="pool" id="pool" aria-label="Các thẻ cần phân loại"><div class="card" draggable="true" tabindex="0" data-kind="data">🔔 Tiếng trống trường</div><div class="card" draggable="true" tabindex="0" data-kind="data">🔢 Số 30°C</div><div class="card" draggable="true" tabindex="0" data-kind="data">🚦 Màu đỏ của đèn</div><div class="card" draggable="true" tabindex="0" data-kind="info">🌧️ Dự báo hôm nay có mưa</div><div class="card" draggable="true" tabindex="0" data-kind="info">📣 Tiết học bắt đầu lúc 8 giờ</div><div class="card" draggable="true" tabindex="0" data-kind="info">🗺️ Biết đường đến thư viện</div></section><section class="zones"><div class="zone data" data-kind="data" tabindex="0"><h2>📦 Giỏ Dữ liệu</h2><p>Chữ, số, hình ảnh, âm thanh được ghi nhận.</p><div class="placed"></div></div><div class="zone info" data-kind="info" tabindex="0"><h2>💡 Giỏ Thông tin</h2><p>Điều em hiểu hoặc biết được từ dữ liệu.</p><div class="placed"></div></div></section><p class="message" id="message" role="status" aria-live="polite">Chọn một thẻ và kéo vào giỏ phù hợp.</p><button class="reset" type="button" id="reset">↻ Chơi lại</button></main>
+<body>
+<main class="game">
+  <div class="top"><span id="round" class="tag"></span><span class="score">Đã xếp <b id="score">0</b>/12</span></div>
+  <h1>Nhà phân loại tài ba</h1>
+  <p class="lead">Chạm một thẻ, rồi chạm giỏ phù hợp. Em cũng có thể kéo thẻ hoặc dùng phím Tab và Enter.</p>
+  <section id="pool" class="pool" aria-label="Thẻ cần xếp"></section>
+  <div class="zones">
+    <div role="button" tabindex="0" class="zone data" data-bin="0">
+      <h2>Giỏ dữ liệu</h2><p>Chữ, số, hình ảnh, âm thanh em ghi nhận.</p><div class="placed"></div>
+    </div>
+    <div role="button" tabindex="0" class="zone info" data-bin="1">
+      <h2>Giỏ thông tin</h2><p>Điều em hiểu được từ dữ liệu.</p><div class="placed"></div>
+    </div>
+  </div>
+  <p id="message" class="message" role="status"></p>
+  <button class="reset" id="next" hidden>Lượt tiếp →</button>
+  <button class="reset" id="reset">Chơi lại</button>
+</main>
 <script>
-const pool=document.querySelector('#pool'),message=document.querySelector('#message'),score=document.querySelector('#score');let dragged=null,points=0;
-function selectCard(card){if(!card||card.classList.contains('placed'))return;document.querySelectorAll('.card.selected').forEach(c=>c.classList.remove('selected'));dragged=card;card.classList.add('selected');message.textContent='Đã chọn thẻ. Bây giờ hãy bấm vào giỏ phù hợp.';message.className='message';}
-function bindCard(card){card.addEventListener('dragstart',()=>{selectCard(card);card.style.opacity='.45'});card.addEventListener('dragend',()=>{card.style.opacity=''});card.addEventListener('click',()=>selectCard(card));card.addEventListener('keydown',event=>{if(event.key!=='Enter'&&event.key!==' ')return;event.preventDefault();selectCard(card);});}
-document.querySelectorAll('.card').forEach(bindCard);
-function handleZoneAttempt(zone){if(!dragged||dragged.classList.contains('placed'))return;if(zone.dataset.kind===dragged.dataset.kind)place(dragged,zone);else{message.textContent='💭 Thẻ chưa đúng giỏ. Hãy đọc kỹ nội dung rồi thử lại.';message.className='message bad';zone.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:280});}}
-document.querySelectorAll('.zone').forEach(zone=>{zone.addEventListener('click',()=>handleZoneAttempt(zone));zone.addEventListener('keydown',event=>{if(event.key!=='Enter'&&event.key!==' ')return;event.preventDefault();handleZoneAttempt(zone);});zone.addEventListener('dragover',event=>{event.preventDefault();zone.classList.add('over')});zone.addEventListener('dragleave',()=>zone.classList.remove('over'));zone.addEventListener('drop',event=>{event.preventDefault();zone.classList.remove('over');handleZoneAttempt(zone);});});
-function place(card,zone){if(!card||card.classList.contains('placed'))return;const copy=document.createElement('div');copy.className='placed-card';copy.textContent=card.textContent;zone.querySelector('.placed').append(copy);card.classList.remove('selected');card.classList.add('placed');dragged=null;points++;score.textContent=points;const total=document.querySelectorAll('.card').length;message.textContent=points===total?'🎉 Hoàn thành! Em đã phân loại đúng tất cả thẻ.':'✅ Chính xác! Chọn thẻ tiếp theo.';message.className='message ok';}document.querySelector('#reset').addEventListener('click',()=>location.reload());
-</script>
-<script>
-const extraCards=[
-	{text:'📅 Ngày 2 tháng 9',kind:'data'},
-	{text:'🖼️ Hình ảnh lá cờ',kind:'data'},
-	{text:'🔊 Âm thanh tiếng chuông',kind:'data'},
-	{text:'☁️ Biết trời sắp mưa',kind:'info'},
-	{text:'🚌 Biết xe buýt sắp đến',kind:'info'},
-	{text:'📚 Hiểu nội dung bài học',kind:'info'}
+'use strict';
+const batches = [
+  [['Tiếng trống trường',0],['Biết trời sắp mưa',1],['Số đo 30 °C',0],['Biết tiết học bắt đầu lúc 8 giờ',1]],
+  [['Biết đường đến thư viện',1],['Màu đỏ trên đèn',0],['Hình lá cờ',0],['Biết xe buýt sắp đến',1]],
+  [['Dãy số 02/09 trên lịch',0],['Hiểu nội dung bài học',1],['Biết hôm nay cần áo mưa',1],['Âm thanh tiếng chuông',0]]
 ];
-score.parentElement.lastChild.textContent='/12';
-extraCards.forEach(({text,kind})=>{
-	const card=document.createElement('div');
-	card.className='card';
-	card.draggable=true;
-	card.tabIndex=0;
-	card.dataset.kind=kind;
-	card.textContent=text;
-	pool.append(card);
-	bindCard(card);
-});
-</script><script>
-document.querySelectorAll('.zone').forEach(zone => {
-  zone.tabIndex = 0;
-  zone.setAttribute('role', 'button');
-  zone.addEventListener('keydown', event => {
-    if (['Enter',' '].includes(event.key)) {
-      event.preventDefault();
-      zone.click();
-    }
+const get=id=>document.getElementById(id);
+const bins=[...document.querySelectorAll('.zone')];
+let batch=0,points=0,selected=null;
+function message(text,kind='') {
+  get('message').textContent=text;
+  get('message').className='message '+kind;
+}
+function choose(card) {
+  if(selected) selected.classList.remove('selected');
+  selected=card;
+  card.classList.add('selected');
+  message('Em đã chọn “'+card.textContent+'”. Chọn giỏ cho thẻ này.');
+}
+function place(bin) {
+  if(!selected) return message('Em chọn một thẻ trước nhé.');
+  if(selected.dataset.bin!==bin.dataset.bin) {
+    return message(selected.dataset.bin==='0'?'Em nhìn hoặc nghe được điều này trực tiếp. Thử giỏ còn lại nhé.':'Đây là điều em đã hiểu ra. Thử giỏ còn lại nhé.','bad');
+  }
+  const item=document.createElement('div');
+  item.textContent='✓ '+selected.textContent;
+  item.className='placed-card';
+  bin.querySelector('.placed').appendChild(item);
+  selected.remove();
+  selected=null;
+  get('score').textContent=++points;
+  const nextCard=get('pool').querySelector('button');
+  get('next').hidden=!!nextCard || points===12;
+  message(points===12?'Em đã xếp đúng cả 12 thẻ!':nextCard?'Đúng rồi! Chọn thêm một thẻ nhé.':'Em đã xếp xong 4 thẻ.','ok');
+  (nextCard || get(points===12?'reset':'next')).focus();
+}
+function openBatch() {
+  selected=null;
+  get('round').textContent='Lượt '+(batch+1)+'/3';
+  get('pool').replaceChildren();
+  get('next').hidden=true;
+  bins.forEach(bin=>bin.querySelector('.placed').replaceChildren());
+  batches[batch].forEach(([label,kind])=>{
+    const card=document.createElement('button');
+    card.className='card';
+    card.draggable=true;
+    card.dataset.bin=String(kind);
+    card.textContent=label;
+    card.addEventListener('click',()=>choose(card));
+    card.addEventListener('dragstart',e=>{choose(card);e.dataTransfer.setData('text/plain',label)});
+    get('pool').appendChild(card);
   });
+  message('Mỗi lượt có bốn thẻ. Em hãy chọn một thẻ.');
+  if(batch) get('pool').querySelector('button').focus();
+}
+bins.forEach(bin=>{
+  bin.addEventListener('click',()=>place(bin));
+  bin.addEventListener('keydown',e=>{
+    if(['Enter',' '].includes(e.key)){e.preventDefault();place(bin)}
+  });
+  bin.addEventListener('dragover',e=>e.preventDefault());
+  bin.addEventListener('drop',e=>{e.preventDefault();place(bin)});
 });
-</script></body></html>
+get('next').addEventListener('click',()=>{batch++;openBatch()});
+get('reset').addEventListener('click',()=>{batch=0;points=0;get('score').textContent=0;openBatch()});
+openBatch();
+</script>
+</body></html>

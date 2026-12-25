@@ -273,7 +273,8 @@ function upgradeKidFriendlyLayout() {
   window.__hcmueKidLayoutInitialized = true;
 
   const path = window.location.pathname.split('/').pop() || 'index.html';
-  const currentLesson = LESSONS_DATA.find(item => item.file === path);
+  const labId = document.querySelector('main[data-lab]')?.dataset.lab;
+  const currentLesson = LESSONS_DATA.find(item => item.file === path || (labId && item.id === Number(labId)));
   const completed = getCompletedLessons();
 
   // 1. Đảm bảo mọi trang đều có cùng một thanh đầu trang
@@ -500,10 +501,43 @@ function upgradeKidFriendlyLayout() {
   });
 
   const pillButtons = Array.from(stepperBar.querySelectorAll('.kid-step-pill'));
+  let lab;
+  if (labId) {
+    document.getElementById('btn-finish-lesson-kid').disabled = true;
+    if (window.createTinHocLab && window.TinHocScenes && window.TinHocMissions) {
+      const id = currentLesson.id;
+      lab = window.createTinHocLab({
+        root: mainEl, sections, pills: pillButtons,
+        jump: index => updateStepView(index, false),
+        completed: () => getCompletedLessons().includes(id),
+        async saveLesson() {
+          const user = authState.user;
+          if (!user) return toggleLessonComplete(id, true);
+          const result = await apiRequest('/api/progress/toggle', {
+            method: 'POST', body: {lessonId: id, forceDone: true}
+          });
+          if (authState.user !== user || !result.completed || !result.completedLessons?.includes(id)) {
+            throw new Error('Chưa xác nhận tiến độ.');
+          }
+          authState.completedLessons = result.completedLessons;
+          updateHeaderStars();
+          updateOverallProgress();
+        }
+      });
+    } else {
+      const notice = mainEl.querySelector('.lab-alert');
+      notice.hidden = false;
+      notice.textContent = 'Chưa tải được trò chơi. Em hãy tải lại trang.';
+    }
+  }
   const toggleModeBtn = document.getElementById('btn-toggle-view-mode');
   const toggleStepsBtn = document.getElementById('btn-toggle-steps-list');
 
   if (toggleStepsBtn) {
+    if (labId && window.innerWidth > 1100) {
+      stepperBar.classList.add('is-steps-open');
+      toggleStepsBtn.setAttribute('aria-expanded', 'true');
+    }
     toggleStepsBtn.addEventListener('click', () => {
       const nextOpen = !stepperBar.classList.contains('is-steps-open');
       stepperBar.classList.toggle('is-steps-open', nextOpen);
@@ -528,10 +562,12 @@ function upgradeKidFriendlyLayout() {
 
     pillButtons.forEach((btn, idx) => {
       btn.classList.toggle('is-active', !showAllMode && idx === activeStepIndex);
-      if (idx < activeStepIndex) {
+      if (!labId && idx < activeStepIndex) {
         btn.classList.add('is-done');
       }
     });
+
+    lab?.visit(activeStepIndex);
 
     // Tự động đo lại chiều cao iframe trong bước vừa mở
     setTimeout(triggerAllIframeResize, 80);
@@ -573,6 +609,7 @@ function upgradeKidFriendlyLayout() {
 
     const finishBtn = e.target.closest('#btn-finish-lesson-kid');
     if (finishBtn) {
+      if (labId) return lab?.finish();
       toggleLessonComplete(currentLesson.id, true);
       finishBtn.textContent = 'Tuyệt vời! Em đã hoàn thành bài học';
       launchConfetti();
@@ -594,7 +631,7 @@ function upgradeKidFriendlyLayout() {
     if (authModalEl && !authModalEl.hidden) return;
     const activeEl = document.activeElement;
     if (['INPUT', 'TEXTAREA', 'SELECT', 'VIDEO', 'AUDIO'].includes(activeEl?.tagName) || activeEl?.isContentEditable) return;
-    if (showAllMode) return;
+    if (showAllMode || (labId && (document.fullscreenElement || mainEl.querySelector('.interactive-embed.expanded')))) return;
     if (e.key === 'ArrowRight' && activeStepIndex < sections.length - 1) {
       updateStepView(activeStepIndex + 1, true);
     } else if (e.key === 'ArrowLeft' && activeStepIndex > 0) {

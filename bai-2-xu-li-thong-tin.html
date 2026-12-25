@@ -1,19 +1,20 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bài 2. Xử lí thông tin</title>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261105b" />
-  <link rel="icon" type="image/png" href="assets/images/Logo Tu Tin.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261105b">
+  <link rel="icon" type="image/png" href="assets/images/Logo Tu Tin.png">
+  <link rel="stylesheet" href="assets/games/mission.css?v=4">
 </head>
 <body>
-  <header class="site-header">    
-  </header>
+  <header class="site-header"></header>
 
   <div class="container lesson-layout">
     <!-- Nội dung bài học chính -->
-    <main class="lesson-main">
+    <main class="lesson-main" data-lab="2">
       <header id="yeu-cau-can-dat" class="lesson-header">
         <div style="display: flex; gap: 0.5rem; align-items: center;">
           <span class="topic-code">Bài 02</span>
@@ -24,129 +25,59 @@
         <div class="objectives-box">
           <div class="objectives-box__title">Sau bài học này em sẽ</div>
           <ul>
-            <li>Nêu được <strong>bốn hoạt động cơ bản</strong> trong quá trình xử lí thông tin: <em>Thu nhận, Lưu trữ, Biến đổi (Xử lí)</em> và <em>Truyền thông tin</em>.</li>
-            <li>Giải thích được <strong>máy tính là công cụ hiệu quả</strong> để thu nhận, lưu trữ, xử lí và truyền thông tin.</li>
-            <li>Phân loại được các công việc cụ thể trong học tập và đời sống theo bốn hoạt động xử lí thông tin.</li>
+            <li>Nhận ra bốn hoạt động xử lí thông tin.</li>
+            <li>Ghép mỗi hoạt động với bộ phận tương ứng của máy tính.</li>
           </ul>
         </div>
       </header>
 
-      <section id="khoi-dong" class="lesson-section">
+      <div class="lab-alert" role="status" hidden></div>
+      <noscript>Em cần bật JavaScript để chơi và lưu tiến độ.</noscript>
+
+      <section id="khoi-dong" class="lesson-section" data-games="goal">
         <div class="lesson-section__header">
           <span class="section-pill">Hoạt động 1</span>
-          <h2 class="lesson-section__title">Khởi động: Tình huống cầu thủ thực hiện quả phạt đền 11m</h2>
+          <h2 class="lesson-section__title">Khởi động</h2>
         </div>
-
-        <p>
-          <strong>Tình huống mở đầu (SGK trang 9):</strong> Hãy quan sát một cầu thủ bóng đá thực hiện quả phạt đền.
-          <em>Mắt liên tục xác định vị trí của thủ môn</em>, anh phải <em>đánh giá xem góc nào của cầu môn là sơ hở nhất</em>.
-          Sải bước, lấy đà, trong khoảnh khắc, anh khuất phục thủ môn bằng <em>một cú sút má trong vào góc trên bên trái cầu môn</em>.
-        </p>
-
+        <p>Theo dõi quỹ đạo bóng và đưa thủ môn đến đúng vị trí.</p>
         <div class="interactive-embed">
           <div class="interactive-embed__bar">
-            <span>Phiếu tương tác 2.1 · Mô phỏng 4 bước xử lí thông tin trong tình huống sút phạt 11m</span>
-            <a href="assets/games/bai-2-khoi-dong.html" target="_blank">Mở toàn màn hình ↗</a>
+            <span>Khởi động · Cú sút bí ẩn</span>
+            <button type="button" class="lab-expand">Mở toàn màn hình ↗</button>
           </div>
-          <iframe src="assets/games/bai-2-khoi-dong.html" data-max-height="2400" title="Trò chơi khởi động Bài 2"></iframe>
+          <iframe title="Cú sút bí ẩn" data-max-height="3200" allowfullscreen></iframe>
         </div>
       </section>
 
-      <section id="kham-pha-1" class="lesson-section">
+      <section id="kham-pha" class="lesson-section is-hidden-step" data-games="keeper computer">
         <div class="lesson-section__header">
-          <span class="section-pill">Khám phá 1</span>
-          <h2 class="lesson-section__title">1. Xử lí thông tin ở con người</h2>
+          <span class="section-pill">Hoạt động 2</span>
+          <h2 class="lesson-section__title">Khám phá kiến thức</h2>
         </div>
-
-        <div class="sgk-activity-box">
-          <span class="sgk-activity-box__label">Phân tích quá trình xử lí thông tin của bộ não</span>
-          <p>
-            Trong tình huống sút phạt đền ở trên, bộ não của cầu thủ đã thực hiện liên tiếp 4 hoạt động:
-            (1) <strong>Thu nhận thông tin</strong> qua đôi mắt quan sát thủ môn;
-            (2) <strong>Lưu trữ thông tin</strong> trong trí nhớ về vị trí thủ môn và kinh nghiệm sút phạt;
-            (3) <strong>Biến đổi (xử lí) thông tin</strong> trong não để phán đoán góc sút sơ hở nhất;
-            (4) <strong>Truyền thông tin</strong> điều khiển đôi chân thực hiện cú sút chính xác.
-          </p>
-        </div>
-
-        <div class="sgk-core-box">
-          <span class="sgk-core-box__label">Kiến thức cốt lõi cần ghi nhớ</span>
-          <ul>
-            <li>Quá trình xử lí thông tin gồm bốn hoạt động cơ bản: <strong>Thu nhận thông tin, Lưu trữ thông tin, Biến đổi (xử lí) thông tin</strong> và <strong>Truyền thông tin</strong>.</li>
-            <li>Con người thu nhận thông tin qua các giác quan (nghe, nhìn, chạm, nếm, ngửi); lưu trữ và biến đổi thông tin trong bộ não.</li>
-          </ul>
+        <p>Tìm hiểu cách thủ môn và máy tính thu nhận, lưu trữ, xử lí và truyền thông tin.</p>
+        <div class="interactive-embed">
+          <div class="interactive-embed__bar">
+            <span>Khám phá kiến thức · Từ sân bóng đến phòng máy</span>
+            <button type="button" class="lab-expand">Mở toàn màn hình ↗</button>
+          </div>
+          <iframe title="Từ sân bóng đến phòng máy" data-max-height="3200" allowfullscreen></iframe>
         </div>
       </section>
 
-      <section id="kham-pha-2" class="lesson-section">
-        <div class="lesson-section__header">
-          <span class="section-pill">Khám phá 2</span>
-          <h2 class="lesson-section__title">2. Xử lí thông tin trong máy tính</h2>
-        </div>
-
-        <p>
-          Con người có giới hạn về khả năng tính toán những con số rất lớn hoặc ghi nhớ khối lượng dữ liệu khổng lồ.
-          Máy tính được phát minh để hỗ trợ con người thực hiện đầy đủ 4 hoạt động của quá trình xử lí thông tin một cách
-          nhanh chóng, chính xác và bền bỉ:
-        </p>
-
-        <ul style="padding-left: 1.35rem; margin: 0.75rem 0 1rem; color: var(--text-secondary);">
-          <li><strong>Thu nhận dữ liệu đầu vào:</strong> Qua bàn phím, chuột, micro, máy ảnh số, cảm biến.</li>
-          <li><strong>Xử lí dữ liệu:</strong> Bộ xử lí trung tâm (CPU) tính toán và biến đổi dữ liệu thành thông tin hữu ích.</li>
-          <li><strong>Lưu trữ dữ liệu:</strong> Bộ nhớ trong (RAM) và bộ nhớ ngoài (ổ cứng, thẻ nhớ, USB – chính là các <em>vật mang tin</em>).</li>
-          <li><strong>Truyền và xuất thông tin:</strong> Hiển thị lên màn hình, phát ra loa, in ra giấy hoặc gửi qua mạng Internet.</li>
-        </ul>
-
-        <div class="sgk-core-box">
-          <span class="sgk-core-box__label">Kiến thức cốt lõi cần ghi nhớ</span>
-          <ul>
-            <li>Máy tính có các bộ phận đảm nhận cả bốn hoạt động của quá trình xử lí thông tin tương tự như ở con người.</li>
-            <li>Máy tính là công cụ hiệu quả để thu nhận, lưu trữ, xử lí và truyền thông tin với tốc độ cao và độ chính xác lớn.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="luyen-tap" class="lesson-section">
+      <section id="luyen-tap" class="lesson-section is-hidden-step" data-games="jobs score">
         <div class="lesson-section__header">
           <span class="section-pill">Hoạt động 3</span>
-          <h2 class="lesson-section__title">Luyện tập củng cố (SGK trang 11)</h2>
+          <h2 class="lesson-section__title">Luyện tập &amp; Vận dụng</h2>
         </div>
-
-        <div class="sgk-activity-box">
-          <span class="sgk-activity-box__label">Bài tập phân loại hoạt động xử lí thông tin</span>
-          <p><strong>Câu 1:</strong> Vật mang tin xuất hiện trong hoạt động nào của quá trình xử lí thông tin? Bộ nhớ ngoài của máy tính đóng vai trò gì?</p>
-          <p style="margin-top: 0.35rem; font-size: 0.9rem; color: var(--text-secondary);">
-            <em>Hướng dẫn:</em> Vật mang tin xuất hiện trong hoạt động <strong>lưu trữ</strong> và <strong>truyền</strong> thông tin. Bộ nhớ ngoài (ổ cứng, USB) là vật mang tin.
-          </p>
-          <hr style="border: none; border-top: 1px dashed #bfdbfe; margin: 0.85rem 0;" />
-          <p><strong>Câu 2:</strong> Hãy phân loại các công việc sau đây theo bốn hoạt động xử lí thông tin:</p>
-          <ul style="padding-left: 1.25rem; margin-top: 0.4rem; color: var(--text-primary);">
-            <li>a) Quan sát đường đi của một chiếc tàu biển &rarr; <strong>Thu nhận thông tin</strong>.</li>
-            <li>b) Ghi chép các sự kiện của một chuyến tham quan vào sổ tay &rarr; <strong>Lưu trữ thông tin</strong>.</li>
-            <li>c) Chuyển thể một bài văn xuôi thành văn vần &rarr; <strong>Xử lí (biến đổi) thông tin</strong>.</li>
-            <li>d) Thuyết trình chủ đề tình bạn trước tập thể lớp &rarr; <strong>Truyền thông tin</strong>.</li>
-          </ul>
+        <p>Phân loại công việc rồi dùng máy tính lập và gửi bảng kết quả thi đấu.</p>
+        <div class="interactive-embed">
+          <div class="interactive-embed__bar">
+            <span>Luyện tập &amp; Vận dụng · Tổ phóng viên thể thao</span>
+            <button type="button" class="lab-expand">Mở toàn màn hình ↗</button>
+          </div>
+          <iframe title="Tổ phóng viên thể thao" data-max-height="3200" allowfullscreen></iframe>
         </div>
-      </section>
-
-      <section id="van-dung" class="lesson-section">
-        <div class="lesson-section__header">
-          <span class="section-pill">Hoạt động 4</span>
-          <h2 class="lesson-section__title">Vận dụng thực tiễn</h2>
-        </div>
-
-        <div class="sgk-activity-box" style="background-color: var(--sgk-practice-bg); border-color: #bbf7d0; border-left-color: var(--sgk-practice-border);">
-          <span class="sgk-activity-box__label" style="color: var(--sgk-practice-border);">Nhiệm vụ lập kế hoạch chuyến đi tham quan của lớp (SGK trang 11)</span>
-          <p>
-            Giả sử lớp em chuẩn bị tổ chức một chuyến đi dã ngoại. Em hãy mô tả những việc cần làm gắn với 4 hoạt động xử lí thông tin:
-          </p>
-          <ul style="padding-left: 1.25rem; margin-top: 0.5rem; color: var(--text-secondary);">
-            <li><strong>Thu nhận thông tin:</strong> Tìm hiểu đi đâu, đi với ai, thời tiết thế nào, tham quan những địa điểm gì, ăn gì, mặc trang phục gì.</li>
-            <li><strong>Lưu trữ thông tin:</strong> Ghi chép lại các thông tin tìm hiểu được vào sổ tay hoặc tệp văn bản trên máy tính để không bị quên.</li>
-            <li><strong>Xử lí thông tin:</strong> Tổng hợp nội dung đã ghi chép thành bảng phân công hoặc sơ đồ tư duy kế hoạch chuyến đi.</li>
-            <li><strong>Truyền thông tin:</strong> Trình bày bản kế hoạch với giáo viên chủ nhiệm và gửi thông báo cho các bạn trong lớp.</li>
-          </ul>
-        </div>
+        <div class="ms-report" aria-live="polite"></div>
       </section>
 
       <nav class="lesson-pagination" aria-label="Chuyển bài học">
@@ -156,7 +87,10 @@
     </main>
   </div>
 
-  <script src="assets/js/main.js?v=20261105b"></script>
+  <script src="assets/games/mission-data.js?v=4"></script>
+  <script src="assets/games/mission-scenes.js?v=4"></script>
+  <script src="assets/games/mission.js?v=4"></script>
+  <script src="assets/js/main.js?v=20261105b-lab4"></script>
   <footer class="site-footer">
     <div class="footer-inner">
       <div>

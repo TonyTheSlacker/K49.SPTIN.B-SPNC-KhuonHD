@@ -190,14 +190,14 @@
           <div class="pitch-bg rounded-3xl border-4 border-emerald-800 shadow-xl p-4 sm:p-6 flex flex-col justify-between min-h-[420px] sm:min-h-[460px] relative">
 
             <!-- Bảng tỉ số trên sân -->
-            <div class="flex items-center justify-between bg-slate-900/85 backdrop-blur text-white px-4 py-2 rounded-2xl border border-white/20 z-10">
+            <div class="flex flex-wrap items-center justify-between gap-1.5 bg-slate-900/85 backdrop-blur text-white px-4 py-2 rounded-2xl border border-white/20 z-10">
               <div class="flex items-center gap-2">
                 <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
                 <span id="round-label" class="font-black text-xs sm:text-sm uppercase tracking-wider text-amber-300">
                   Lượt sút 1 / 3
                 </span>
               </div>
-              <div class="text-xs sm:text-sm font-bold text-emerald-200" id=" keeper-hint-banner">
+              <div class="text-xs sm:text-sm font-bold text-emerald-200" id="keeper-hint-banner">
                 👉 Bước 1: Hãy bấm "Quan sát thủ môn"
               </div>
               <div class="flex items-center gap-1.5 font-black text-sm">
@@ -249,7 +249,7 @@
 
                 <!-- THỦ MÔN (GOALKEEPER SVG) -->
                 <div id="goalkeeper" class="absolute bottom-1 left-[58%] -translate-x-1/2 z-20 pointer-events-none flex flex-col items-center">
-                  <div id="keeper-speech" class="bg-rose-600 text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow mb-1 whitespace-nowrap">
+                  <div id="keeper-speech" class="bg-rose-600 text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-xl shadow mb-1 max-w-[180px] text-center leading-tight">
                     🧤 Thủ môn đang lệch phải!
                   </div>
                   <div class="w-16 h-20 sm:w-20 sm:h-24 flex items-center justify-center filter drop-shadow-lg">
@@ -607,7 +607,7 @@
           <div class="font-black text-amber-900">1. Mục tiêu sư phạm (Theo SGK & SGV Tin học 6 KNTT):</div>
           <ul class="list-disc list-inside mt-1 space-y-1">
             <li>Tạo tâm thế hứng thú cho học sinh thông qua tình huống cầu thủ sút phạt đền 11m (SGK trang 9).</li>
-            <li>Giúp học sinh trực quan hóa các hoạt động diễn ra trong trí óc cầu thủ chỉ trong khoảnh khắc ngắn ngủi: <strong>Thu nhận $\rightarrow$ Lưu trữ $\rightarrow$ Biến đổi (Xử lí) $\rightarrow$ Truyền thông tin</strong>.</li>
+            <li>Giúp học sinh trực quan hóa các hoạt động diễn ra trong trí óc cầu thủ chỉ trong khoảnh khắc ngắn ngủi: <strong>Thu nhận &rarr; Lưu trữ &rarr; Biến đổi (Xử lí) &rarr; Truyền thông tin</strong>.</li>
           </ul>
         </div>
 
@@ -794,13 +794,18 @@
       document.getElementById('score-display').textContent = totalScore;
     }
 
+    let shootTimer = null;
+
     function loadPenaltyRound() {
+      if (shootTimer) { clearTimeout(shootTimer); shootTimer = null; }
       const r = penaltyRounds[currentRoundIdx];
       hasObserved = false;
       selectedCornerIdx = null;
 
       document.getElementById('round-label').textContent = `Lượt sút ${r.round} / ${penaltyRounds.length}`;
-      document.getElementById(' keeper-hint-banner').textContent = '👉 Bước 1: Hãy bấm "Quan sát thủ môn"';
+      document.getElementById('keeper-hint-banner').textContent = '👉 Bước 1: Hãy bấm "Quan sát thủ môn"';
+      const step3Text = document.getElementById('step-3-text');
+      if (step3Text) step3Text.textContent = 'Phân tích góc sơ hở nhất ➔ Chọn góc sút trên cầu môn!';
 
       // Đặt lại vị trí thủ môn & bóng
       const keeper = document.getElementById('goalkeeper');
@@ -808,7 +813,7 @@
       keeper.style.bottom = '4px';
       keeper.style.transform = 'translateX(-50%) rotate(0deg)';
       document.getElementById('keeper-speech').textContent = '🧤 Đố bạn đoán được góc sơ hở!';
-      document.getElementById('keeper-speech').className = 'bg-slate-800 text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow mb-1 whitespace-nowrap';
+      document.getElementById('keeper-speech').className = 'bg-slate-800 text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-xl shadow mb-1 max-w-[180px] text-center leading-tight';
 
       const ball = document.getElementById('soccer-ball');
       ball.style.left = '50%';
@@ -859,9 +864,9 @@
 
       const r = penaltyRounds[currentRoundIdx];
       document.getElementById('keeper-speech').textContent = `👁️ ${r.keeperHint}`;
-      document.getElementById('keeper-speech').className = 'bg-amber-400 text-slate-950 text-[11px] font-black px-2.5 py-0.5 rounded-full shadow mb-1 whitespace-nowrap animate-bounce';
+      document.getElementById('keeper-speech').className = 'bg-amber-400 text-slate-950 text-[11px] font-black px-2.5 py-0.5 rounded-xl shadow mb-1 max-w-[190px] text-center leading-tight animate-bounce';
 
-      document.getElementById(' keeper-hint-banner').textContent = '👉 Bước 2 & 3: Hãy chọn góc cầu môn sơ hở nhất!';
+      document.getElementById('keeper-hint-banner').textContent = '👉 Bước 2 & 3: Hãy chọn góc cầu môn sơ hở nhất!';
 
       // Đánh dấu hoàn thành bước 1, kích hoạt bước 2 & 3
       const btnObs = document.getElementById('btn-observe');
@@ -899,7 +904,7 @@
       }
 
       document.getElementById('step-3-text').innerHTML = `Đã quyết định sút vào: <strong class="text-emerald-700">${cornerCoords[cornerIdx].name}</strong>`;
-      document.getElementById(' keeper-hint-banner').textContent = '👉 Bước 4: Bấm "Thực hiện cú sút!"';
+      document.getElementById('keeper-hint-banner').textContent = '👉 Bước 4: Bấm "Thực hiện cú sút!"';
 
       // Kích hoạt bước 4: Truyền thông tin điều khiển chân sút bóng
       setBrainStepState(4);
@@ -945,7 +950,9 @@
         keeper.style.transform = 'translateX(-50%) scale(1.05)';
       }
 
-      setTimeout(() => {
+      if (shootTimer) clearTimeout(shootTimer);
+      shootTimer = setTimeout(() => {
+        shootTimer = null;
         const fb = document.getElementById('shot-feedback');
         const fbIcon = document.getElementById('shot-feedback-icon');
         const fbTitle = document.getElementById('shot-feedback-title');
@@ -1057,11 +1064,36 @@
     ];
 
     let currentQuizIdx = 0;
-    let quizAnswered = false;
+    let answeredQuiz = {};
+
+    function applyQuizFeedbackUI(q, optIdx) {
+      const chosen = q.options[optIdx];
+      const fb = document.getElementById('quiz-feedback');
+      q.options.forEach((opt, idx) => {
+        const btn = document.getElementById(`quiz-opt-${idx}`);
+        btn.disabled = true;
+        if (opt.correct) {
+          btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-extrabold text-sm sm:text-base text-emerald-900 flex items-start gap-3 shadow-sm';
+        } else if (idx === optIdx && !opt.correct) {
+          btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-rose-400 bg-rose-50 font-bold text-sm sm:text-base text-rose-800 flex items-start gap-3';
+        } else {
+          btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-slate-200 opacity-50 font-medium text-sm sm:text-base text-slate-500 flex items-start gap-3';
+        }
+      });
+
+      fb.classList.remove('hidden');
+      if (chosen.correct) {
+        fb.className = 'mt-5 p-4 rounded-2xl border-2 border-emerald-400 bg-emerald-50 text-emerald-900';
+        fb.innerHTML = `<div class="font-black text-base mb-1">🌟 Chính xác! (+20 điểm)</div><p class="text-xs sm:text-sm font-semibold">${q.explanation}</p>`;
+      } else {
+        fb.className = 'mt-5 p-4 rounded-2xl border-2 border-amber-400 bg-amber-50 text-amber-900';
+        fb.innerHTML = `<div class="font-black text-base mb-1">💡 Hãy xem lại đáp án đúng nhé!</div><p class="text-xs sm:text-sm font-semibold">${q.explanation}</p>`;
+      }
+      document.getElementById('btn-next-quiz').classList.remove('hidden');
+    }
 
     function renderQuizQuestion() {
       const q = quizQuestions[currentQuizIdx];
-      quizAnswered = false;
       document.getElementById('quiz-progress-text').textContent = `${currentQuizIdx + 1} / ${quizQuestions.length}`;
 
       const container = document.getElementById('quiz-container');
@@ -1099,41 +1131,25 @@
           </button>
         </div>
       `;
+
+      if (Object.prototype.hasOwnProperty.call(answeredQuiz, currentQuizIdx)) {
+        applyQuizFeedbackUI(q, answeredQuiz[currentQuizIdx]);
+      }
     }
 
     function answerQuiz(optIdx) {
-      if (quizAnswered) return;
-      quizAnswered = true;
+      if (Object.prototype.hasOwnProperty.call(answeredQuiz, currentQuizIdx)) return;
+      answeredQuiz[currentQuizIdx] = optIdx;
 
       const q = quizQuestions[currentQuizIdx];
       const chosen = q.options[optIdx];
-      const fb = document.getElementById('quiz-feedback');
-
-      q.options.forEach((opt, idx) => {
-        const btn = document.getElementById(`quiz-opt-${idx}`);
-        btn.disabled = true;
-        if (opt.correct) {
-          btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-extrabold text-sm sm:text-base text-emerald-900 flex items-start gap-3 shadow-sm';
-        } else if (idx === optIdx && !opt.correct) {
-          btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-rose-400 bg-rose-50 font-bold text-sm sm:text-base text-rose-800 flex items-start gap-3';
-        } else {
-          btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-slate-200 opacity-50 font-medium text-sm sm:text-base text-slate-500 flex items-start gap-3';
-        }
-      });
-
-      fb.classList.remove('hidden');
       if (chosen.correct) {
         playSound('goal');
         updateScore(20);
-        fb.className = 'mt-5 p-4 rounded-2xl border-2 border-emerald-400 bg-emerald-50 text-emerald-900';
-        fb.innerHTML = `<div class="font-black text-base mb-1">🌟 Chính xác! (+20 điểm)</div><p class="text-xs sm:text-sm font-semibold">${q.explanation}</p>`;
       } else {
         playSound('miss');
-        fb.className = 'mt-5 p-4 rounded-2xl border-2 border-amber-400 bg-amber-50 text-amber-900';
-        fb.innerHTML = `<div class="font-black text-base mb-1">💡 Hãy xem lại đáp án đúng nhé!</div><p class="text-xs sm:text-sm font-semibold">${q.explanation}</p>`;
       }
-
-      document.getElementById('btn-next-quiz').classList.remove('hidden');
+      applyQuizFeedbackUI(q, optIdx);
     }
 
     function prevQuizQuestion() {
@@ -1158,7 +1174,16 @@
     // ==========================================
     // 4. ĐIỀU HƯỚNG CÁC CHẶNG & TIỆN ÍCH
     // ==========================================
+    function notifyIframeHeight() {
+      try {
+        if (window.frameElement && typeof window.frameElement.__updateHeightFn === 'function') {
+          window.frameElement.__updateHeightFn();
+        }
+      } catch (e) {}
+    }
+
     function switchStage(stageNum) {
+      if (shootTimer) { clearTimeout(shootTimer); shootTimer = null; }
       playSound('click');
       document.getElementById('stage-1').classList.add('hidden');
       document.getElementById('stage-2').classList.add('hidden');
@@ -1183,13 +1208,20 @@
         progressBar.style.width = '100%';
         playSound('goal');
       }
+      setTimeout(notifyIframeHeight, 60);
+    }
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(notifyIframeHeight).observe(document.body);
     }
 
     function resetFullGame() {
+      if (shootTimer) { clearTimeout(shootTimer); shootTimer = null; }
       currentRoundIdx = 0;
       goalsScored = 0;
       totalScore = 0;
       currentQuizIdx = 0;
+      answeredQuiz = {};
       document.getElementById('score-display').textContent = '0';
       document.getElementById('goals-count').textContent = '0/3';
       loadPenaltyRound();

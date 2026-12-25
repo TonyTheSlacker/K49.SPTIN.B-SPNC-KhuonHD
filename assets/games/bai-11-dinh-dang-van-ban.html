@@ -6,7 +6,7 @@
 <title>Thông báo &amp; Thiệp 20/11</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg1:#fff8eb; --bg2:#fef3d9;
@@ -494,7 +494,22 @@ function confetti(duration = 3200) {
   })(start);
 }
 
+let viewTimers = [];
+function scheduleView(fn, ms) {
+  const id = setTimeout(() => {
+    viewTimers = viewTimers.filter(t => t !== id);
+    fn();
+  }, ms);
+  viewTimers.push(id);
+  return id;
+}
+function clearViewTimers() {
+  viewTimers.forEach(clearTimeout);
+  viewTimers = [];
+}
+
 function show(html) {
+  clearViewTimers();
   closeModal();
   app.innerHTML = html;
   app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter');
@@ -606,11 +621,12 @@ function miniCopy(el) {
   return c;
 }
 function printAnim(pageEl, done) {
+  if (!pageEl) return;
   const m = openModal(`<div class="printer"><div class="printer-body"><span class="led"></span></div>
     <div class="paper-slot"><div class="paper-out"></div></div><p class="printer-msg">Đang in…</p></div>`, { bare: true });
   $('.paper-out', m).appendChild(miniCopy(pageEl));
   sfx.print();
-  setTimeout(() => { closeModal(); done && done(); }, 2000);
+  scheduleView(() => { closeModal(); done && done(); }, 2000);
 }
 
 /* =========================================================
@@ -794,10 +810,10 @@ function p1StepDone() {
   p1.busy = true;
   toast('Chính xác!', st.ok, 'ok', 2600);
   if (st.kind === 'cmd') {
-    setTimeout(() => printAnim($('#page'), p1Finish), 700);
+    scheduleView(() => printAnim($('#page'), p1Finish), 700);
     return;
   }
-  setTimeout(() => {
+  scheduleView(() => {
     p1.step++; p1.mistakes = 0; p1.busy = false;
     p1SetSel(null);
     renderSteps();

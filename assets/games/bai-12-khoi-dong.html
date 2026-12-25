@@ -6,7 +6,7 @@
 <title>Bảng hay không bảng?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg1:#fff8eb; --bg2:#fef3d9;
@@ -513,7 +513,22 @@ function confetti(duration = 3200) {
   })(start);
 }
 
+let viewTimers = [];
+function scheduleView(fn, ms) {
+  const id = setTimeout(() => {
+    viewTimers = viewTimers.filter(t => t !== id);
+    fn();
+  }, ms);
+  viewTimers.push(id);
+  return id;
+}
+function clearViewTimers() {
+  viewTimers.forEach(clearTimeout);
+  viewTimers = [];
+}
+
 function show(html) {
+  clearViewTimers();
   app.innerHTML = html;
   app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter');
   window.scrollTo(0, 0);
@@ -604,7 +619,7 @@ function choose(useTable, btn) {
   $('#flip').classList.add('flipped');
   $('.dots').innerHTML = dotsHTML();
   sfx.flip();
-  setTimeout(() => {
+  scheduleView(() => {
     if (correct) { sfx.ok(); flyText('+1', $('#score')); updateHUD(true); }
     else sfx.bad();
   }, 350);
@@ -615,7 +630,7 @@ function choose(useTable, btn) {
   row.hidden = false;
   const go = () => { sfx.click(); if (last) renderRecall(); else { state.idx++; renderCard(); } };
   $('#nextBtn').addEventListener('click', go);
-  setTimeout(() => { keyHandler = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; }, 400);
+  scheduleView(() => { keyHandler = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; }, 400);
 }
 
 /* =========================================================
@@ -688,7 +703,7 @@ function checkRecall() {
   msg.innerHTML = state.recallTries >= 2
     ? 'Gợi ý: nhìn <b>lịch trực nhật</b>, em <b>t…</b> ngay tổ trực hôm nay; nhìn <b>bảng điểm</b>, em <b>s…</b> môn nào cao hơn.'
     : 'Có từ chưa đúng. Em nhớ lại các bảng vừa xem: bảng giúp em làm gì với thông tin?';
-  setTimeout(() => { wrong.forEach(i => { blanks[i] = null; }); paintBlanks(); }, 1100);
+  scheduleView(() => { wrong.forEach(i => { blanks[i] = null; }); paintBlanks(); }, 1100);
 }
 
 /* =========================================================

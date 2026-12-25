@@ -6,7 +6,7 @@
 <title>Giải cứu Sổ lưu niệm 6A</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg1:#fff8eb; --bg2:#fef3d9;
@@ -273,6 +273,11 @@ button{font-family:inherit; cursor:pointer}
   .ch-head h2{font-size:1.4rem}
   .bar{width:50px}
   .brand{display:none}
+  .mm{padding:.85rem .65rem}
+  .mm-branches{grid-template-columns:1fr; gap:.85rem}
+  .mm-kids{padding-left:.75rem}
+  .drop-slot{min-width:0; width:100%}
+}
   .topbar{justify-content:center}
 }
 </style>
@@ -425,7 +430,8 @@ function wrongMove(id, attempt, cardsSel, hint) {
   }
   $$(cardsSel).forEach(c => c.classList.add('locked'));
   toast(`Em đã sai ${MAX_WRONG} lần`, 'Hãy đọc kĩ rồi làm lại thử thách này từ đầu nhé.', 'bad', 2600);
-  setTimeout(() => go(id), 2400);
+  if (restartTimer) clearTimeout(restartTimer);
+  restartTimer = setTimeout(() => { restartTimer = null; go(id); }, 2400);
   return true;
 }
 
@@ -1012,11 +1018,16 @@ const SCREENS = {
 
 /* ---------- Chuyển màn hình ---------- */
 let current = null;
+let restartTimer = null;
+let navTimer = null;
 function go(name) {
+  if (restartTimer) { clearTimeout(restartTimer); restartTimer = null; }
+  if (navTimer) { clearTimeout(navTimer); navTimer = null; }
   const delay = current ? 220 : 0;
   current = name;
   app.classList.add('leave');
-  setTimeout(() => {
+  navTimer = setTimeout(() => {
+    navTimer = null;
     app.innerHTML = SCREENS[name].html();
     app.classList.remove('leave', 'enter');
     void app.offsetWidth;

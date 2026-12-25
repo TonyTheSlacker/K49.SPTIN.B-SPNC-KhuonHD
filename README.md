@@ -25,44 +25,84 @@ Toàn bộ 17 bài học được tổ chức theo 6 chủ đề, phản ánh đ
 
 ```text
 K49.SPTIN.B-SPNC-KhuonHD/
-├── index.html                                # Trang chủ: Mục lục 6 chủ đề, lọc theo mạch CS/ICT/DL & theo dõi tiến độ
+├── index.html                                # Trang chủ: Mục lục 6 chủ đề, lọc bài học & theo dõi tiến độ
 ├── dictionary.html                           # Từ điển tra cứu thuật ngữ Tin học 6 theo chủ đề
 ├── crossword.html                            # Trò chơi ô chữ ôn tập thuật ngữ theo từng bài học
+├── admin.html                                # Trang Quản trị Giáo viên (tạo mã học sinh, xem tiến độ & điểm)
 ├── algorithm.html                            # Công cụ mô phỏng từng bước Sơ đồ khối & Cấu trúc điều khiển
 ├── bai-1-thong-tin-va-du-lieu.html           # Hệ thống 17 trang bài học chi tiết (Bài 1 -> Bài 17)
 ├── ...
 ├── bai-17-chuong-trinh-may-tinh.html
+├── server.js                                 # Máy chủ Node.js phục vụ tệp tĩnh & REST API
+├── api/index.js                              # Entrypoint Serverless (tương thích Vercel)
+├── backend/
+│   ├── app.js                                # Các API Auth, Tiến độ bài học, Điểm ô chữ & Admin
+│   ├── auth.js                               # Xác thực bằng mã (không mật khẩu) & Cookie HMAC
+│   ├── db.js                                 # Khởi tạo schema & truy vấn Turso / Local fallback
+│   ├── turso-client.js                       # Wrapper @libsql/client hoặc HTTP pipeline
+│   └── turso-http.js                         # Client Hrana v2 HTTP thuần Node 20 (zero-dep)
 └── assets/
     ├── css/
     │   └── style.css                         # Hệ thống thiết kế chung (Editorial Textbook Design System)
     ├── js/
-    │   ├── main.js                           # Quản lý dữ liệu chương trình, lọc bài học, LocalStorage & đồng bộ iframe
+    │   ├── main.js                           # Chương trình học, xác thực bằng mã & đồng bộ tiến độ
+    │   ├── admin.js                          # Logic trang Quản trị Giáo viên
     │   ├── glossary-data.js                  # Cơ sở dữ liệu thuật ngữ chuẩn SGK Tin học 6
     │   ├── dictionary.js                     # Logic tìm kiếm & phân nhóm từ điển
-    │   ├── crossword.js                      # Sinh lưới ô chữ tự động từ bộ dữ liệu thuật ngữ
-    │   └── algorithm.js                      # Bộ máy thực thi từng bước (Step-by-step runner) cho sơ đồ khối
+    │   ├── crossword.js                      # Trò chơi ô chữ & đồng bộ điểm cao nhất
+    │   └── algorithm.js                      # Bộ máy thực thi từng bước cho sơ đồ khối
     ├── games/
     │   ├── game-shared.css                   # Stylesheet đồng bộ giao diện cho toàn bộ phiếu bài tập nhúng
     │   └── bai-*.html                        # Các hoạt động tương tác nhúng trong bài học
     └── images/
-        └── Logo HCMUE.svg                    # Huy hiệu Trường Đại học Sư phạm TP.HCM
-
+        └── Logo Tu Tin.png                   # Huy hiệu dự án
 ```
 
+---
 
-### 4. Hướng dẫn Triển khai và Sử dụng
+## 4. Tích hợp Turso Database, Đăng nhập bằng mã & Admin Panel
 
-- Dự án được xây dựng bằng HTML5 ngữ nghĩa, CSS3 thuần (sử dụng Custom Properties) và Vanilla JavaScript (ES6+), không phụ thuộc vào framework bên ngoài để đảm bảo tốc độ tải tức thì trên cấu hình máy tính phòng thực hành trường THCS.
+Hệ thống hỗ trợ lưu trữ trực tiếp lên **Turso (LibSQL)** cho 2 nhóm dữ liệu chính:
+1. **Tiến độ hoàn thành bài học** (`lesson_progress`: 17 bài học).
+2. **Điểm cao nhất trò chơi ô chữ** (`crossword_scores`: theo từng bài 1–17).
 
-- Sao chép kho lưu trữ về máy:
+Cơ chế xác thực đơn giản, **không cần mật khẩu**:
+- **Giáo viên / Admin:** Đăng nhập bằng mã giáo viên cấu hình ở biến môi trường `ADMIN_CODE` (mặc định `GV-TINHOC6`), sau đó truy cập mục **Quản trị** (`admin.html`) để:
+  - Tạo sẵn tài khoản cho từng học sinh hoặc tạo hàng loạt theo danh sách lớp.
+  - Theo dõi số bài đã hoàn thành, điểm ô chữ từng bài và xuất danh sách CSV.
+  - Khóa/mở khóa, sửa thông tin, đặt lại tiến độ hoặc xóa tài khoản.
+- **Học sinh:** Bắt buộc đăng nhập bằng mã do giáo viên tạo sẵn và cấp phát (không tự đăng ký, không cần mật khẩu).
 
-```git
-git clone https://github.com/TonyTheSlacker/K49.SPTIN.B-SPNC-KhuonHD.git
-cd K49.SPTIN.B-SPNC-KhuonHD
-```
+---
 
-- Khởi chạy bằng trình chủ tĩnh bất kỳ (ví dụ Live Server trên VS Code hoặc Python HTTP Server):
+## 5. Hướng dẫn Cài đặt & Khởi chạy
+
+1. Tạo tệp `.env` từ mẫu `.env.example` và điền thông tin database Turso của bạn:
 
 ```shell
-python3 -m http.server 8080
+cp .env.example .env
+```
+
+Nội dung `.env`:
+```env
+TURSO_DATABASE_URL=libsql://your-database-name-your-org.turso.io
+TURSO_AUTH_TOKEN=your-turso-auth-token
+ADMIN_CODE=GV-TINHOC6
+ADMIN_NAME=Giáo viên Tin học
+SESSION_SECRET=mot-chuoi-bi-mat-ngau-nhien
+PORT=3000
+```
+
+2. Cài đặt phụ thuộc (tùy chọn, hoặc chạy trực tiếp bằng Node.js >= 18 với Hrana HTTP client tích hợp sẵn) và khởi chạy:
+
+```shell
+npm install
+npm start
+```
+
+3. Mở trình duyệt tại `http://localhost:3000`.
+4. Chạy kiểm thử tự động:
+
+```shell
+npm test
 ```

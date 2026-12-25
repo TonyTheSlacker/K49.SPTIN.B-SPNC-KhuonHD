@@ -4,11 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Giải thích thuật ngữ Tin học lớp 6 theo từng bài học, có tìm kiếm và lọc theo bài.">
-  <title>Nội dung trọng tâm — Hỗ trợ Tin học 6</title>
+  <title>Tra cứu thuật ngữ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css?v=20261105b">
+  <link rel="icon" type="image/png" href="assets/images/Logo Tu Tin.png">
   <style>
     .dictionary-hero {
       margin-top: 16px;
@@ -16,11 +17,17 @@
     }
 
     .dictionary-toolbar {
+      position: relative;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr) minmax(175px, 210px);
       gap: 14px;
-      align-items: center;
+      align-items: stretch;
       margin-top: 22px;
+    }
+
+    .dictionary-toolbar .search-box {
+      max-width: none;
+      width: 100%;
     }
 
     .search-box {
@@ -28,27 +35,30 @@
       align-items: center;
       gap: 12px;
       min-width: 0;
-      padding: 14px 18px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(255, 181, 71, 0.22);
-      box-shadow: 0 12px 28px rgba(60, 49, 22, 0.08);
-      transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+      padding: 6px 14px;
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      border: 3px solid #CBD5E1;
+      box-shadow: 0 5px 0 #CBD5E1;
+      transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease, transform 160ms ease;
     }
 
     .search-box:focus-within {
-      border-color: rgba(217, 137, 0, 0.56);
-      box-shadow: 0 14px 30px rgba(255, 186, 53, 0.18);
+      border-color: var(--primary);
+      background: var(--bg-soft-blue);
+      box-shadow: 0 5px 0 var(--primary-shadow);
       transform: translateY(-1px);
     }
 
     .search-box input {
       width: 100%;
       min-width: 0;
+      padding: 8px 4px;
       border: 0;
       outline: 0;
       background: transparent;
       font: inherit;
+      font-weight: 700;
       color: var(--ink);
     }
 
@@ -58,33 +68,165 @@
     }
 
     .search-box input:focus-visible {
-      outline: 3px solid var(--focus);
-      outline-offset: 4px;
-      border-radius: 6px;
+      outline: none;
     }
 
     .search-box span {
       font-size: 1.1rem;
     }
 
-    .filter-pills {
+    /* Mục lục chọn bài dạng khung ô 3D rút gọn kế bên thanh tìm kiếm */
+    .lesson-dropdown {
+      position: relative;
+      min-width: 0;
+    }
+
+    .lesson-dropdown__trigger {
+      width: 100%;
+      height: 100%;
+      min-height: 54px;
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      margin-top: 18px;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      border: 3px solid #CBD5E1;
+      box-shadow: 0 5px 0 #CBD5E1;
+      font: inherit;
+      color: var(--text-main);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .lesson-dropdown__trigger:hover {
+      border-color: var(--primary);
+      background: var(--bg-soft-blue);
+      box-shadow: 0 6px 0 var(--primary-shadow);
+      transform: translateY(-1px);
+    }
+
+    .lesson-dropdown__trigger:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--primary-shadow);
+    }
+
+    .lesson-dropdown.is-open .lesson-dropdown__trigger {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 4px 0 var(--primary-shadow);
+    }
+
+    .lesson-dropdown__label {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lesson-dropdown__arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #F8FAFC;
+      border: 2px solid var(--border-color);
+      box-shadow: 0 2px 0 var(--border-color);
+      color: var(--text-main);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .lesson-dropdown.is-open .lesson-dropdown__arrow {
+      transform: rotate(180deg);
+      background: #FFFFFF;
+      border-color: var(--primary);
+      color: #0369A1;
+      box-shadow: 0 2px 0 var(--primary-shadow);
+    }
+
+    .lesson-dropdown__panel {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 336px;
+      max-width: calc(100vw - 40px);
+      z-index: 50;
+      background: #FFFFFF;
+      border: 3px solid #BAE6FD;
+      box-shadow: 0 7px 0 #BAE6FD, 0 18px 34px rgba(15, 23, 42, 0.14);
+      border-radius: 22px;
+      padding: 14px;
+      animation: topicOpenFade 0.2s ease-out;
+    }
+
+    .lesson-dropdown__panel[hidden] {
+      display: none !important;
+    }
+
+    .lesson-dropdown__grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .lesson-dropdown__option {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 10px 8px;
+      background: #FFFFFF;
+      border: 2.5px solid #CBD5E1;
+      box-shadow: 0 4px 0 #CBD5E1;
+      border-radius: 14px;
+      font: inherit;
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: var(--text-main);
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .lesson-dropdown__option:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 5px 0 var(--primary-shadow);
+      background: var(--bg-soft-blue);
+      color: #0369A1;
+    }
+
+    .lesson-dropdown__option:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--primary-shadow);
+    }
+
+    .lesson-dropdown__option.is-selected {
+      background: var(--primary);
+      border-color: var(--primary-shadow);
+      box-shadow: 0 4px 0 var(--primary-shadow);
+      color: #FFFFFF;
     }
 
     .filter-pill {
-      min-height: 42px;
-      border: 0;
+      min-height: 54px;
+      border: 3px solid #CBD5E1;
+      box-shadow: 0 5px 0 #CBD5E1;
       cursor: pointer;
-      padding: 10px 16px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.78);
-      color: var(--muted);
+      padding: 0 18px;
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      color: var(--text-main);
       font: inherit;
       font-weight: 800;
-      transition: transform 160ms ease, background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+      transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.12s ease, border-color 0.15s ease;
     }
 
     a.filter-pill {
@@ -94,17 +236,17 @@
       justify-content: center;
     }
 
-    .filter-pill[aria-pressed="true"] {
-      background: #1f2a44;
-      color: #fff;
-    }
-
     .filter-pill:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: #0B72A4;
       transform: translateY(-1px);
+      box-shadow: 0 6px 0 var(--primary-shadow);
     }
 
     .filter-pill:active {
-      transform: translateY(0);
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--primary-shadow);
     }
 
     .filter-pill:focus-visible {
@@ -127,37 +269,54 @@
 
     .dictionary-lessons {
       margin-top: 22px;
-      display: grid;
-      gap: 26px;
     }
 
-    .lesson-terms__header {
+    .lesson-terms:not(.is-open) .lesson-terms__body {
+      display: none !important;
+    }
+
+    .lesson-terms.is-open .lesson-terms__body {
+      animation: topicOpenFade 0.25s ease-out;
+    }
+
+    .lesson-terms__actions {
       display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 12px;
-    }
-
-    .lesson-terms__header h3 {
-      margin: 0;
-      font-family: 'Baloo 2', cursive;
-      font-size: 1.5rem;
-      color: var(--ink);
-    }
-
-    .lesson-terms__count {
-      color: var(--muted);
-      font-weight: 700;
+      justify-content: flex-end;
+      margin-bottom: 16px;
     }
 
     .lesson-terms__link {
-      margin-left: auto;
-      font-weight: 800;
-      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 3px solid #CBD5E1;
+      box-shadow: 0 4px 0 #CBD5E1;
+      font-weight: 900;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .lesson-terms__link:hover,
+    .lesson-terms__link:focus-visible {
+      background: var(--bg-soft-blue);
+      border-color: var(--primary);
+      color: #0369A1;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 var(--primary-shadow);
+    }
+
+    .lesson-terms__link:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--primary-shadow);
     }
 
     .lesson-terms .dictionary-grid {
-      margin-top: 14px;
+      margin-top: 0;
     }
 
     .term-card {
@@ -212,10 +371,19 @@
       display: none !important;
     }
 
-    body.theme-dark .search-box {
-      background: rgba(18, 18, 18, 0.94);
-      border-color: rgba(255, 255, 255, 0.12);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+    body.theme-dark .search-box,
+    body.theme-dark .lesson-dropdown__trigger,
+    body.theme-dark .lesson-dropdown__panel,
+    body.theme-dark .lesson-dropdown__option,
+    body.theme-dark .lesson-terms__link {
+      background: rgba(18, 18, 18, 0.96);
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.45);
+      color: var(--ink);
+    }
+
+    body.theme-dark .lesson-dropdown__label {
+      color: var(--ink);
     }
 
     body.theme-dark .filter-pill {
@@ -226,6 +394,16 @@
     body.theme-dark .filter-pill[aria-pressed="true"] {
       background: linear-gradient(180deg, #ffe39d 0%, #ffc94d 100%);
       color: #1f2a44;
+    }
+
+    body.theme-dark .lesson-terms.topic-block {
+      background: rgba(18, 18, 18, 0.94);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.4);
+    }
+
+    body.theme-dark .lesson-terms .topic-title {
+      color: var(--ink);
     }
 
     body.theme-dark .term-card {
@@ -259,18 +437,37 @@
       .dictionary-grid {
         grid-template-columns: 1fr;
       }
-      /* Nút lọc bài học dạng flex-wrap thu nhỏ, thấy ngay tất cả bài học */
-      .filter-pills {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 5px;
-        overflow: visible;
-        margin-top: 12px;
+      .lesson-dropdown {
+        position: relative;
+      }
+      .lesson-dropdown__trigger,
+      .filter-pill {
+        min-height: 46px;
+        border-width: 2px;
+        box-shadow: 0 3px 0 #CBD5E1;
+      }
+      .lesson-dropdown__panel {
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-width: none;
+        padding: 12px;
+        border-radius: 18px;
+      }
+      .lesson-dropdown__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .lesson-dropdown__option {
+        padding: 9px 6px;
+        font-size: 0.86rem;
+        border-radius: 12px;
+        border-width: 2px;
+        box-shadow: 0 3px 0 #CBD5E1;
       }
       .filter-pill {
-        padding: 6px 11px;
-        font-size: 0.8rem;
-        min-height: 32px;
+        padding: 8px 14px;
+        font-size: 0.9rem;
       }
       .term-card {
         padding: 16px 14px;
@@ -281,6 +478,136 @@
       }
       .term-card p {
         font-size: 0.92rem;
+      }
+    }
+
+    /* Phân cấp cỡ chữ rõ ràng */
+    .hero.dictionary-hero h1 {
+      font-size: 1.75rem;
+      line-height: 1.25;
+    }
+
+    .page-shell .section-heading,
+    .lesson-terms .topic-title,
+    .term-card h3 {
+      font-size: 1.25rem;
+      line-height: 1.35;
+    }
+
+    .hero.dictionary-hero > p,
+    .dictionary-toolbar .search-box input,
+    .lesson-dropdown__label,
+    .lesson-dropdown__option,
+    .dictionary-meta,
+    .lesson-terms__link,
+    .term-card p,
+    .empty-state {
+      font-size: 1.02rem;
+      line-height: 1.55;
+    }
+
+    .lesson-terms .topic-count-badge,
+    .term-card .tag {
+      font-size: 0.85rem;
+      line-height: 1.3;
+    }
+
+    .lesson-dropdown__panel {
+      width: 380px;
+    }
+
+    @media (max-width: 720px) {
+      .lesson-dropdown__panel {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero.dictionary-hero {
+        margin-top: 0;
+        margin-bottom: 1rem;
+        padding: 0.9rem 0.95rem;
+        border-radius: 16px;
+        border-width: 2px;
+        box-shadow: 0 4px 0 var(--border-color);
+      }
+
+      .hero.dictionary-hero h1 {
+        font-size: 15px;
+        line-height: 1.3;
+        margin: 0 0 0.25rem;
+      }
+
+      .hero.dictionary-hero > p {
+        font-size: 13px;
+        line-height: 1.45;
+        margin: 0;
+      }
+
+      .dictionary-toolbar {
+        margin-top: 10px;
+        gap: 8px;
+      }
+
+      .search-box {
+        padding: 2px 10px;
+        border-radius: 12px;
+        border-width: 2px;
+        box-shadow: 0 3px 0 #CBD5E1;
+      }
+
+      .dictionary-toolbar .search-box input {
+        font-size: 13px;
+        border: 0;
+        padding: 6px 2px;
+        background: transparent;
+      }
+
+      .lesson-dropdown__trigger {
+        min-height: 38px;
+        padding: 5px 10px;
+        border-radius: 12px;
+        border-width: 2px;
+        box-shadow: 0 3px 0 #CBD5E1;
+      }
+
+      .lesson-dropdown__arrow {
+        width: 24px;
+        height: 24px;
+      }
+
+      .dictionary-meta {
+        margin-top: 10px;
+        font-size: 13px;
+      }
+
+      .page-shell .section-heading,
+      .lesson-terms .topic-title,
+      .term-card h3 {
+        font-size: 15px;
+        line-height: 1.35;
+      }
+
+      .lesson-dropdown__label,
+      .lesson-dropdown__option,
+      .lesson-terms__link,
+      .term-card p,
+      .empty-state {
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .lesson-terms .topic-count-badge,
+      .term-card .tag {
+        font-size: 12px;
+        line-height: 1.3;
+      }
+
+      .lesson-terms__link {
+        padding: 6px 12px;
+        border-radius: 12px;
+        border-width: 2px;
+        box-shadow: 0 3px 0 #CBD5E1;
       }
     }
 </style>
@@ -294,20 +621,40 @@
       <div class="home-content">
 
     <header class="hero dictionary-hero">
-      <div class="hero__badge">Thuật ngữ theo từng bài</div>
-      <h1>Nội dung trọng tâm</h1>
-      <p>
-        Những thuật ngữ quan trọng của từng bài học, giải thích ngắn gọn, dễ nhớ. Chọn bài học hoặc nhập từ khóa để tìm nhanh.
-      </p>
-
+      <h1>Tra cứu thuật ngữ</h1>
+      <p>Giải thích thuật ngữ Tin học lớp 6 theo từng bài học, có tìm kiếm và lọc theo bài.</p>
+      
       <div class="dictionary-toolbar">
         <label class="search-box" for="searchInput">
           <input id="searchInput" type="search" placeholder="Ví dụ: vật mang tin, byte, sơ đồ khối..." autocomplete="off">
         </label>
-        <a class="filter-pill" href="index.html" aria-label="Quay lại trang chủ">Trang chủ</a>
+        <div class="lesson-dropdown" id="lessonDropdown">
+          <button
+            type="button"
+            id="lessonFilterTrigger"
+            class="lesson-dropdown__trigger"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-controls="lessonFilters"
+          >
+            <span class="lesson-dropdown__label" id="lessonFilterLabel">Tất cả</span>
+            <span class="lesson-dropdown__arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+          <div
+            class="lesson-dropdown__panel"
+            id="lessonFilters"
+            role="listbox"
+            aria-label="Bộ lọc theo bài học"
+            hidden
+          ></div>
+        </div>
+        
       </div>
 
-      <div class="filter-pills" id="lessonFilters" aria-label="Bộ lọc theo bài học"></div>
       <div class="dictionary-meta" id="resultCount" aria-live="polite"></div>
     </header>
 
@@ -326,9 +673,6 @@
     </div>
   </div>
 
-  <script src="assets/js/main.js?v=20261105b"></script>
-  <script src="assets/js/glossary-data.js?v=20260804"></script>
-  <script src="assets/js/dictionary.js?v=20260804"></script>
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
@@ -340,5 +684,8 @@
       </div>
     </div>
   </footer>
+  <script src="assets/js/main.js?v=20261105b"></script>
+  <script src="assets/js/glossary-data.js?v=20260804"></script>
+  <script src="assets/js/dictionary.js?v=20261201d"></script>
 </body>
 </html>

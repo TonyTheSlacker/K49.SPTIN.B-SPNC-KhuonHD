@@ -338,7 +338,7 @@ function renderP1() {
     </section>`);
 
   $$('.slot').forEach(s => s.addEventListener('click', () => onSlotClick(s)));
-  $('#resetBtn').addEventListener('click', () => { p1 = freshP1(); renderP1(); });
+  $('#resetBtn').addEventListener('click', () => { if (restartTimer) { clearTimeout(restartTimer); restartTimer = null; } p1 = freshP1(); renderP1(); });
   $$('[data-who]').forEach(b => b.addEventListener('click', () => answer(b)));
   $('#toP2').addEventListener('click', () => go(2));
   paintP1();
@@ -414,11 +414,14 @@ function place(id, slot) {
 }
 
 // Sai đủ MAX_WRONG lần: khóa bảng một lúc rồi xếp lại từ đầu với thẻ được xáo trộn
+let restartTimer = null;
 function restartP1() {
+  if (restartTimer) clearTimeout(restartTimer);
   p1.locked = true;
   $('#board').classList.add('locked');
   setMsg($('#msg'), 'hint', `Em đã đặt sai ${MAX_WRONG} lần. Hãy đọc kĩ lời khai rồi xếp lại từ đầu nhé.`);
-  setTimeout(() => {
+  restartTimer = setTimeout(() => {
+    restartTimer = null;
     p1 = freshP1();
     if (!$('#board')) return; // em đã chuyển sang Phần 2: bảng mới sẽ hiện khi quay lại
     renderP1();

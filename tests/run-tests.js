@@ -5,7 +5,10 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
 
-const { createDatabase } = require('../backend/db');
+const { generateKeyPairSync, sign } = require('node:crypto');
+const { OAuth2Client } = require('google-auth-library');
+const { createDatabase, createTursoRepository } = require('../backend/db');
+const { createTursoHttpClient } = require('../backend/turso-http');
 const { createApiHandler } = require('../backend/app');
 const { serveStatic } = require('../server');
 
@@ -171,10 +174,39 @@ async function apiFetch(baseUrl, pathname, { method = 'GET', body, jar } = {}) {
   return { status: res.status, data };
 }
 
+// Exercise Google's actual verifier with a local signing key, without contacting Google.
+const clientId = 'test.apps.googleusercontent.com';
+const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
+const googleClient = new OAuth2Client();
+googleClient.getFederatedSignonCertsAsync = async () => ({
+  certs: { test: publicKey.export({ type: 'spki', format: 'pem' }) }
+});
+
+function makeCredential(nonce, overrides = {}) {
+  const now = Math.floor(Date.now() / 1000);
+  const encode = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
+  const header = encode({ alg: 'RS256', kid: 'test' });
+  const payload = encode({
+    iss: 'https://accounts.google.com', aud: clientId, sub: 'test-student',
+    iat: now, exp: now + 3600, nonce, ...overrides
+  });
+  const input = header + '.' + payload;
+  return input + '.' + sign('RSA-SHA256', Buffer.from(input), privateKey).toString('base64url');
+}
+
 async function runSuite(dbOptions, label) {
   console.log(`\n--- Running suite: ${label} ---`);
-  const db = createDatabase(dbOptions);
-  const handleApi = createApiHandler({ db, skipEnv: true });
+  // The Python mock supports individual Hrana statements, not the SDK's batch protocol.
+  let db;
+  if (dbOptions.mockUrl) {
+    const repo = createTursoRepository(createTursoHttpClient({ url: dbOptions.mockUrl }));
+    await repo.ensureSchema();
+    await repo.seedAdmin({ code: dbOptions.adminCode, fullName: dbOptions.adminName });
+    db = { repo, ensureReady: async () => {} };
+  } else {
+    db = createDatabase(dbOptions);
+  }
+  const handleApi = createApiHandler({ db, skipEnv: true, googleClientId: clientId, googleClient });
   await db.ensureReady();
 
   const server = http.createServer((req, res) => {
@@ -361,6 +393,46 @@ async function runSuite(dbOptions, label) {
     assert.equal(anDetail.data.completedLessons.length, 2);
     assert.equal(anDetail.data.crosswordScores[0].best_score, 90);
 
+    const googleJar = createCookieJar();
+    const google = (credential, code, jar = googleJar) => apiFetch(baseUrl, '/api/auth/google', {
+      method: 'POST', body: { credential, code }, jar
+    });
+    const config = await apiFetch(baseUrl, '/api/auth/google/config', { jar: googleJar });
+    assert.equal(config.data.clientId, clientId);
+    const { nonce } = config.data;
+    const token = makeCredential(nonce);
+    const otherToken = makeCredential(nonce, { sub: 'other-student' });
+    assert.equal((await google(token, undefined, createCookieJar())).status, 401);
+    for (const claims of [{ aud: 'wrong' }, { iss: 'wrong' }, { exp: 1 }, { nonce: 'wrong' }, { sub: '' }]) {
+      assert.equal((await google(makeCredential(nonce, claims))).status, 401);
+    }
+    assert.equal((await google(token + 'bad')).status, 401);
+    assert.equal((await google(token)).data.needsCode, true);
+    assert.equal((await google(token, 'GV-TEST')).status, 409);
+    assert.equal((await google(token, 'INVALID')).status, 409);
+    assert.equal((await apiFetch(baseUrl, '/api/auth/me', { jar: googleJar })).data.user, null);
+
+    const linked = await google(token, '6a1-01');
+    assert.equal(linked.data.user.id, anRow.id);
+    assert.equal(linked.data.user.role, 'student');
+    assert.equal(linked.data.user.code, undefined);
+    assert.equal((await google(otherToken, '6A1-01')).status, 409);
+    assert.equal((await google(token, batchStudentCode)).status, 409);
+    assert.equal((await apiFetch(baseUrl, '/api/admin/users', { jar: googleJar })).status, 403);
+    await apiFetch(baseUrl, '/api/auth/logout', { method: 'POST', jar: googleJar });
+    assert.equal((await google(token)).data.user.id, anRow.id);
+    assert.deepEqual((await apiFetch(baseUrl, '/api/progress', { jar: googleJar })).data.completedLessons, [1, 5]);
+    assert.deepEqual((await apiFetch(baseUrl, '/api/crossword/scores', { jar: googleJar })).data.scores, { '1': 90 });
+
+    const detailPath = `/api/admin/users/${anRow.id}`;
+    assert.equal((await apiFetch(baseUrl, detailPath, { jar: teacherJar })).data.googleLinked, true);
+    const unlink = (jar) => apiFetch(baseUrl, detailPath + '/google', { method: 'DELETE', jar });
+    assert.equal((await unlink(googleJar)).status, 403);
+    assert.equal((await unlink(teacherJar)).status, 200);
+    assert.equal((await apiFetch(baseUrl, '/api/auth/me', { jar: googleJar })).data.user, null);
+    assert.equal((await google(token)).data.needsCode, true);
+    assert.equal((await google(otherToken, '6A1-01')).data.user.id, anRow.id);
+
     // Lock student and verify session immediately invalidates
     const lockRes = await apiFetch(baseUrl, `/api/admin/users/${anRow.id}`, {
       method: 'PATCH',
@@ -372,6 +444,14 @@ async function runSuite(dbOptions, label) {
 
     const meAfterLock = await apiFetch(baseUrl, '/api/auth/me', { jar: preJar });
     assert.equal(meAfterLock.data.user, null);
+
+    assert.equal((await google(otherToken)).status, 403);
+    assert.equal((await apiFetch(baseUrl, '/api/auth/me', { jar: googleJar })).data.user, null);
+    await unlink(teacherJar);
+    assert.equal((await google(token, '6A1-01')).status, 409);
+
+    await apiFetch(baseUrl, detailPath, { method: 'PATCH', body: { isActive: true }, jar: teacherJar });
+    assert.equal((await google(token, '6A1-01')).status, 200);
 
     // Reset & delete
     const resetRes = await apiFetch(baseUrl, `/api/admin/users/${anRow.id}/reset-progress`, {
@@ -385,6 +465,8 @@ async function runSuite(dbOptions, label) {
       jar: teacherJar
     });
     assert.equal(delRes.status, 200);
+    assert.equal((await google(token)).data.needsCode, true);
+    assert.equal((await google(token, batchStudentCode)).status, 200);
 
     // Logout teacher
     const logoutRes = await apiFetch(baseUrl, '/api/auth/logout', {
@@ -410,12 +492,17 @@ async function main() {
   try {
     await runSuite(
       {
-        tursoUrl: tursoMock.url,
+        mockUrl: tursoMock.url,
         tursoToken: 'mock-turso-token',
         adminCode: 'GV-TEST',
         adminName: 'Thầy Test'
       },
       'Turso Hrana HTTP + Real SQLite'
+    );
+
+    await runSuite(
+      { tursoUrl: 'file:' + path.join(tmpDir, 'sdk.db'), tursoToken: '', adminCode: 'GV-TEST' },
+      'LibSQL SDK + SQLite'
     );
 
     await runSuite(

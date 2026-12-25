@@ -1,3 +1,5 @@
+const { randomUUID } = require('node:crypto');
+const { createGoogleClient, googleConfig, googleIdentity } = require('./google');
 const { loadEnv } = require('./env');
 const { createDatabase } = require('./db');
 const {
@@ -81,6 +83,17 @@ function createApiHandler(options = {}) {
     loadEnv();
   }
   const db = options.db || createDatabase(options);
+  const clientId = (options.googleClientId ?? process.env.GOOGLE_CLIENT_ID ?? '').trim();
+  const googleClient = clientId
+    ? options.googleClient || createGoogleClient()
+    : null;
+
+  function signIn(req, res, user, googleLinkId) {
+    const token = createUserSessionToken(user, googleLinkId);
+    const profile = serializeUser(user);
+    if (googleLinkId) delete profile.code;
+    return sendJson(res, 200, { user: profile }, { 'Set-Cookie': buildSessionCookie(req, token) });
+  }
 
   async function resolveCurrentUser(req) {
     const token = extractSessionToken(req);
@@ -89,13 +102,18 @@ function createApiHandler(options = {}) {
     if (!payload) return null;
     const user = await db.repo.getUserById(payload.uid);
     if (!user || !user.is_active) return null;
+    if (payload.googleLinkId) {
+      if (user.role !== 'student' || user.google_link_id !== payload.googleLinkId) return null;
+      // Google sessions do not need to see the student's login code.
+      return { ...user, code: undefined };
+    }
     return user;
   }
 
   async function requireAuth(req, res) {
     const user = await resolveCurrentUser(req);
     if (!user) {
-      sendJson(res, 401, { error: 'Vui lòng đăng nhập bằng mã để tiếp tục.' });
+      sendJson(res, 401, { error: 'Vui lòng đăng nhập để tiếp tục.' });
       return null;
     }
     return user;
@@ -137,6 +155,49 @@ function createApiHandler(options = {}) {
         return sendJson(res, 200, { user: serializeUser(user) });
       }
 
+      if (pathname === '/api/auth/google/config' && method === 'GET') {
+        return sendJson(res, 200, googleConfig(req, res, clientId));
+      }
+
+      if (pathname === '/api/auth/google' && method === 'POST') {
+        if (!googleClient) {
+          return sendJson(res, 503, { error: 'Chưa bật đăng nhập Google. Em hãy dùng mã học sinh.' });
+        }
+        const site = req.headers['sec-fetch-site'];
+        if ((site && site !== 'same-origin') || !/^application\/json(?:;|$)/i.test(req.headers['content-type'] || '')) {
+          return sendJson(res, 403, { error: 'Yêu cầu đăng nhập không hợp lệ.' });
+        }
+        const body = await readJsonBody(req, 16384);
+        const identity = await googleIdentity(req, body?.credential, clientId, googleClient);
+        if (!identity) {
+          return sendJson(res, 401, { error: 'Không xác minh được tài khoản Google. Em hãy chọn lại tài khoản.' });
+        }
+
+        const { sub, email } = identity;
+        const code = normalizeCode(body.code);
+        let student = await db.repo.getGoogleStudent(sub);
+        if (!student && !code) {
+          return sendJson(res, 200, { needsCode: true, email });
+        }
+        if (code) {
+          const linkId = randomUUID();
+          if (student || !await db.repo.linkGoogleStudent(sub, code, linkId)) {
+            return sendJson(res, 409, {
+              error: 'Không thể liên kết. Em hãy kiểm tra mã hoặc nhờ thầy cô kiểm tra tài khoản đã liên kết.'
+            });
+          }
+          student = await db.repo.getGoogleStudent(sub);
+          if (student?.google_link_id !== linkId) {
+            return sendJson(res, 409, { error: 'Liên kết đã thay đổi. Em hãy đăng nhập lại.' });
+          }
+        }
+        if (!student?.is_active || student.role !== 'student' || !student.google_link_id) {
+          return sendJson(res, 403, { error: 'Tài khoản học sinh đã bị khóa. Em hãy hỏi thầy cô nhé.' });
+        }
+        await db.repo.touchClaimedAt(student.id);
+        return signIn(req, res, student, student.google_link_id);
+      }
+
       if (pathname === '/api/auth/login' && method === 'POST') {
         const body = await readJsonBody(req);
         const code = normalizeCode(body.code);
@@ -164,13 +225,7 @@ function createApiHandler(options = {}) {
 
         await db.repo.touchClaimedAt(user.id);
         const freshUser = await db.repo.getUserById(user.id);
-        const token = createUserSessionToken(freshUser);
-        return sendJson(
-          res,
-          200,
-          { user: serializeUser(freshUser) },
-          { 'Set-Cookie': buildSessionCookie(req, token) }
-        );
+        return signIn(req, res, freshUser);
       }
 
       if (pathname === '/api/auth/logout' && method === 'POST') {
@@ -325,6 +380,13 @@ function createApiHandler(options = {}) {
         return sendJson(res, 201, { users: created.map(serializeUser) });
       }
 
+      const unlinkMatch = pathname.match(/^\/api\/admin\/users\/(\d+)\/google$/);
+      if (unlinkMatch && method === 'DELETE') {
+        if (!await requireTeacher(req, res)) return;
+        await db.repo.unlinkGoogleStudent(Number(unlinkMatch[1]));
+        return sendJson(res, 200, { ok: true });
+      }
+
       const userIdMatch = pathname.match(/^\/api\/admin\/users\/(\d+)(\/reset-progress)?$/);
       if (userIdMatch) {
         const teacher = await requireTeacher(req, res);
@@ -348,6 +410,7 @@ function createApiHandler(options = {}) {
           }
           return sendJson(res, 200, {
             user: serializeUser(details.user),
+            googleLinked: Boolean(details.user.google_link_id),
             completedLessons: details.completedLessons,
             crosswordScores: details.crosswordScores
           });

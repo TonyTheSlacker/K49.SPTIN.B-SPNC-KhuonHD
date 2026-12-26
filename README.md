@@ -1,108 +1,200 @@
-# Học Liệu Số Tương Tác Môn Tin Học Lớp 6
-**Học phần:** Hồ sơ Tốt nghiệp – Ngành Sư phạm Tin học (Khóa 49)  
-**Đơn vị:** Khoa Công nghệ Thông tin – Trường Đại học Sư phạm Thành phố Hồ Chí Minh (HCMUE)
+# Hỗ trợ Tin học 6
 
----
+<p align="center">
+  <img src="assets/images/Logo%20Tu%20Tin.png" alt="Nhóm Tứ Tin" width="240">
+</p>
 
-## 1. Đặt vấn đề và Mục tiêu nghiên cứu
-Chương trình Giáo dục phổ thông môn Tin học năm 2018 ở cấp Trung học cơ sở chú trọng phát triển năng lực giải quyết vấn đề, tư duy thuật toán và học vấn số thông qua các hoạt động học tập tích cực. Đối với học sinh lớp 6 (lứa tuổi 11–12), việc chuyển các khái niệm trừu tượng như *biểu diễn dữ liệu nhị phân*, *mạng máy tính*, *cấu trúc điều khiển* hay *sơ đồ khối* thành các hoạt động thao tác trực quan đóng vai trò quyết định đến hiệu quả tiếp thu.
+Website hỗ trợ học sinh lớp 6 gặp khó khăn trong việc tiếp thu kiến thức môn Tin học, được xây dựng dựa trên nội dung sách giáo khoa Tin học 6, bộ Kết nối tri thức với cuộc sống.
 
-Dự án này xây dựng bộ học liệu web tĩnh (Static Educational Web Platform) bám sát sách giáo khoa **Tin học 6 – Bộ sách Kết nối tri thức với cuộc sống**, phục vụ hai mục đích:
-1. **Hỗ trợ giáo viên trên lớp:** Cung cấp các phiếu hoạt động khởi động, mô phỏng sơ đồ khối và trò chơi củng cố kiến thức để trình chiếu trực tiếp trên bảng tương tác hoặc máy chiếu phòng máy.
-2. **Hỗ trợ học sinh tự học:** Cung cấp hệ thống lý thuyết cô đọng theo 4 bước sư phạm (*Khởi động – Khám phá – Luyện tập – Vận dụng*), từ điển thuật ngữ chuẩn hóa và hệ thống lưu tiến độ học tập cá nhân trên trình duyệt.
+**Ngành:** Sư phạm Tin học  
+**Đơn vị:** Khoa Công nghệ Thông tin, Trường Đại học Sư phạm Thành phố Hồ Chí Minh (HCMUE)
 
----
+## Giới thiệu
 
-## 2. Cấu trúc Chương trình và Phân bổ Mạch kiến thức
-Toàn bộ 17 bài học được tổ chức theo 6 chủ đề, phản ánh đầy đủ 3 mạch kiến thức cốt lõi của Chương trình GDPT 2018:
-- **CS (Computer Science – Khoa học máy tính):** Tập trung ở Chủ đề 1 (Bài 1–3) và Chủ đề 6 (Bài 15–17).
-- **ICT (Information and Communication Technology – Định hướng ứng dụng):** Tập trung ở Chủ đề 2 (Bài 4–5), Chủ đề 3 (Bài 6–8) và Chủ đề 5 (Bài 10–14).
-- **DL (Digital Literacy – Học vấn số hóa phổ thông):** Trọng tâm ở Chủ đề 4 (Bài 9) và lồng ghép xuyên suốt các bài học về Internet.
+Khi học Tin học ở lớp 6, học sinh bắt đầu làm quen với nhiều khái niệm như dữ liệu, dãy bit, mạng máy tính hay thuật toán. Một số nội dung tương đối khó hình dung nếu chỉ đọc phần giải thích trong sách.
 
----
+Nhóm xây dựng website này để học sinh có thể tìm hiểu từng nội dung thông qua các tình huống quen thuộc và trực tiếp thao tác trên máy tính.
 
-## 3. Kiến trúc Thư mục Dự án
+Chẳng hạn, ở Bài 1, học sinh đọc bảng số liệu về lượng mưa để rút ra thông tin. Sang Bài 4, các em thử kết nối những máy tính trong phòng học để dùng chung máy in.
 
-```text
-K49.SPTIN.B-SPNC-KhuonHD/
-├── index.html                                # Trang chủ: Mục lục 6 chủ đề, lọc bài học & theo dõi tiến độ
-├── dictionary.html                           # Từ điển tra cứu thuật ngữ Tin học 6 theo chủ đề
-├── crossword.html                            # Trò chơi ô chữ ôn tập thuật ngữ theo từng bài học
-├── admin.html                                # Trang Quản trị Giáo viên (tạo mã học sinh, xem tiến độ & điểm)
-├── algorithm.html                            # Công cụ mô phỏng từng bước Sơ đồ khối & Cấu trúc điều khiển
-├── bai-1-thong-tin-va-du-lieu.html           # Hệ thống 17 trang bài học chi tiết (Bài 1 -> Bài 17)
-├── ...
-├── bai-17-chuong-trinh-may-tinh.html
-├── server.js                                 # Máy chủ Node.js phục vụ tệp tĩnh & REST API
-├── api/index.js                              # Entrypoint Serverless (tương thích Vercel)
-├── backend/
-│   ├── app.js                                # Các API Auth, Tiến độ bài học, Điểm ô chữ & Admin
-│   ├── auth.js                               # Xác thực bằng mã (không mật khẩu) & Cookie HMAC
-│   ├── db.js                                 # Khởi tạo schema & truy vấn Turso / Local fallback
-│   ├── turso-client.js                       # Wrapper @libsql/client hoặc HTTP pipeline
-│   └── turso-http.js                         # Client Hrana v2 HTTP thuần Node 20 (zero-dep)
-└── assets/
-    ├── css/
-    │   └── style.css                         # Hệ thống thiết kế chung (Editorial Textbook Design System)
-    ├── js/
-    │   ├── main.js                           # Chương trình học, xác thực bằng mã & đồng bộ tiến độ
-    │   ├── admin.js                          # Logic trang Quản trị Giáo viên
-    │   ├── glossary-data.js                  # Cơ sở dữ liệu thuật ngữ chuẩn SGK Tin học 6
-    │   ├── dictionary.js                     # Logic tìm kiếm & phân nhóm từ điển
-    │   ├── crossword.js                      # Trò chơi ô chữ & đồng bộ điểm cao nhất
-    │   └── algorithm.js                      # Bộ máy thực thi từng bước cho sơ đồ khối
-    ├── games/
-    │   ├── game-shared.css                   # Stylesheet đồng bộ giao diện cho toàn bộ phiếu bài tập nhúng
-    │   └── bai-*.html                        # Các hoạt động tương tác nhúng trong bài học
-    └── images/
-        └── Logo Tu Tin.png                   # Huy hiệu dự án
+Các hoạt động được chia thành từng bước nhỏ. Học sinh có thể xem gợi ý, làm lại hoặc quay về bước trước khi cần.
+
+## Nội dung bài học
+
+Danh mục gồm 17 bài thuộc 6 chủ đề trong sách giáo khoa Tin học 6.
+
+| Chủ đề | Nội dung | Bài học |
+|---|---|---|
+| 1 | Máy tính và cộng đồng | 1–3 |
+| 2 | Mạng máy tính và Internet | 4–5 |
+| 3 | Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin | 6–8 |
+| 4 | Đạo đức, pháp luật và văn hóa trong môi trường số | 9 |
+| 5 | Ứng dụng tin học | 10–14 |
+| 6 | Giải quyết vấn đề với sự trợ giúp của máy tính | 15–17 |
+
+Nội dung và hoạt động tương tác của một số bài vẫn đang được hoàn thiện.
+
+## Các chức năng
+
+### Dành cho học sinh
+
+- Tìm kiếm bài học và xem nội dung theo từng chủ đề.
+- Học từng bước thông qua trò chơi, mô phỏng và bài tập thực hành.
+- Xem gợi ý và làm lại các hoạt động.
+- Tra cứu thuật ngữ Tin học theo từng bài.
+- Ôn tập kiến thức bằng trò chơi ô chữ.
+- Theo dõi số bài đã hoàn thành và điểm ô chữ cao nhất.
+
+Học sinh có thể sử dụng website mà chưa cần đăng nhập. Khi đó, tiến độ và điểm ô chữ được lưu trên trình duyệt đang sử dụng.
+
+Để lưu kết quả vào tài khoản và xem lại trên thiết bị khác, học sinh đăng nhập bằng mã do giáo viên cấp. Kết quả đã lưu khi chưa đăng nhập hiện chưa được tự động chuyển sang tài khoản.
+
+### Dành cho giáo viên
+
+- Tạo tài khoản cho từng học sinh hoặc tạo hàng loạt theo danh sách lớp.
+- Tìm kiếm và lọc danh sách học sinh.
+- Xem tiến độ học tập và kết quả trò chơi ô chữ của từng em.
+- Chỉnh sửa thông tin, khóa hoặc mở khóa tài khoản.
+- Đặt lại tiến độ học tập và điểm ô chữ.
+- Xuất danh sách và kết quả học tập dưới dạng CSV.
+
+## Công nghệ sử dụng
+
+| Thành phần | Công nghệ |
+|---|---|
+| Giao diện | HTML, CSS, JavaScript |
+| Máy chủ | Node.js |
+| Cơ sở dữ liệu | Turso (libSQL) |
+| Lưu trữ trên trình duyệt | localStorage |
+| Triển khai | Vercel |
+
+## Chạy dự án trên máy cá nhân
+
+### Yêu cầu
+
+- Node.js phiên bản 18 trở lên
+- npm
+- Git
+
+### 1. Tải mã nguồn
+
+```bash
+git clone https://github.com/TonyTheSlacker/K49.SPTIN.B-SPNC-KhuonHD.git
+cd K49.SPTIN.B-SPNC-KhuonHD
 ```
 
----
+### 2. Cài đặt thư viện
 
-## 4. Tích hợp Turso Database, Đăng nhập bằng mã & Admin Panel
-
-Hệ thống hỗ trợ lưu trữ trực tiếp lên **Turso (LibSQL)** cho 2 nhóm dữ liệu chính:
-1. **Tiến độ hoàn thành bài học** (`lesson_progress`: 17 bài học).
-2. **Điểm cao nhất trò chơi ô chữ** (`crossword_scores`: theo từng bài 1–17).
-
-Cơ chế xác thực đơn giản, **không cần mật khẩu**:
-- **Giáo viên / Admin:** Đăng nhập bằng mã giáo viên cấu hình ở biến môi trường `ADMIN_CODE` (mặc định `GV-TINHOC6`), sau đó truy cập mục **Quản trị** (`admin.html`) để:
-  - Tạo sẵn tài khoản cho từng học sinh hoặc tạo hàng loạt theo danh sách lớp.
-  - Theo dõi số bài đã hoàn thành, điểm ô chữ từng bài và xuất danh sách CSV.
-  - Khóa/mở khóa, sửa thông tin, đặt lại tiến độ hoặc xóa tài khoản.
-- **Học sinh:** Bắt buộc đăng nhập bằng mã do giáo viên tạo sẵn và cấp phát (không tự đăng ký, không cần mật khẩu).
-
----
-
-## 5. Hướng dẫn Cài đặt & Khởi chạy
-
-1. Tạo tệp `.env` từ mẫu `.env.example` và điền thông tin database Turso của bạn:
-
-```shell
-cp .env.example .env
-```
-
-Nội dung `.env`:
-```env
-TURSO_DATABASE_URL=libsql://your-database-name-your-org.turso.io
-TURSO_AUTH_TOKEN=your-turso-auth-token
-ADMIN_CODE=GV-TINHOC6
-ADMIN_NAME=Giáo viên Tin học
-SESSION_SECRET=mot-chuoi-bi-mat-ngau-nhien
-PORT=3000
-```
-
-2. Cài đặt phụ thuộc (tùy chọn, hoặc chạy trực tiếp bằng Node.js >= 18 với Hrana HTTP client tích hợp sẵn) và khởi chạy:
-
-```shell
+```bash
 npm install
+```
+
+### 3. Khởi động website
+
+```bash
 npm start
 ```
 
-3. Mở trình duyệt tại `http://localhost:3000`.
-4. Chạy kiểm thử tự động:
+Mở [http://localhost:3000](http://localhost:3000) trên trình duyệt.
 
-```shell
+Nếu chưa cấu hình Turso, chương trình sẽ tạo tệp `.local-db.json` để lưu dữ liệu trên máy cá nhân. Có thể sử dụng chế độ này khi phát triển và chạy thử website.
+
+Nên khởi động dự án bằng Node.js để sử dụng được các chức năng đăng nhập, quản trị và lưu kết quả học tập.
+
+## Cấu hình cơ sở dữ liệu
+
+Dự án sử dụng Turso để lưu thông tin tài khoản, tiến độ bài học và điểm trò chơi ô chữ.
+
+Tạo tệp `.env` tại thư mục gốc của dự án.
+
+```env
+TURSO_DATABASE_URL=
+TURSO_AUTH_TOKEN=
+
+ADMIN_CODE=
+ADMIN_NAME=Giáo viên Tin học
+SESSION_SECRET=
+
+PORT=3000
+```
+
+| Biến môi trường | Ý nghĩa |
+|---|---|
+| `TURSO_DATABASE_URL` | Địa chỉ cơ sở dữ liệu Turso |
+| `TURSO_AUTH_TOKEN` | Token truy cập cơ sở dữ liệu |
+| `ADMIN_CODE` | Mã đăng nhập của giáo viên được khởi tạo ban đầu |
+| `ADMIN_NAME` | Tên hiển thị của giáo viên |
+| `SESSION_SECRET` | Chuỗi bí mật dùng để ký phiên đăng nhập |
+| `PORT` | Cổng chạy website trên máy cá nhân |
+
+Khi chạy thử bằng dữ liệu cục bộ, để trống cả hai biến `TURSO_DATABASE_URL` và `TURSO_AUTH_TOKEN`. Điền mã giáo viên và chuỗi bí mật riêng trước khi khởi động.
+
+Khi sử dụng Turso, điền đầy đủ thông tin kết nối. Chương trình sẽ tự tạo các bảng dữ liệu cần thiết trong lần khởi động đầu tiên.
+
+Không đưa tệp `.env` và dữ liệu học sinh lên GitHub.
+
+## Quản lý lớp học
+
+1. Chọn **Đăng nhập** trên thanh điều hướng.
+2. Chuyển sang mục **Giáo viên** và nhập mã đăng nhập.
+3. Mở trang **Quản trị**.
+4. Chọn **Tạo hàng loạt theo lớp**.
+5. Nhập tên lớp và danh sách học sinh, mỗi dòng một họ tên.
+6. Tạo tài khoản và gửi mã đăng nhập tương ứng cho từng học sinh.
+
+Mỗi lần có thể tạo tối đa 100 tài khoản học sinh.
+
+## Cấu trúc mã nguồn
+
+| Tệp hoặc thư mục | Nội dung |
+|---|---|
+| `index.html` | Trang chủ và danh sách bài học |
+| `bai-*.html` | Nội dung từng bài học |
+| `dictionary.html` | Trang tra cứu thuật ngữ |
+| `crossword.html` | Trò chơi ô chữ |
+| `algorithm.html` | Mô phỏng thuật toán bằng sơ đồ khối |
+| `admin.html` | Trang quản trị dành cho giáo viên |
+| `assets/css/` | Giao diện chung của website |
+| `assets/js/` | Xử lí giao diện, đăng nhập và các chức năng học tập |
+| `assets/games/` | Trò chơi và hoạt động tương tác |
+| `assets/images/` | Hình ảnh sử dụng trong bài học |
+| `assets/videos/` | Video bài học |
+| `backend/` | Xử lí tài khoản, phiên đăng nhập và cơ sở dữ liệu |
+| `api/` | Điểm tiếp nhận yêu cầu API khi triển khai trên Vercel |
+| `tests/` | Các bộ kiểm thử |
+| `server.js` | Khởi động máy chủ Node.js |
+
+### Chỉnh sửa nội dung bài học
+
+Danh sách bài học và chủ đề được khai báo trong `assets/js/main.js`. Nội dung tra cứu thuật ngữ và dữ liệu dùng cho trò chơi ô chữ nằm trong `assets/js/glossary-data.js`.
+
+Đối với Bài 1 đến Bài 5, các hoạt động tương tác sử dụng chung ba tệp chính.
+
+- `mission-data.js` chứa nội dung nhiệm vụ, lời giải thích và gợi ý.
+- `mission-scenes.js` xử lí các tình huống và thao tác trong trò chơi.
+- `mission.js` quản lý trạng thái, kết quả và tiến độ của từng nhiệm vụ.
+
+## Kiểm thử
+
+Bộ kiểm thử phía máy chủ sử dụng Node.js và Python 3.
+
+```bash
 npm test
 ```
+
+Để kiểm tra riêng các hoạt động tương tác của Bài 1 đến Bài 5, cài thêm `linkedom` và chạy các lệnh sau.
+
+```bash
+npm install --no-save --package-lock=false linkedom
+node tests/lessons-1-5.mjs
+```
+
+## Tài liệu tham khảo
+
+- Sách giáo khoa Tin học 6, bộ Kết nối tri thức với cuộc sống.
+- Sách giáo viên Tin học 6, bộ Kết nối tri thức với cuộc sống.
+- Kế hoạch bài dạy và phiếu học tập sử dụng trong quá trình xây dựng học liệu.
+
+---
+
+Sản phẩm thuộc đề tài *Thiết kế công cụ hỗ trợ học sinh lớp 6 gặp khó khăn trong việc tiếp thu kiến thức môn Tin học* của nhóm Tứ Tin, lớp K49.SPTIN.B, Trường Đại học Sư phạm Thành phố Hồ Chí Minh.
